@@ -54,10 +54,10 @@
     <PackageVersion Include="OpenTelemetry" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
-    <PackageVersion Include="ZeroAlloc.Mediator" Version="7.0.1" />
-    <PackageVersion Include="ZeroAlloc.Mediator.Cache" Version="7.0.1" />
-    <PackageVersion Include="ZeroAlloc.Mediator.Generator" Version="7.0.1" />
-    <PackageVersion Include="ZeroAlloc.Mediator.Validation" Version="7.0.1" />
+    <PackageVersion Include="ZeroAlloc.Mediator" Version="7.0.2" />
+    <PackageVersion Include="ZeroAlloc.Mediator.Cache" Version="7.0.2" />
+    <PackageVersion Include="ZeroAlloc.Mediator.Generator" Version="7.0.2" />
+    <PackageVersion Include="ZeroAlloc.Mediator.Validation" Version="7.0.2" />
     <PackageVersion Include="ZeroAlloc.Validation" Version="3.0.1" />
     <PackageVersion Include="ZeroAlloc.Validation.AspNetCore" Version="3.0.1" />
     <PackageVersion Include="ZeroAlloc.Validation.Inject" Version="3.0.1" />
