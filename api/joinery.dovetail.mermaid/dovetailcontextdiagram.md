@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail.Mermaid](/Dovetail/api/joinery.dovetail.mermaid.md)
-- Version: `0.9.1-beta.2`
+- Version: `0.9.1-beta.4`
 - Namespace: `Joinery.Dovetail`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.f97b624a242909e4e06d2896241f63fe3c5854db/src/Joinery.Dovetail.Mermaid/DovetailContextDiagram.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2e73ee171c9d8008aaf936fe62a42be040fae562/src/Joinery.Dovetail.Mermaid/DovetailContextDiagram.cs)
 
 Adds support for rendering an `Dovetail.IDovetailContext` 's resolved joints as a Mermaid diagram.
 

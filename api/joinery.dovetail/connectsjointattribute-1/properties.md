@@ -14,7 +14,7 @@ A marker interface to indicate a type is a convention and has a name
 - Name: `JointName`
 - Modifiers: `get`
 - Returns: `string`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.f97b624a242909e4e06d2896241f63fe3c5854db/src/Joinery.Dovetail/Infrastructure/ConnectsJointAttribute.cs#L14)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2e73ee171c9d8008aaf936fe62a42be040fae562/src/Joinery.Dovetail/Infrastructure/ConnectsJointAttribute.cs#L14)
 
 The name of the joint that this joint connects to
 
