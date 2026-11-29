@@ -1,0 +1,38 @@
+# AfterJointAttribute<T>
+
+- Kind: `class`
+- Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-504/api/joinery.dovetail.md)
+- Version: `0.9.1-pr.5`
+- Namespace: `Joinery.Dovetail.Attributes`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-504-merge.Sha.4837eab042326838c51affb66ccc2abfa854dcc0/src/Joinery.Dovetail/Attributes/AfterJointAttribute.cs)
+- Inherits: `Attribute`
+- Implements: [IDovetailDependency](/Dovetail/pr-preview/pr-504/api/joinery.dovetail/idovetaildependency.md)
+
+An attribute that ensures the convention runs after the given [IDovetailJoint](/Dovetail/pr-preview/pr-504/api/joinery.dovetail/idovetailjoint.md)
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Attributes;
+
+public sealed class AfterJointAttribute<T>
+    : System.Attribute,
+      Joinery.Dovetail.Infrastructure.IDovetailDependency
+    where T : IDovetailJoint
+{
+    // ...
+}
+```
+
+## Type Parameters
+
+- `T` -- The [IDovetailJoint](/Dovetail/pr-preview/pr-504/api/joinery.dovetail/idovetailjoint.md) that this convention must run after.
+
+## Constructors
+
+- [AfterJointAttribute](/Dovetail/pr-preview/pr-504/api/joinery.dovetail/afterjointattribute-1/constructors.md#constructor)
+
+## See Also
+
+- `Attribute`
