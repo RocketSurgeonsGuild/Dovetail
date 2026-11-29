@@ -1,0 +1,25 @@
+# StashboxOptions Constructors
+
+- Package: [Joinery.Dovetail.Stashbox](/Dovetail/pr-preview/pr-505/api/joinery.dovetail.stashbox.md)
+- Type: [StashboxOptions](/Dovetail/pr-preview/pr-505/api/joinery.dovetail.stashbox/stashboxoptions.md)
+- Kind: `Constructors`
+- Members: `1`
+
+Options for building the Stashbox Container
+
+<a id="constructor"></a>
+
+## StashboxOptions
+
+- Name: `Constructor`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-505-merge.Sha.012e555d6783f2b8709d9f22772074fefd2f44b5/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs#L25)
+
+```csharp
+public class StashboxOptions
+{
+    public StashboxOptions()
+    {
+        // ...
+    }
+}
+```
