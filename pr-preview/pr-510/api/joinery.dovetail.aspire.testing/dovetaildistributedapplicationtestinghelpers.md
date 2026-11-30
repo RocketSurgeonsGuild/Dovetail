@@ -1,0 +1,25 @@
+# DovetailDistributedApplicationTestingHelpers
+
+- Kind: `class`
+- Package: [Joinery.Dovetail.Aspire.Testing](/Dovetail/pr-preview/pr-510/api/joinery.dovetail.aspire.testing.md)
+- Version: `0.9.1-pr.10`
+- Namespace: `Joinery.Dovetail.Testing.Joints`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail.Aspire.Testing/RocketDistributedApplicationTestingExtensions.cs)
+
+Shared helpers used to wire an `Testing.IDistributedApplicationTestingBuilder` up to a Dovetail `Dovetail.IDovetailContext`. Not intended to be called directly by consumers; hidden from IntelliSense via `EditorBrowsableState.Never`.
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Testing.Joints;
+
+public static class DovetailDistributedApplicationTestingHelpers
+{
+    // ...
+}
+```
+
+## Methods
+
+- [Configure(IDistributedApplicationTestingBuilder, DovetailContextBuilder, CancellationToken)](/Dovetail/pr-preview/pr-510/api/joinery.dovetail.aspire.testing/dovetaildistributedapplicationtestinghelpers/methods.md#configure-idistributedapplicationtestingbuilder-dovetailcontextbuilder-cancellationtoken) : `ValueTask<DistributedApplication>` `static` -- Populates the context, applies shared configuration, and builds the distributed application test host.
