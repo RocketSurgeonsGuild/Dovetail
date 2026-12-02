@@ -14,7 +14,7 @@ Represents a metadata item for a Dovetail joint, including its name, host type, 
 - Name: `AssemblyName`
 - Modifiers: `get; init`
 - Returns: `string`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The assembly name of the joint.
 
@@ -29,7 +29,7 @@ public string AssemblyName { get; init; }
 - Name: `Category`
 - Modifiers: `get; init`
 - Returns: `string`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The category of the joint.
 
@@ -44,7 +44,7 @@ public string Category { get; init; }
 - Name: `ConnectsToJointTypes`
 - Modifiers: `get; init`
 - Returns: `ImmutableList<string>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The types of the joint that this joint connects to.
 
@@ -59,7 +59,7 @@ public ImmutableList<string> ConnectsToJointTypes { get; init; }
 - Name: `Dependencies`
 - Modifiers: `get; init`
 - Returns: `ImmutableList<DovetailDiagnosticMetadataJointDependency>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The dependencies of the joint.
 
@@ -74,7 +74,7 @@ public ImmutableList<DovetailDiagnosticMetadataJointDependency> Dependencies { g
 - Name: `HostType`
 - Modifiers: `get; init`
 - Returns: [DovetailHostType](/Dovetail/pr-preview/pr-510/api/joinery.dovetail/dovetailhosttype.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The host type of the joint.
 
@@ -89,7 +89,7 @@ public DovetailHostType HostType { get; init; }
 - Name: `ImplementsJointTypes`
 - Modifiers: `get; init`
 - Returns: `ImmutableList<string>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The types of the joint.
 
@@ -104,7 +104,7 @@ public ImmutableList<string> ImplementsJointTypes { get; init; }
 - Name: `JointName`
 - Modifiers: `get; init`
 - Returns: `string`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.3172e5a01a356b97146b861e873bf66d075d977b/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-510-merge.Sha.f97ae5cde4ad0cbe3fb54c19b5c7e422738e5bd2/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 
 The name of the joint.
 
