@@ -14,7 +14,7 @@ A marker interface to indicate a type is a joint
 - Name: `Priority`
 - Modifiers: `virtual` `get`
 - Returns: `int`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.ccd9e670a00bf5192cdba6c9675a821c49862cca/src/Joinery.Dovetail/Infrastructure/IDovetailJoint.cs#L18)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.f0d6cea4fae343bbe7e81b8035d0a83036de6310/src/Joinery.Dovetail/Infrastructure/IDovetailJoint.cs#L18)
 
 The absolute priority of the convention. If not provided the default value be 0. Use a negative number to push conventions closer to the front. Use a positive number to push conventions closer to the back. Dovetails will still be ordered based on dependencies, so it is possible for a given convention to move front of a convention using int.MinValue.
 
