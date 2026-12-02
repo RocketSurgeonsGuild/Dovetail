@@ -13,7 +13,7 @@ An attribute that ensures the convention runs after the given [IDovetailJoint](/
 ## DependsOnJointAttribute(Type)
 
 - Name: `Constructor(Type)`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-512-merge.Sha.638bc07679696c8094ebd38b39ff0d3354bd6206/src/Joinery.Dovetail/Attributes/DependsOnJointAttribute.cs#L15-L21)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-512-merge.Sha.ce256534a1f073559e9d20be6705bb671959ce04/src/Joinery.Dovetail/Attributes/DependsOnJointAttribute.cs#L15-L21)
 
 An attribute that ensures the convention runs after the given [IDovetailJoint](/Dovetail/pr-preview/pr-512/api/joinery.dovetail/idovetailjoint.md)
 
