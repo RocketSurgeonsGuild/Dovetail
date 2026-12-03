@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Rocket.Surgery.AssemblyInfo" Version="2026.11.7" />
+    <PackageVersion Include="Rocket.Surgery.AssemblyInfo" Version="2026.11.8" />
     <GlobalPackageReference Include="Microsoft.DotNet.ApiCompat.Task" Version="11.0.100" />
     <GlobalPackageReference Include="Spectre.Console.Analyzer" Version="1.0.0" />
   </ItemGroup>
@@ -46,7 +46,7 @@
         Configuration binding and schemas. Dovetail doesn't depend on it (applications add it themselves); the samples and tests do, and
         Joinery.Dovetail.Sdk.Tests builds against this version.
     -->
-    <PackageVersion Include="Optionary" Version="0.2.0" />
+    <PackageVersion Include="Optionary" Version="0.2.1" />
     <PackageVersion Include="bunit.web" Version="1.40.0" />
     <PackageVersion Include="DryIoc.Microsoft.DependencyInjection" Version="8.0.0" />
     <PackageVersion Include="Stashbox.Extensions.DependencyInjection" Version="6.0.0" />
@@ -73,7 +73,7 @@
 
 
     <!-- The build host (build/Build.cs) references it for its module scan; the Joinery.Dovetail.Sdk.Tests scaffolds reference it to prove Dovetail seeds Specular's provider without depending on Specular. -->
-    <PackageVersion Include="Specular" Version="0.4.1" />
+    <PackageVersion Include="Specular" Version="0.5.0" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
     <PackageVersion Include="Rocket.Surgery.Extensions.Testing.SourceGenerators" Version="11.0.2" />
