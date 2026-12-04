@@ -2,10 +2,10 @@
 
 - Kind: `delegate`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.1-beta.19`
+- Version: `0.9.1-beta.20`
 - Namespace: `Joinery.Dovetail.Infrastructure`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.a1d4e2a3145091dfb6df3f03a8808537026bb469/src/Joinery.Dovetail/Infrastructure/ServiceProviderFactoryAdapter.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.dea46ba0b343ba7ab7662d5b5854a6a88e810720/src/Joinery.Dovetail/Infrastructure/ServiceProviderFactoryAdapter.cs)
 - Inherits: `MulticastDelegate`
 
 A factory that provides a service provider factory from the convention context
