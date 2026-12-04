@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail.Testing](/Dovetail/api/joinery.dovetail.testing.md)
-- Version: `0.9.1-beta.18`
+- Version: `0.9.1-beta.19`
 - Namespace: `Joinery.Dovetail.Testing.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.9f8ad70dcd9312c591da421420dda62688b14558/src/Joinery.Dovetail.Testing/obj/Release/net10.0/ITestingJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.a1d4e2a3145091dfb6df3f03a8808537026bb469/src/Joinery.Dovetail.Testing/obj/Release/net10.0/ITestingJoint.cs)
 - Implements: `IDovetailJoint`
 
 Joint interface for Testing. Implements the `Infrastructure.IDovetailJoint`
