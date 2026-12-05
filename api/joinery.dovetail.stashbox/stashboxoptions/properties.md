@@ -14,7 +14,7 @@ Options for building the Stashbox Container
 - Name: `ConfigureContainer`
 - Modifiers: `nullable` `get; set`
 - Returns: `Action<ContainerConfigurator>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.d31ec341dc4e290589efef80e45079f6f33aa5e5/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.1880bc76c6277d386f386a11488dbd8b26761e25/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Configures the container (registration behavior, disposable transient tracking, etc.). Applied when the container is created and again once the service collection has been registered, so these settings win over the defaults set by the Microsoft.Extensions.DependencyInjection adapter.
 
@@ -29,7 +29,7 @@ public Action<ContainerConfigurator>? ConfigureContainer { get; set; }
 - Name: `ValidateLifetimesInDevelopment`
 - Modifiers: `get; set`
 - Returns: `bool`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.d31ec341dc4e290589efef80e45079f6f33aa5e5/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.1880bc76c6277d386f386a11488dbd8b26761e25/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Enables lifetime validation when the environment is Development (defaults to true)
 
@@ -44,7 +44,7 @@ public bool ValidateLifetimesInDevelopment { get; set; }
 - Name: `ValidateOnBuild`
 - Modifiers: `get; set`
 - Returns: `bool`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.d31ec341dc4e290589efef80e45079f6f33aa5e5/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.1880bc76c6277d386f386a11488dbd8b26761e25/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Validates the whole container once the service provider has been built (defaults to false)
 
