@@ -1,9 +1,9 @@
 # Joinery.Dovetail.Hosting
 
 - Package: `Joinery.Dovetail.Hosting`
-- Version: `0.9.1-beta.22`
+- Version: `0.9.1-beta.23`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.1880bc76c6277d386f386a11488dbd8b26761e25/src/Joinery.Dovetail.Hosting/obj/Release/net10.0)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.0e3fb5ddf57aff4980a58518e1e7f9cdd08cdec2/src/Joinery.Dovetail.Hosting/obj/Release/net10.0)
 - NuGet: [Joinery.Dovetail.Hosting](https://www.nuget.org/packages/Joinery.Dovetail.Hosting)
 
 ## Namespaces
