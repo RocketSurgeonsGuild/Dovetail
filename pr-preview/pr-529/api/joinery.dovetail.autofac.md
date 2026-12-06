@@ -1,9 +1,9 @@
 # Joinery.Dovetail.Autofac
 
 - Package: `Joinery.Dovetail.Autofac`
-- Version: `0.9.1-pr.30`
+- Version: `0.9.1-pr.32`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.pull-529-merge.Sha.697509f496dcada4c741186f6948b47d0a56aaa1/src/Joinery.Dovetail.Autofac)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.pull-529-merge.Sha.1eac328505a10d15590c3d8c2936fac6c50e2499/src/Joinery.Dovetail.Autofac)
 - NuGet: [Joinery.Dovetail.Autofac](https://www.nuget.org/packages/Joinery.Dovetail.Autofac)
 
 ## Namespaces
