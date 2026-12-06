@@ -2,10 +2,10 @@
 
 - Kind: `delegate`
 - Package: [Joinery.Dovetail.Stashbox](/Dovetail/pr-preview/pr-529/api/joinery.dovetail.stashbox.md)
-- Version: `0.9.1-pr.29`
+- Version: `0.9.1-pr.30`
 - Namespace: `Joinery.Dovetail.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-529-merge.Sha.14b5b09a67611ac9abee9425a8210051a55ca785/src/Joinery.Dovetail.Stashbox/obj/Release/net10.0/StashboxJointDelegate.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-529-merge.Sha.697509f496dcada4c741186f6948b47d0a56aaa1/src/Joinery.Dovetail.Stashbox/obj/Release/net10.0/StashboxJointDelegate.cs)
 - Inherits: `MulticastDelegate`
 
 Delegate for the Stashbox part.
