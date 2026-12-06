@@ -14,7 +14,7 @@ Options for building the DryIoc Container
 - Name: `NoMoreRegistrationAllowed`
 - Modifiers: `get; set`
 - Returns: `bool`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.9675fdc7a5db13b075814e153599b0a4df2c1e35/src/Joinery.Dovetail.DryIoc/DryIocOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.759e46f7430a42553916091175fc55b6436208ed/src/Joinery.Dovetail.DryIoc/DryIocOptions.cs)
 
 Prevents additional container registrations (defaults to true)
 
