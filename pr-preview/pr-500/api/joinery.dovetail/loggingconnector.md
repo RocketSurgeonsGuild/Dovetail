@@ -5,7 +5,7 @@
 - Version: `0.9.1-pr.27`
 - Namespace: `Joinery.Dovetail.Infrastructure`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.da17de1b43098bf010f260376983ccd2f8317817/src/Joinery.Dovetail/Infrastructure/LoggingJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a2bb217b78b0c09d873f424ecdb1a9526a9b5f77/src/Joinery.Dovetail/Infrastructure/LoggingJoint.cs)
 - Implements: [IDovetailJoint](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/idovetailjoint.md), [IServiceAsyncJoint](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/iserviceasyncjoint.md)
 
 A joint that registers logging services into the context. This joint is automatically registered by the Dovetail generator, so it is not necessary to register this joint manually.

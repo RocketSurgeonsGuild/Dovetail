@@ -5,7 +5,7 @@
 - Version: `0.9.1-pr.27`
 - Namespace: `Joinery.Dovetail.DryIoc`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.da17de1b43098bf010f260376983ccd2f8317817/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a2bb217b78b0c09d873f424ecdb1a9526a9b5f77/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs)
 
 Extension members for accessing [DryIocOptions](/Dovetail/pr-preview/pr-500/api/joinery.dovetail.dryioc/dryiocoptions.md) from the convention context.
 
