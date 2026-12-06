@@ -12,7 +12,7 @@ An attribute that ensures the convention runs before the given [IDovetailJoint](
 ## DependentOfJointAttribute
 
 - Name: `Constructor`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a1e0c9628613ccb913b598307be1502b79625786/src/Joinery.Dovetail/Attributes/DependentOfJointAttribute.cs#L15-L21)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Attributes/DependentOfJointAttribute.cs#L15-L21)
 
 ```csharp
 public sealed class DependentOfJointAttribute<T>
