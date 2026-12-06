@@ -1,0 +1,41 @@
+# SetupJointExtensions Methods
+
+- Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-529/api/joinery.dovetail.md)
+- Type: [SetupJointExtensions](/Dovetail/pr-preview/pr-529/api/joinery.dovetail/setupjointextensions.md)
+- Kind: `Methods`
+- Members: `1`
+
+Extension methods for applying Setup parts.
+
+<a id="applysetup"></a>
+<a id="applysetup-idovetailcontext-cancellationtoken"></a>
+
+## ApplySetup(IDovetailContext, CancellationToken)
+
+- Name: `ApplySetup(IDovetailContext, CancellationToken)`
+- Modifiers: `extension`
+- Returns: `ValueTask`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-529-merge.Sha.14b5b09a67611ac9abee9425a8210051a55ca785/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Setup.g.cs#L51-L52)
+
+Applies the registered Setup parts.
+
+```csharp
+public static class SetupJointExtensions
+{
+    public static ValueTask ApplySetup(
+        this IDovetailContext context,
+        CancellationToken cancellationToken = default(CancellationToken))
+    {
+        // ...
+    }
+}
+```
+
+## Parameters
+
+- `context` ([IDovetailContext](/Dovetail/pr-preview/pr-529/api/joinery.dovetail/idovetailcontext.md))
+- `cancellationToken` (`CancellationToken`) `optional`
+
+## Exceptions
+
+- `ArgumentNullException` -- `context` is `null`.
