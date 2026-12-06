@@ -1,9 +1,9 @@
 # Joinery.Dovetail.Testing
 
 - Package: `Joinery.Dovetail.Testing`
-- Version: `0.9.1-beta.23`
+- Version: `0.9.1-beta.24`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.0e3fb5ddf57aff4980a58518e1e7f9cdd08cdec2/src/Joinery.Dovetail.Testing/obj/Release/net10.0)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.9675fdc7a5db13b075814e153599b0a4df2c1e35/src/Joinery.Dovetail.Testing/obj/Release/net10.0)
 - NuGet: [Joinery.Dovetail.Testing](https://www.nuget.org/packages/Joinery.Dovetail.Testing)
 
 ## Namespaces
