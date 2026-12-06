@@ -5,7 +5,7 @@
 - Version: `0.9.1-pr.27`
 - Namespace: `Joinery.Dovetail.Infrastructure`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a2bb217b78b0c09d873f424ecdb1a9526a9b5f77/src/Joinery.Dovetail/Infrastructure/DovetailJointMetadata.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a1e0c9628613ccb913b598307be1502b79625786/src/Joinery.Dovetail/Infrastructure/DovetailJointMetadata.cs)
 - Implements: [IDovetailJointMetadata](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/idovetailjointmetadata.md)
 
 Container for conventions
