@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail.OpenTelemetry](/Dovetail/pr-preview/pr-500/api/joinery.dovetail.opentelemetry.md)
-- Version: `0.9.1-pr.10`
+- Version: `0.9.1-pr.27`
 - Namespace: `Joinery.Dovetail.OpenTelemetry.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.f460c3d9d2d44d2c6bcb4239746b2f84413e6ad7/src/Joinery.Dovetail.OpenTelemetry/Joints/ITracerProviderJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.da17de1b43098bf010f260376983ccd2f8317817/src/Joinery.Dovetail.OpenTelemetry/Joints/ITracerProviderJoint.cs)
 - Implements: `IDovetailJoint`, [IOpenTelemetryJoint](/Dovetail/pr-preview/pr-500/api/joinery.dovetail.opentelemetry/iopentelemetryjoint.md)
 
 Joint interface for `Trace.TracerProviderBuilder`. Implements the `Infrastructure.IDovetailJoint`
