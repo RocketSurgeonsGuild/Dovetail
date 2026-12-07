@@ -12,7 +12,7 @@ An attribute that ensures the convention runs after the given [IDovetailJoint](/
 ## AfterJointAttribute
 
 - Name: `Constructor`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-529-merge.Sha.1eac328505a10d15590c3d8c2936fac6c50e2499/src/Joinery.Dovetail/Attributes/AfterJointAttribute.cs#L15-L21)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-529-merge.Sha.ab9dd1983a46b5751c754c81329218689412b6cb/src/Joinery.Dovetail/Attributes/AfterJointAttribute.cs#L15-L21)
 
 ```csharp
 public sealed class AfterJointAttribute<T>
