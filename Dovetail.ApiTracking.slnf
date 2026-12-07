@@ -1,0 +1,38 @@
+{
+  "solution": {
+    "path": "Dovetail.slnx",
+    "projects": [
+      "src/Joinery.Dovetail.Aspire.Testing/Joinery.Dovetail.Aspire.Testing.csproj",
+      "src/Joinery.Dovetail.Aspire/Joinery.Dovetail.Aspire.csproj",
+      "src/Joinery.Dovetail.Analyzers/Joinery.Dovetail.Analyzers.csproj",
+      "src/Joinery.Dovetail.Autofac/Joinery.Dovetail.Autofac.csproj",
+      "src/Joinery.Dovetail.Configuration.Json/Joinery.Dovetail.Configuration.Json.csproj",
+      "src/Joinery.Dovetail.Configuration.Yaml/Joinery.Dovetail.Configuration.Yaml.csproj",
+      "src/Joinery.Dovetail.Configuration.Toml/Joinery.Dovetail.Configuration.Toml.csproj",
+      "src/Joinery.Dovetail.DryIoc/Joinery.Dovetail.DryIoc.csproj",
+      "src/Joinery.Dovetail.OpenTelemetry/Joinery.Dovetail.OpenTelemetry.csproj",
+      "src/Joinery.Dovetail.Serilog/Joinery.Dovetail.Serilog.csproj",
+      "src/Joinery.Dovetail.Stashbox/Joinery.Dovetail.Stashbox.csproj",
+      "src/Joinery.Dovetail.Testing/Joinery.Dovetail.Testing.csproj",
+      "src/Joinery.Dovetail/Joinery.Dovetail.csproj",
+      "src/Joinery.Dovetail.Mermaid/Joinery.Dovetail.Mermaid.csproj",
+      "src/Joinery.Dovetail.ModularPipelines/Joinery.Dovetail.ModularPipelines.csproj",
+      "src/Joinery.Dovetail.Hosting/Joinery.Dovetail.Hosting.csproj",
+      "src/Joinery.Dovetail.Templates.Tasks/Joinery.Dovetail.Templates.Tasks.csproj",
+      "src/Sdks/Dovetail/Joinery.Dovetail.Sdk.csproj",
+      "src/Sdks/Azure.Functions/Joinery.Dovetail.Sdk.Azure.Functions.csproj",
+      "src/Sdks/BlazorWebAssembly/Joinery.Dovetail.Sdk.BlazorWebAssembly.csproj",
+      "src/Sdks/Console/Joinery.Dovetail.Sdk.Console.csproj",
+      "src/Sdks/ModularPipelines/Joinery.Dovetail.Sdk.ModularPipelines.csproj",
+      "src/Sdks/Razor/Joinery.Dovetail.Sdk.Razor.csproj",
+      "src/Sdks/Web/Joinery.Dovetail.Sdk.Web.csproj",
+      "src/Sdks/WebAssembly/Joinery.Dovetail.Sdk.WebAssembly.csproj",
+      "src/Sdks/WindowsDesktop/Joinery.Dovetail.Sdk.WindowsDesktop.csproj",
+      "src/Sdks/Worker/Joinery.Dovetail.Sdk.Worker.csproj",
+      "src/Joinery.Dovetail.Analyzers.supports/Joinery.Dovetail.Analyzers.roslyn5.0.csproj",
+      "src/Joinery.Dovetail.Analyzers.supports/Joinery.Dovetail.Analyzers.roslyn5.3.csproj",
+      "src/Joinery.Dovetail.Analyzers.supports/Joinery.Dovetail.Analyzers.roslyn5.6.csproj",
+      "src/Joinery.Dovetail.Analyzers.supports/Joinery.Dovetail.Analyzers.roslyn5.9.csproj"
+    ]
+  }
+}

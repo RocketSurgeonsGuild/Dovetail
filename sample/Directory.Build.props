@@ -11,6 +11,8 @@
     <Import Project="$(MSBuildThisFileDirectory)../src/Joinery.Dovetail/build/Joinery.Dovetail.props" />
     <PropertyGroup>
         <IsPackable>false</IsPackable>
+        <!-- Rocket.Surgery.Sdk: no PublicAPI/InternalAPI tracking files for the samples, and the public API analyzer is silenced. -->
+        <IsSampleProject Condition="'$(IsTestProject)' != 'true'">true</IsSampleProject>
         <NoWarn>$(NoWarn);CA1050</NoWarn>
     </PropertyGroup>
     <!--

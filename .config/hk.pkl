@@ -1,7 +1,10 @@
 amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
 
+// The api-tracking step from Rocket.Surgery.Sdk: fills and ships the PublicAPI/InternalAPI.*.txt and AnalyzerReleases.*.md files.
 import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/builtins/test/helpers.pkl"
+import
+  "package://github.com/RocketSurgeonsGuild/MSBuildSdk/releases/download/v2026.12.6/msbuildsdk@2026.12.6#/ApiTracking.pkl"
 
 // Solution the .NET formatters operate against.
 local solution = "Dovetail.slnx"
@@ -103,6 +106,11 @@ steps {
   ["detect-private-key"] = Builtins.detect_private_key
   ["large-files"] = Builtins.check_added_large_files
   ["dotnet-format"] = dotnetFormat
+  // Builds the src/ projects (Dovetail.ApiTracking.slnf: every tracked project is there), so it runs alone; needs the api-tracking
+  // tool (mise) and GitVersion for analyzer projects. The samples and tests have no tracking files, and building the whole
+  // solution (the browser-wasm samples' task hosts included) hung on the Linux runners.
+  ["api-tracking"] =
+    ApiTracking.stepFor(new Step {}, "api-tracking", "Dovetail.ApiTracking.slnf", List())
   // YAML, Markdown and CSS/HTML only: biome formats JS/TS/JSON and tombi formats TOML. Style and ignores live in .oxfmtrc.json.
   ["oxfmt"] = (Builtins.oxfmt) {
     glob =

@@ -1,0 +1,21 @@
+#nullable enable
+Joinery.Dovetail.Autofac.AutofacJoint
+Joinery.Dovetail.Autofac.AutofacJoint.AutofacJoint() -> void
+Joinery.Dovetail.Autofac.Rivets.Exports
+Joinery.Dovetail.Joints.AutofacAsyncJointDelegate
+Joinery.Dovetail.Joints.AutofacHostBuilderExtensions
+Joinery.Dovetail.Joints.AutofacHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.AutofacHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureAutofac(Joinery.Dovetail.Joints.AutofacAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.AutofacHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureAutofac(Joinery.Dovetail.Joints.AutofacJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.AutofacJointDelegate
+Joinery.Dovetail.Joints.AutofacJointExtensions
+Joinery.Dovetail.Joints.IAutofacAsyncJoint
+Joinery.Dovetail.Joints.IAutofacAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Autofac.ContainerBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IAutofacJoint
+Joinery.Dovetail.Joints.IAutofacJoint.Register(Joinery.Dovetail.IDovetailContext! context, Autofac.ContainerBuilder! builder) -> void
+static Joinery.Dovetail.Autofac.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+static Joinery.Dovetail.Joints.AutofacHostBuilderExtensions.ConfigureAutofac(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.AutofacAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.AutofacHostBuilderExtensions.ConfigureAutofac(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.AutofacJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.AutofacJointExtensions.ApplyAutofac(this Autofac.ContainerBuilder! builder, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.AutofacAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Autofac.ContainerBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.AutofacJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Autofac.ContainerBuilder! builder) -> void

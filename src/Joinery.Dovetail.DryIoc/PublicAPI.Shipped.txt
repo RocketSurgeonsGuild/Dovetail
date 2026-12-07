@@ -1,0 +1,29 @@
+#nullable enable
+Joinery.Dovetail.DryIoc.DryIocJoint
+Joinery.Dovetail.DryIoc.DryIocJoint.DryIocJoint() -> void
+Joinery.Dovetail.DryIoc.DryIocOptions
+Joinery.Dovetail.DryIoc.DryIocOptions.DryIocOptions() -> void
+Joinery.Dovetail.DryIoc.DryIocOptions.NoMoreRegistrationAllowed.get -> bool
+Joinery.Dovetail.DryIoc.DryIocOptions.NoMoreRegistrationAllowed.set -> void
+Joinery.Dovetail.DryIoc.DryIocOptionsExtensions
+Joinery.Dovetail.DryIoc.DryIocOptionsExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DryIoc.DryIocOptionsExtensions.extension(Joinery.Dovetail.IDovetailContext!).DryIocOptions.get -> Joinery.Dovetail.DryIoc.DryIocOptions!
+Joinery.Dovetail.DryIoc.Rivets.Exports
+Joinery.Dovetail.Joints.DryIocAsyncJointDelegate
+Joinery.Dovetail.Joints.DryIocHostBuilderExtensions
+Joinery.Dovetail.Joints.DryIocHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.DryIocHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureDryIoc(Joinery.Dovetail.Joints.DryIocAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.DryIocHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureDryIoc(Joinery.Dovetail.Joints.DryIocJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.DryIocJointDelegate
+Joinery.Dovetail.Joints.DryIocJointExtensions
+Joinery.Dovetail.Joints.IDryIocAsyncJoint
+Joinery.Dovetail.Joints.IDryIocAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IDryIocJoint
+Joinery.Dovetail.Joints.IDryIocJoint.Register(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container) -> void
+static Joinery.Dovetail.DryIoc.DryIocOptionsExtensions.get_DryIocOptions(Joinery.Dovetail.IDovetailContext! context) -> Joinery.Dovetail.DryIoc.DryIocOptions!
+static Joinery.Dovetail.DryIoc.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+static Joinery.Dovetail.Joints.DryIocHostBuilderExtensions.ConfigureDryIoc(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.DryIocAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.DryIocHostBuilderExtensions.ConfigureDryIoc(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.DryIocJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.DryIocJointExtensions.ApplyDryIoc(this DryIoc.IContainer! container, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.DryIocAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.DryIocJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container) -> void

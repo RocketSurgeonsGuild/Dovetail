@@ -1,0 +1,12 @@
+#nullable enable
+Joinery.Dovetail.DovetailContextDiagram
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.DovetailContextBuilder!).ToMermaidJointFlowDiagram(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.DovetailContextBuilder!).ToMermaidJointFlowDiagramMarkdown(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.IDovetailContext!).ToMermaidJointFlowDiagram(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+Joinery.Dovetail.DovetailContextDiagram.extension(Joinery.Dovetail.IDovetailContext!).ToMermaidJointFlowDiagramMarkdown(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+static Joinery.Dovetail.DovetailContextDiagram.ToMermaidJointFlowDiagram(this Joinery.Dovetail.DovetailContextBuilder! contextBuilder, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+static Joinery.Dovetail.DovetailContextDiagram.ToMermaidJointFlowDiagram(this Joinery.Dovetail.IDovetailContext! context, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+static Joinery.Dovetail.DovetailContextDiagram.ToMermaidJointFlowDiagramMarkdown(this Joinery.Dovetail.DovetailContextBuilder! contextBuilder, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!
+static Joinery.Dovetail.DovetailContextDiagram.ToMermaidJointFlowDiagramMarkdown(this Joinery.Dovetail.IDovetailContext! context, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> string!

@@ -1,0 +1,21 @@
+#nullable enable
+Joinery.Dovetail.Joints.ISerilogAsyncJoint
+Joinery.Dovetail.Joints.ISerilogAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Serilog.LoggerConfiguration! loggerConfiguration, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.ISerilogJoint
+Joinery.Dovetail.Joints.ISerilogJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Serilog.LoggerConfiguration! loggerConfiguration) -> void
+Joinery.Dovetail.Joints.SerilogAsyncJointDelegate
+Joinery.Dovetail.Joints.SerilogHostBuilderExtensions
+Joinery.Dovetail.Joints.SerilogHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.SerilogHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureSerilog(Joinery.Dovetail.Joints.SerilogAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.SerilogHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureSerilog(Joinery.Dovetail.Joints.SerilogJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.SerilogJointDelegate
+Joinery.Dovetail.Joints.SerilogJointExtensions
+Joinery.Dovetail.Serilog.Rivets.Exports
+Joinery.Dovetail.Serilog.SerilogJoint
+Joinery.Dovetail.Serilog.SerilogJoint.SerilogJoint() -> void
+static Joinery.Dovetail.Joints.SerilogHostBuilderExtensions.ConfigureSerilog(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SerilogAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.SerilogHostBuilderExtensions.ConfigureSerilog(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SerilogJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.SerilogJointExtensions.ApplySerilog(this Serilog.LoggerConfiguration! loggerConfiguration, Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Serilog.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+virtual Joinery.Dovetail.Joints.SerilogAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Serilog.LoggerConfiguration! loggerConfiguration, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.SerilogJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Serilog.LoggerConfiguration! loggerConfiguration) -> void

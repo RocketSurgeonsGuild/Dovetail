@@ -5,5 +5,7 @@
         <IsPackable>false</IsPackable>
         <NoWarn>$(NoWarn);CA1050</NoWarn>
         <ImportDovetailAssembly>true</ImportDovetailAssembly>
+        <!-- Benchmarks aren't a published API: no PublicAPI/InternalAPI tracking files and no public API analyzer. -->
+        <RocketSurgeryPublicApiAnalyzers>false</RocketSurgeryPublicApiAnalyzers>
     </PropertyGroup>
 </Project>

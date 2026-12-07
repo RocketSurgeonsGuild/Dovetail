@@ -1,0 +1,19 @@
+#nullable enable
+Joinery.Dovetail.Testing.Joints.ITestingAsyncJoint
+Joinery.Dovetail.Testing.Joints.ITestingAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Testing.Joints.ITestingJoint
+Joinery.Dovetail.Testing.Joints.ITestingJoint.Register(Joinery.Dovetail.IDovetailContext! context) -> void
+Joinery.Dovetail.Testing.Joints.TestingAsyncJointDelegate
+Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions
+Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureTesting(Joinery.Dovetail.Testing.Joints.TestingAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureTesting(Joinery.Dovetail.Testing.Joints.TestingJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Testing.Joints.TestingJointDelegate
+Joinery.Dovetail.Testing.Joints.TestingJointExtensions
+Joinery.Dovetail.Testing.Rivets.Exports
+static Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions.ConfigureTesting(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Testing.Joints.TestingAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Testing.Joints.TestingHostBuilderExtensions.ConfigureTesting(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Testing.Joints.TestingJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Testing.Joints.TestingJointExtensions.ApplyTesting(this Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Testing.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+virtual Joinery.Dovetail.Testing.Joints.TestingAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Testing.Joints.TestingJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context) -> void

@@ -1,0 +1,15 @@
+#nullable enable
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingAsyncJoint
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingAsyncJoint.PrivateDistributedApplicationTestingAsyncJoint(Joinery.Dovetail.Testing.Joints.DistributedApplicationTestingAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Aspire.Hosting.Testing.IDistributedApplicationTestingBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingJoint
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingJoint.PrivateDistributedApplicationTestingJoint(Joinery.Dovetail.Testing.Joints.DistributedApplicationTestingJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingJoint.Register(Joinery.Dovetail.IDovetailContext! context, Aspire.Hosting.Testing.IDistributedApplicationTestingBuilder! builder) -> void
+override Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingAsyncJoint.GetHashCode() -> int
+override Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingAsyncJoint.ToString() -> string?
+override Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingJoint.GetHashCode() -> int
+override Joinery.Dovetail.Testing.Joints.PrivateDistributedApplicationTestingJoint.ToString() -> string?
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

@@ -66,6 +66,8 @@ jobs:
             # autofix.ci uploads the diff and commits it back to the PR (incl. forks).
             - name: 🧹 Lint (hk fix)
               if: github.event_name == 'pull_request'
+              # The api-tracking step builds the solution (about 5 minutes); a build that hangs fails here instead of after 6 hours.
+              timeout-minutes: 30
               run: |
                   hk fix --from-ref "$DEFAULT_BRANCH" --to-ref "$HEAD"
               env:

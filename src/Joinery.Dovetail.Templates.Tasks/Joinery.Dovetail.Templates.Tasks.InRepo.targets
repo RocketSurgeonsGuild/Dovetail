@@ -8,7 +8,12 @@
   <PropertyGroup>
     <_DovetailTemplatesTasksAssembly>$(MSBuildThisFileDirectory)bin/$(Configuration)/netstandard2.0/Joinery.Dovetail.Templates.Tasks.dll</_DovetailTemplatesTasksAssembly>
   </PropertyGroup>
-  <UsingTask TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailTemplatesTasksAssembly)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailTemplatesTasksAssembly)" TaskFactory="TaskHostFactory" Condition="'$(RsgApiTrackingOutput)' == ''" />
+  <!--
+      The api-tracking tool's build (it passes RsgApiTrackingOutput) loads the task in-process: on the Linux runners that build hung
+      with every node waiting on an idle task host. Its nodes don't outlive it (-nodeReuse:false), so none keeps the DLL.
+  -->
+  <UsingTask TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailTemplatesTasksAssembly)" Condition="'$(RsgApiTrackingOutput)' != ''" />
   <!--
       Builds the task first, for every project that could emit a template (any project importing Joinery.Dovetail.Templates.targets),
       except the task itself, the generator and the MSBuild SDK packages (DovetailSdkPackage), which run no templates. Not a real

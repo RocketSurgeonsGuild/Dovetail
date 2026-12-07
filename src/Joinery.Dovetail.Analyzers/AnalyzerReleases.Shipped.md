@@ -20,3 +20,11 @@ Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
 DT0006 | Dovetail | Warning | DT0006: the project's C# version is older than 12, so the generator emits nothing instead of code that wouldn't compile
 DT0017 | Dovetail | Error | DT0017: a joint has constructors but none that is public or internal, so the generated code can't create it; the joint is left out of the exports
+
+## Release 0.9.1
+
+### Removed Rules
+
+Rule ID | Category | Severity | Notes
+--------|----------|----------|-------
+DT0006 | Dovetail | Warning | DT0006: the project's C# version is older than 12, so the generator emits nothing instead of code that wouldn't compile

@@ -1,0 +1,22 @@
+#nullable enable
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+Joinery.Dovetail.DryIoc.ConfigureDryIoc
+Joinery.Dovetail.DryIoc.ConfigureDryIoc.ConfigureDryIoc() -> void
+Joinery.Dovetail.DryIoc.ConfigureDryIoc.Register(Joinery.Dovetail.IDovetailContext! context) -> void
+Joinery.Dovetail.DryIoc.DryIocDovetailServiceProviderFactory
+Joinery.Dovetail.DryIoc.DryIocDovetailServiceProviderFactory.CreateBuilder(Microsoft.Extensions.DependencyInjection.IServiceCollection! _) -> DryIoc.IContainer!
+Joinery.Dovetail.DryIoc.DryIocDovetailServiceProviderFactory.CreateServiceProvider(DryIoc.IContainer! containerBuilder) -> System.IServiceProvider!
+Joinery.Dovetail.DryIoc.DryIocDovetailServiceProviderFactory.DryIocDovetailServiceProviderFactory(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, DryIoc.IContainer! container) -> void
+Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint
+Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.PrivateDryIocAsyncJoint(Joinery.Dovetail.Joints.DryIocAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.PrivateDryIocJoint
+Joinery.Dovetail.Joints.PrivateDryIocJoint.PrivateDryIocJoint(Joinery.Dovetail.Joints.DryIocJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivateDryIocJoint.Register(Joinery.Dovetail.IDovetailContext! context, DryIoc.IContainer! container) -> void
+override Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.ToString() -> string?
+override Joinery.Dovetail.Joints.PrivateDryIocJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivateDryIocJoint.ToString() -> string?
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

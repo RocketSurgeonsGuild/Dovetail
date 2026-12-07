@@ -1,0 +1,22 @@
+#nullable enable
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+Joinery.Dovetail.Joints.PrivateStashboxAsyncJoint
+Joinery.Dovetail.Joints.PrivateStashboxAsyncJoint.PrivateStashboxAsyncJoint(Joinery.Dovetail.Joints.StashboxAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivateStashboxAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.PrivateStashboxJoint
+Joinery.Dovetail.Joints.PrivateStashboxJoint.PrivateStashboxJoint(Joinery.Dovetail.Joints.StashboxJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivateStashboxJoint.Register(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container) -> void
+Joinery.Dovetail.Stashbox.ConfigureStashbox
+Joinery.Dovetail.Stashbox.ConfigureStashbox.ConfigureStashbox() -> void
+Joinery.Dovetail.Stashbox.ConfigureStashbox.Register(Joinery.Dovetail.IDovetailContext! context) -> void
+Joinery.Dovetail.Stashbox.StashboxDovetailServiceProviderFactory
+Joinery.Dovetail.Stashbox.StashboxDovetailServiceProviderFactory.CreateBuilder(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Stashbox.IStashboxContainer!
+Joinery.Dovetail.Stashbox.StashboxDovetailServiceProviderFactory.CreateServiceProvider(Stashbox.IStashboxContainer! containerBuilder) -> System.IServiceProvider!
+Joinery.Dovetail.Stashbox.StashboxDovetailServiceProviderFactory.StashboxDovetailServiceProviderFactory(Joinery.Dovetail.IDovetailContext! context, Joinery.Dovetail.Stashbox.StashboxOptions! options, Stashbox.IStashboxContainer! container) -> void
+override Joinery.Dovetail.Joints.PrivateStashboxAsyncJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivateStashboxAsyncJoint.ToString() -> string?
+override Joinery.Dovetail.Joints.PrivateStashboxJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivateStashboxJoint.ToString() -> string?
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

@@ -1,0 +1,17 @@
+#nullable enable
+Joinery.Dovetail.Joints.HostApplicationAsyncJointDelegate<TBuilder>
+Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions
+Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureHostApplication<TBuilder>(Joinery.Dovetail.Joints.HostApplicationAsyncJointDelegate<TBuilder>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureHostApplication<TBuilder>(Joinery.Dovetail.Joints.HostApplicationJointDelegate<TBuilder>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.HostApplicationJointDelegate<TBuilder>
+Joinery.Dovetail.Joints.HostApplicationJointExtensions
+Joinery.Dovetail.Joints.IHostApplicationAsyncJoint<TBuilder>
+Joinery.Dovetail.Joints.IHostApplicationAsyncJoint<TBuilder>.Register(Joinery.Dovetail.IDovetailContext! context, TBuilder builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IHostApplicationJoint<TBuilder>
+Joinery.Dovetail.Joints.IHostApplicationJoint<TBuilder>.Register(Joinery.Dovetail.IDovetailContext! context, TBuilder builder) -> void
+static Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions.ConfigureHostApplication<TBuilder>(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.HostApplicationAsyncJointDelegate<TBuilder>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.HostApplicationHostBuilderExtensions.ConfigureHostApplication<TBuilder>(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.HostApplicationJointDelegate<TBuilder>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.HostApplicationJointExtensions.ApplyHostApplication<TBuilder>(this TBuilder builder, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.HostApplicationAsyncJointDelegate<TBuilder>.Invoke(Joinery.Dovetail.IDovetailContext! context, TBuilder builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.HostApplicationJointDelegate<TBuilder>.Invoke(Joinery.Dovetail.IDovetailContext! context, TBuilder builder) -> void

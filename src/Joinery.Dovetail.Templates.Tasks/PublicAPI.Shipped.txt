@@ -1,0 +1,14 @@
+#nullable enable
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.ExpandTemplate() -> void
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.File.get -> string!
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.File.set -> void
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.HostName.get -> string!
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.HostName.set -> void
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.HostType.get -> string!
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.HostType.set -> void
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.OutputFile.get -> string!
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.OutputFile.set -> void
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.Template.get -> Microsoft.Build.Framework.ITaskItem!
+Joinery.Dovetail.Templates.Tasks.ExpandTemplate.Template.set -> void
+override Joinery.Dovetail.Templates.Tasks.ExpandTemplate.Execute() -> bool

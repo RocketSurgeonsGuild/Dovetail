@@ -9,6 +9,11 @@
         <RootNamespace>Joinery.Dovetail.Analyzers</RootNamespace>
         <AssemblyName>Joinery.Dovetail.Analyzers</AssemblyName>
         <IsPackable>false</IsPackable>
+        <!--
+            These builds compile Joinery.Dovetail.Analyzers' sources for each supported Roslyn version; Joinery.Dovetail.Analyzers tracks
+            that API, so no PublicAPI/InternalAPI files (or public API analyzer) here.
+        -->
+        <RocketSurgeryPublicApiAnalyzers>false</RocketSurgeryPublicApiAnalyzers>
         <NoPackageAnalysis>true</NoPackageAnalysis>
         <GenerateDocumentationFile>false</GenerateDocumentationFile>
         <TargetFramework>netstandard2.0</TargetFramework>

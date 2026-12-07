@@ -1,0 +1,3 @@
+#nullable enable
+Joinery.Dovetail.Configuration.Toml.Rivets.Exports
+static Joinery.Dovetail.Configuration.Toml.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!

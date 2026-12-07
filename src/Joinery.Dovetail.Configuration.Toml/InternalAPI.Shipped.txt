@@ -1,0 +1,14 @@
+#nullable enable
+Joinery.Dovetail.Configuration.Toml.TomlBrowserJoint
+Joinery.Dovetail.Configuration.Toml.TomlBrowserJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Configuration.Toml.TomlBrowserJoint.TomlBrowserJoint() -> void
+Joinery.Dovetail.Configuration.Toml.TomlEmbeddedJoint
+Joinery.Dovetail.Configuration.Toml.TomlEmbeddedJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Configuration.Toml.TomlEmbeddedJoint.TomlEmbeddedJoint() -> void
+Joinery.Dovetail.Configuration.Toml.TomlJoint
+Joinery.Dovetail.Configuration.Toml.TomlJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Configuration.Toml.TomlJoint.TomlJoint() -> void
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!
