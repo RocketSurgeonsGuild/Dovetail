@@ -1,0 +1,324 @@
+#nullable enable
+const Joinery.Dovetail.DovetailCategory.Application = "Application" -> string!
+const Joinery.Dovetail.DovetailCategory.Core = "Core" -> string!
+const Joinery.Dovetail.DovetailEmbeddedConfiguration.AssemblyKey = "EmbeddedConfigurationAssembly" -> string!
+const Joinery.Dovetail.DovetailSettings.ConfigurationDirectory = "Dovetail:ConfigurationDirectory" -> string!
+Joinery.Dovetail.Attributes.AfterJointAttribute
+Joinery.Dovetail.Attributes.AfterJointAttribute.AfterJointAttribute(System.Type! type) -> void
+Joinery.Dovetail.Attributes.AfterJointAttribute<T>
+Joinery.Dovetail.Attributes.AfterJointAttribute<T>.AfterJointAttribute() -> void
+Joinery.Dovetail.Attributes.BeforeJointAttribute
+Joinery.Dovetail.Attributes.BeforeJointAttribute.BeforeJointAttribute(System.Type! type) -> void
+Joinery.Dovetail.Attributes.BeforeJointAttribute<T>
+Joinery.Dovetail.Attributes.BeforeJointAttribute<T>.BeforeJointAttribute() -> void
+Joinery.Dovetail.Attributes.DependentOfJointAttribute
+Joinery.Dovetail.Attributes.DependentOfJointAttribute.DependentOfJointAttribute(System.Type! type) -> void
+Joinery.Dovetail.Attributes.DependentOfJointAttribute<T>
+Joinery.Dovetail.Attributes.DependentOfJointAttribute<T>.DependentOfJointAttribute() -> void
+Joinery.Dovetail.Attributes.DependsOnJointAttribute
+Joinery.Dovetail.Attributes.DependsOnJointAttribute.DependsOnJointAttribute(System.Type! type) -> void
+Joinery.Dovetail.Attributes.DependsOnJointAttribute<T>
+Joinery.Dovetail.Attributes.DependsOnJointAttribute<T>.DependsOnJointAttribute() -> void
+Joinery.Dovetail.Attributes.DovetailCategoryAttribute
+Joinery.Dovetail.Attributes.DovetailCategoryAttribute.Category.get -> Joinery.Dovetail.DovetailCategory!
+Joinery.Dovetail.Attributes.DovetailCategoryAttribute.DovetailCategoryAttribute(string! category) -> void
+Joinery.Dovetail.Attributes.DovetailExportAttribute
+Joinery.Dovetail.Attributes.DovetailExportAttribute.DovetailExportAttribute() -> void
+Joinery.Dovetail.Attributes.DovetailHostTypeAttribute
+Joinery.Dovetail.Attributes.DovetailHostTypeAttribute.DovetailHostTypeAttribute(Joinery.Dovetail.DovetailHostType hostType) -> void
+Joinery.Dovetail.Attributes.DovetailHostTypeAttribute.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.Attributes.LiveJointAttribute
+Joinery.Dovetail.Attributes.LiveJointAttribute.LiveJointAttribute() -> void
+Joinery.Dovetail.Attributes.UnitTestJointAttribute
+Joinery.Dovetail.Attributes.UnitTestJointAttribute.UnitTestJointAttribute() -> void
+Joinery.Dovetail.Diagnostics.DiagnosticExtensions
+Joinery.Dovetail.Diagnostics.DiagnosticExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Diagnostics.DiagnosticExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).GetDiagnosticMetadata(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!>!
+Joinery.Dovetail.Diagnostics.DiagnosticExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.Diagnostics.DiagnosticExtensions.extension(Joinery.Dovetail.IDovetailContext!).GetDiagnosticMetadata(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!>!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.AssemblyName.get -> string!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.AssemblyName.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Category.get -> string!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Category.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ConnectsToJointTypes.get -> System.Collections.Immutable.ImmutableList<string!>!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ConnectsToJointTypes.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Deconstruct(out string! JointName, out string! AssemblyName, out System.Collections.Immutable.ImmutableList<string!>! ImplementsJointTypes, out System.Collections.Immutable.ImmutableList<string!>! ConnectsToJointTypes, out Joinery.Dovetail.DovetailHostType HostType, out string! Category, out System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!>! Dependencies) -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Dependencies.get -> System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!>!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Dependencies.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.DovetailDiagnosticMetadataJoint(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint! original) -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.DovetailDiagnosticMetadataJoint(string! JointName, string! AssemblyName, System.Collections.Immutable.ImmutableList<string!>! ImplementsJointTypes, System.Collections.Immutable.ImmutableList<string!>! ConnectsToJointTypes, Joinery.Dovetail.DovetailHostType HostType, string! Category, System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!>! Dependencies) -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.HostType.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ImplementsJointTypes.get -> System.Collections.Immutable.ImmutableList<string!>!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ImplementsJointTypes.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.JointName.get -> string!
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.JointName.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Deconstruct(out string! JointName, out string! AssemblyName, out System.Collections.Immutable.ImmutableList<string!>! ImplementsJointTypes, out System.Collections.Immutable.ImmutableList<string!>! ConnectsToJointTypes, out Joinery.Dovetail.DovetailHostType HostType, out string! Category, out System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!>! Dependencies, out Joinery.Dovetail.Infrastructure.DependencyDirection Direction) -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Direction.get -> Joinery.Dovetail.Infrastructure.DependencyDirection
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Direction.init -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.DovetailDiagnosticMetadataJointDependency(string! JointName, string! AssemblyName, System.Collections.Immutable.ImmutableList<string!>! ImplementsJointTypes, System.Collections.Immutable.ImmutableList<string!>! ConnectsToJointTypes, Joinery.Dovetail.DovetailHostType HostType, string! Category, System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!>! Dependencies, Joinery.Dovetail.Infrastructure.DependencyDirection Direction) -> void
+Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Equals(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency? other) -> bool
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!)
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!).Assembly.get -> System.Reflection.Assembly!
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!).GetConnectedTo() -> System.Collections.Generic.IEnumerable<System.Type!>!
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!).GetConnectedToStepNames() -> System.Collections.Generic.IEnumerable<string!>!
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!).GetStepNames() -> System.Collections.Generic.IEnumerable<string!>!
+Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.extension(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!).JointName.get -> string!
+Joinery.Dovetail.DovetailCategory
+Joinery.Dovetail.DovetailCategory.DovetailCategory(string! name) -> void
+Joinery.Dovetail.DovetailConfigurationContextExtensions
+Joinery.Dovetail.DovetailConfigurationContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailConfigurationContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Configuration.get -> Microsoft.Extensions.Configuration.IConfiguration!
+Joinery.Dovetail.DovetailContext
+Joinery.Dovetail.DovetailContext.Categories.get -> System.Collections.Immutable.ImmutableHashSet<Joinery.Dovetail.DovetailCategory!>!
+Joinery.Dovetail.DovetailContext.Categories.set -> void
+Joinery.Dovetail.DovetailContext.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.DovetailContext.Joints.get -> System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Infrastructure.IDovetailJoint!>!
+Joinery.Dovetail.DovetailContextBuilder
+Joinery.Dovetail.DovetailContextBuilder.AppendJoint(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJoint!>! conventions) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.AppendJoint(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>! conventions) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.AppendJoint<T>() -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.Categories.get -> System.Collections.Immutable.ImmutableHashSet<Joinery.Dovetail.DovetailCategory!>!
+Joinery.Dovetail.DovetailContextBuilder.CreateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Joinery.Dovetail.IDovetailContext!>
+Joinery.Dovetail.DovetailContextBuilder.ExceptJoint(params System.Collections.Generic.IEnumerable<System.Reflection.Assembly!>! assemblies) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.ExceptJoint(params System.Collections.Generic.IEnumerable<System.Type!>! types) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.PrependJoint(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJoint!>! conventions) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.PrependJoint(params System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>! conventions) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextBuilder.PrependJoint<T>() -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.DovetailContextExtensions
+Joinery.Dovetail.DovetailEmbeddedConfiguration
+Joinery.Dovetail.DovetailEmbeddedConfiguration.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailEmbeddedConfiguration.extension(Joinery.Dovetail.IDovetailContext!).EmbeddedConfigurationAssembly.get -> System.Reflection.Assembly?
+Joinery.Dovetail.DovetailExceptionPolicy
+Joinery.Dovetail.DovetailExceptionPolicyDelegate
+Joinery.Dovetail.DovetailHostBuilderExtensions
+Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.DovetailHostType.Live = 1 -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.DovetailHostType.Undefined = 0 -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.DovetailHostType.UnitTest = 2 -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.DovetailSettings
+Joinery.Dovetail.IDovetailContext
+Joinery.Dovetail.IDovetailContext.Assembly.get -> System.Reflection.Assembly!
+Joinery.Dovetail.IDovetailContext.Categories.get -> System.Collections.Immutable.ImmutableHashSet<Joinery.Dovetail.DovetailCategory!>!
+Joinery.Dovetail.IDovetailContext.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.IDovetailContext.Joints.get -> System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Infrastructure.IDovetailJoint!>!
+Joinery.Dovetail.ImportHelpers
+Joinery.Dovetail.Infrastructure.ConnectsJointAttribute<T>
+Joinery.Dovetail.Infrastructure.ConnectsJointAttribute<T>.ConnectsJointAttribute() -> void
+Joinery.Dovetail.Infrastructure.ConnectsJointAttribute<T>.JointName.get -> string!
+Joinery.Dovetail.Infrastructure.DependencyDirection
+Joinery.Dovetail.Infrastructure.DependencyDirection.DependentOf = 1 -> Joinery.Dovetail.Infrastructure.DependencyDirection
+Joinery.Dovetail.Infrastructure.DependencyDirection.DependsOn = 0 -> Joinery.Dovetail.Infrastructure.DependencyDirection
+Joinery.Dovetail.Infrastructure.DovetailContextBuilderExtensions
+Joinery.Dovetail.Infrastructure.DovetailContextBuilderFactory
+Joinery.Dovetail.Infrastructure.DovetailExecutor
+Joinery.Dovetail.Infrastructure.DovetailExecutor.AddHandler<TDovetail>(System.Action<TDovetail>! action) -> Joinery.Dovetail.Infrastructure.DovetailExecutor!
+Joinery.Dovetail.Infrastructure.DovetailExecutor.AddHandler<TDovetail>(System.Func<TDovetail, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! action) -> Joinery.Dovetail.Infrastructure.DovetailExecutor!
+Joinery.Dovetail.Infrastructure.DovetailExecutor.AddHandler<TDovetail>(System.Func<TDovetail, System.Threading.Tasks.ValueTask>! action) -> Joinery.Dovetail.Infrastructure.DovetailExecutor!
+Joinery.Dovetail.Infrastructure.DovetailExecutor.DovetailExecutor(Joinery.Dovetail.IDovetailContext! context) -> void
+Joinery.Dovetail.Infrastructure.DovetailExecutor.Execute() -> void
+Joinery.Dovetail.Infrastructure.DovetailExecutor.ExecuteAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Infrastructure.DovetailExecutor.ExecuteWithContext() -> Joinery.Dovetail.IDovetailContext!
+Joinery.Dovetail.Infrastructure.DovetailExecutor.ExecuteWithContextAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Joinery.Dovetail.IDovetailContext!>
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.Category.get -> Joinery.Dovetail.DovetailCategory!
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.Dependencies.get -> System.Collections.Generic.IReadOnlyCollection<Joinery.Dovetail.Infrastructure.IDovetailDependency!>!
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.Dependencies.set -> void
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.DovetailJointMetadata(Joinery.Dovetail.Infrastructure.IDovetailJoint! joint, Joinery.Dovetail.DovetailHostType hostType) -> void
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.DovetailJointMetadata(Joinery.Dovetail.Infrastructure.IDovetailJoint! joint, Joinery.Dovetail.DovetailHostType hostType, Joinery.Dovetail.DovetailCategory! category) -> void
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.Joint.get -> Joinery.Dovetail.Infrastructure.IDovetailJoint!
+Joinery.Dovetail.Infrastructure.DovetailJointMetadata.WithDependency(Joinery.Dovetail.Infrastructure.DependencyDirection direction, System.Type! type) -> Joinery.Dovetail.Infrastructure.DovetailJointMetadata!
+Joinery.Dovetail.Infrastructure.IDovetailDependency
+Joinery.Dovetail.Infrastructure.IDovetailDependency.Direction.get -> Joinery.Dovetail.Infrastructure.DependencyDirection
+Joinery.Dovetail.Infrastructure.IDovetailDependency.Type.get -> System.Type!
+Joinery.Dovetail.Infrastructure.IDovetailJoint
+Joinery.Dovetail.Infrastructure.IDovetailJoint.Priority.get -> int
+Joinery.Dovetail.Infrastructure.IDovetailJointDelegate
+Joinery.Dovetail.Infrastructure.IDovetailJointDelegate.Assembly.get -> System.Reflection.Assembly!
+Joinery.Dovetail.Infrastructure.IDovetailJointDelegate.Expression.get -> string!
+Joinery.Dovetail.Infrastructure.IDovetailJointMetadata
+Joinery.Dovetail.Infrastructure.IDovetailJointMetadata.Category.get -> Joinery.Dovetail.DovetailCategory!
+Joinery.Dovetail.Infrastructure.IDovetailJointMetadata.Dependencies.get -> System.Collections.Generic.IReadOnlyCollection<Joinery.Dovetail.Infrastructure.IDovetailDependency!>!
+Joinery.Dovetail.Infrastructure.IDovetailJointMetadata.HostType.get -> Joinery.Dovetail.DovetailHostType
+Joinery.Dovetail.Infrastructure.IDovetailJointMetadata.Joint.get -> Joinery.Dovetail.Infrastructure.IDovetailJoint!
+Joinery.Dovetail.Infrastructure.JointNameAttribute
+Joinery.Dovetail.Infrastructure.JointNameAttribute.JointNameAttribute(string! name) -> void
+Joinery.Dovetail.Infrastructure.JointNameAttribute.Name.get -> string!
+Joinery.Dovetail.Infrastructure.LoggingConnector
+Joinery.Dovetail.Infrastructure.LoggingConnector.LoggingConnector() -> void
+Joinery.Dovetail.Infrastructure.LoggingConnector.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Infrastructure.ServiceProviderDictionaryExtensions
+Joinery.Dovetail.Infrastructure.ServiceProviderFactoryAdapter
+Joinery.Dovetail.Joints.ConfigurationAsyncJointDelegate
+Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions
+Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureConfiguration(Joinery.Dovetail.Joints.ConfigurationAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureConfiguration(Joinery.Dovetail.Joints.ConfigurationJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.ConfigurationJointDelegate
+Joinery.Dovetail.Joints.ConfigurationJointExtensions
+Joinery.Dovetail.Joints.HostCreatedAsyncJointDelegate<THost>
+Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions
+Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureHostCreated<THost>(Joinery.Dovetail.Joints.HostCreatedAsyncJointDelegate<THost>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureHostCreated<THost>(Joinery.Dovetail.Joints.HostCreatedJointDelegate<THost>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.HostCreatedJointDelegate<THost>
+Joinery.Dovetail.Joints.HostCreatedJointExtensions
+Joinery.Dovetail.Joints.IConfigurationAsyncJoint
+Joinery.Dovetail.Joints.IConfigurationAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IConfigurationJoint
+Joinery.Dovetail.Joints.IConfigurationJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Joints.IHostCreatedAsyncJoint<THost>
+Joinery.Dovetail.Joints.IHostCreatedAsyncJoint<THost>.Register(Joinery.Dovetail.IDovetailContext! context, THost host, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IHostCreatedJoint<THost>
+Joinery.Dovetail.Joints.IHostCreatedJoint<THost>.Register(Joinery.Dovetail.IDovetailContext! context, THost host) -> void
+Joinery.Dovetail.Joints.ILoggingAsyncJoint
+Joinery.Dovetail.Joints.ILoggingAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Logging.ILoggingBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.ILoggingJoint
+Joinery.Dovetail.Joints.ILoggingJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Logging.ILoggingBuilder! builder) -> void
+Joinery.Dovetail.Joints.IServiceAsyncJoint
+Joinery.Dovetail.Joints.IServiceAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IServiceJoint
+Joinery.Dovetail.Joints.IServiceJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+Joinery.Dovetail.Joints.ISetupAsyncJoint
+Joinery.Dovetail.Joints.ISetupAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.ISetupJoint
+Joinery.Dovetail.Joints.ISetupJoint.Register(Joinery.Dovetail.IDovetailContext! context) -> void
+Joinery.Dovetail.Joints.LoggingAsyncJointDelegate
+Joinery.Dovetail.Joints.LoggingHostBuilderExtensions
+Joinery.Dovetail.Joints.LoggingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.LoggingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureLogging(Joinery.Dovetail.Joints.LoggingAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.LoggingHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureLogging(Joinery.Dovetail.Joints.LoggingJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.LoggingJointDelegate
+Joinery.Dovetail.Joints.LoggingJointExtensions
+Joinery.Dovetail.Joints.ServiceAsyncJointDelegate
+Joinery.Dovetail.Joints.ServiceHostBuilderExtensions
+Joinery.Dovetail.Joints.ServiceHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.ServiceHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureServices(Joinery.Dovetail.Joints.ServiceAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.ServiceHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureServices(Joinery.Dovetail.Joints.ServiceJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.ServiceJointDelegate
+Joinery.Dovetail.Joints.ServiceJointExtensions
+Joinery.Dovetail.Joints.SetupAsyncJointDelegate
+Joinery.Dovetail.Joints.SetupHostBuilderExtensions
+Joinery.Dovetail.Joints.SetupHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.SetupHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureSetup(Joinery.Dovetail.Joints.SetupAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.SetupHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureSetup(Joinery.Dovetail.Joints.SetupJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.SetupJointDelegate
+Joinery.Dovetail.Joints.SetupJointExtensions
+Joinery.Dovetail.Rivets.Exports
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Equals(object? obj) -> bool
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.GetHashCode() -> int
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ToString() -> string!
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.<Clone>$() -> Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency!
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Equals(object? obj) -> bool
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.GetHashCode() -> int
+override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.ToString() -> string!
+override Joinery.Dovetail.DovetailCategory.Equals(object? obj) -> bool
+override Joinery.Dovetail.DovetailCategory.GetHashCode() -> int
+override Joinery.Dovetail.DovetailCategory.ToString() -> string!
+override Joinery.Dovetail.Infrastructure.DovetailJointMetadata.GetHashCode() -> int
+override sealed Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.Equals(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? other) -> bool
+static Joinery.Dovetail.Diagnostics.DiagnosticExtensions.GetConnectedTo(System.Type! jointType) -> System.Collections.Generic.IEnumerable<System.Type!>!
+static Joinery.Dovetail.Diagnostics.DiagnosticExtensions.GetConnectedToStepNames(System.Type! jointType) -> System.Collections.Generic.IEnumerable<string!>!
+static Joinery.Dovetail.Diagnostics.DiagnosticExtensions.GetDiagnosticMetadata(this Joinery.Dovetail.DovetailContextBuilder! builder, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!>!
+static Joinery.Dovetail.Diagnostics.DiagnosticExtensions.GetDiagnosticMetadata(this Joinery.Dovetail.IDovetailContext! builder, params System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!>!
+static Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.operator !=(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? left, Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? right) -> bool
+static Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.operator ==(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? left, Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? right) -> bool
+static Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.operator !=(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency? left, Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency? right) -> bool
+static Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency.operator ==(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency? left, Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJointDependency? right) -> bool
+static Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.GetConnectedTo(this Joinery.Dovetail.Infrastructure.IDovetailJointMetadata! metadata) -> System.Collections.Generic.IEnumerable<System.Type!>!
+static Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.GetConnectedToStepNames(this Joinery.Dovetail.Infrastructure.IDovetailJointMetadata! metadata) -> System.Collections.Generic.IEnumerable<string!>!
+static Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.GetStepNames(this Joinery.Dovetail.Infrastructure.IDovetailJointMetadata! metadata) -> System.Collections.Generic.IEnumerable<string!>!
+static Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.get_Assembly(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata! metadata) -> System.Reflection.Assembly!
+static Joinery.Dovetail.Diagnostics.DovetailMetadataDiagnosticExtensions.get_JointName(Joinery.Dovetail.Infrastructure.IDovetailJointMetadata! metadata) -> string!
+static Joinery.Dovetail.DovetailCategory.implicit operator Joinery.Dovetail.DovetailCategory!(string! category) -> Joinery.Dovetail.DovetailCategory!
+static Joinery.Dovetail.DovetailCategory.implicit operator string!(Joinery.Dovetail.DovetailCategory! category) -> string!
+static Joinery.Dovetail.DovetailCategory.ValueComparer.get -> System.Collections.Generic.IEqualityComparer<Joinery.Dovetail.DovetailCategory!>!
+static Joinery.Dovetail.DovetailConfigurationContextExtensions.get_Configuration(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Configuration.IConfiguration!
+static Joinery.Dovetail.DovetailContext.FromAsync(Joinery.Dovetail.DovetailContextBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Joinery.Dovetail.IDovetailContext!>
+static Joinery.Dovetail.DovetailContextBuilder.Create(System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>! conventions, System.Collections.Generic.IDictionary<object!, object!>! properties, Joinery.Dovetail.DovetailHostType hostType, System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailContextBuilder.Create(System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>! conventions, System.Collections.Generic.IDictionary<object!, object!>! properties, System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailContextExtensions.AddIfMissing(this Joinery.Dovetail.IDovetailContext! context, System.Type! key, object! value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.AddIfMissing<T>(this Joinery.Dovetail.IDovetailContext! context, string! key, T value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.AddIfMissing<T>(this Joinery.Dovetail.IDovetailContext! context, T value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.Get<T>(this Joinery.Dovetail.IDovetailContext! context) -> T?
+static Joinery.Dovetail.DovetailContextExtensions.Get<T>(this Joinery.Dovetail.IDovetailContext! context, string! key) -> T?
+static Joinery.Dovetail.DovetailContextExtensions.GetHostType(this Joinery.Dovetail.IDovetailContext! context) -> Joinery.Dovetail.DovetailHostType
+static Joinery.Dovetail.DovetailContextExtensions.GetOrAdd<T>(this Joinery.Dovetail.IDovetailContext! context, string! key, System.Func<T!>! factory) -> T!
+static Joinery.Dovetail.DovetailContextExtensions.GetOrAdd<T>(this Joinery.Dovetail.IDovetailContext! context, System.Func<T!>! factory) -> T!
+static Joinery.Dovetail.DovetailContextExtensions.IsUnitTestHost(this Joinery.Dovetail.IDovetailContext! context) -> bool
+static Joinery.Dovetail.DovetailContextExtensions.RegisterJoints(this Joinery.Dovetail.IDovetailContext! context, System.Action<Joinery.Dovetail.Infrastructure.DovetailExecutor!>! configure) -> void
+static Joinery.Dovetail.DovetailContextExtensions.RegisterJointsAsync(this Joinery.Dovetail.IDovetailContext! context, System.Action<Joinery.Dovetail.Infrastructure.DovetailExecutor!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.DovetailContextExtensions.RegisterJointsWithContext(this Joinery.Dovetail.IDovetailContext! context, System.Action<Joinery.Dovetail.Infrastructure.DovetailExecutor!>! configure) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.RegisterJointsWithContextAsync(this Joinery.Dovetail.IDovetailContext! context, System.Action<Joinery.Dovetail.Infrastructure.DovetailExecutor!>! configure, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Joinery.Dovetail.IDovetailContext!>
+static Joinery.Dovetail.DovetailContextExtensions.Require<T>(this Joinery.Dovetail.IDovetailContext! context) -> T
+static Joinery.Dovetail.DovetailContextExtensions.Require<T>(this Joinery.Dovetail.IDovetailContext! context, string! key) -> T
+static Joinery.Dovetail.DovetailContextExtensions.Set(this Joinery.Dovetail.IDovetailContext! context, System.Type! key, object! value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.Set<T>(this Joinery.Dovetail.IDovetailContext! context, string! key, T value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailContextExtensions.Set<T>(this Joinery.Dovetail.IDovetailContext! context, T value) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailEmbeddedConfiguration.GetConventionalFileNames(Joinery.Dovetail.IDovetailContext! context, params System.ReadOnlySpan<string!> extensions) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Joinery.Dovetail.DovetailEmbeddedConfiguration.get_EmbeddedConfigurationAssembly(Joinery.Dovetail.IDovetailContext! context) -> System.Reflection.Assembly?
+static Joinery.Dovetail.DovetailEmbeddedConfiguration.OpenResource(System.Reflection.Assembly! assembly, params System.ReadOnlySpan<string!> fileNames) -> System.IO.Stream?
+static Joinery.Dovetail.DovetailExceptionPolicy.IgnoreNotSupported.get -> Joinery.Dovetail.DovetailExceptionPolicyDelegate!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.AddIfMissing(this Joinery.Dovetail.DovetailContextBuilder! builder, System.Type! key, object! value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.AddIfMissing<T>(this Joinery.Dovetail.DovetailContextBuilder! builder, string! key, T value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.AddIfMissing<T>(this Joinery.Dovetail.DovetailContextBuilder! builder, T value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Get<T>(this Joinery.Dovetail.DovetailContextBuilder! context) -> T?
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Get<T>(this Joinery.Dovetail.DovetailContextBuilder! context, string! key) -> T?
+static Joinery.Dovetail.DovetailHostBuilderExtensions.GetHostType(this Joinery.Dovetail.DovetailContextBuilder! context) -> Joinery.Dovetail.DovetailHostType
+static Joinery.Dovetail.DovetailHostBuilderExtensions.GetOrAdd<T>(this Joinery.Dovetail.DovetailContextBuilder! builder, string! key, System.Func<T!>! factory) -> T!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.GetOrAdd<T>(this Joinery.Dovetail.DovetailContextBuilder! builder, System.Func<T!>! factory) -> T!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.IsUnitTestHost(this Joinery.Dovetail.DovetailContextBuilder! context) -> bool
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Require<T>(this Joinery.Dovetail.DovetailContextBuilder! context) -> T
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Require<T>(this Joinery.Dovetail.DovetailContextBuilder! context, string! key) -> T
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Set(this Joinery.Dovetail.DovetailContextBuilder! context, System.Type! key, object! value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Set<T>(this Joinery.Dovetail.DovetailContextBuilder! context, string! key, T value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.Set<T>(this Joinery.Dovetail.DovetailContextBuilder! context, T value) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.DovetailContextBuilder! builder, Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>! serviceProviderFactory) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.DovetailContextBuilder! builder, System.Func<Joinery.Dovetail.IDovetailContext!, Microsoft.Extensions.DependencyInjection.IServiceCollection!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>!>>! serviceProviderFactory) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.DovetailContextBuilder! builder, System.Func<Joinery.Dovetail.IDovetailContext!, Microsoft.Extensions.DependencyInjection.IServiceCollection!, System.Threading.Tasks.ValueTask<Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>!>>! serviceProviderFactory) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.IDovetailContext! builder, Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>! serviceProviderFactory) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.IDovetailContext! builder, System.Func<Joinery.Dovetail.IDovetailContext!, Microsoft.Extensions.DependencyInjection.IServiceCollection!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>!>>! serviceProviderFactory) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailHostBuilderExtensions.UseServiceProviderFactory<TContainerBuilder>(this Joinery.Dovetail.IDovetailContext! builder, System.Func<Joinery.Dovetail.IDovetailContext!, Microsoft.Extensions.DependencyInjection.IServiceCollection!, System.Threading.Tasks.ValueTask<Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>!>>! serviceProviderFactory) -> Joinery.Dovetail.IDovetailContext!
+static Joinery.Dovetail.DovetailSettings.GetConfiguredDirectory(Microsoft.Extensions.Configuration.IConfiguration? configuration) -> string?
+static Joinery.Dovetail.DovetailSettings.GetEntryPointFileDirectory() -> string?
+static Joinery.Dovetail.ImportHelpers.Rivets.get -> Joinery.Dovetail.Infrastructure.DovetailContextBuilderFactory?
+static Joinery.Dovetail.ImportHelpers.Rivets.set -> void
+static Joinery.Dovetail.Infrastructure.DovetailContextBuilderExtensions.CreateServiceProvider(this Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.IServiceProvider!>
+static Joinery.Dovetail.Infrastructure.DovetailJointMetadata.FromFactory(System.Func<System.IServiceProvider!, Joinery.Dovetail.Infrastructure.IDovetailJoint!>! factory, Joinery.Dovetail.DovetailHostType hostType, Joinery.Dovetail.DovetailCategory! category) -> Joinery.Dovetail.Infrastructure.DovetailJointMetadata!
+static Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions.ConfigureConfiguration(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.ConfigurationAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.ConfigurationHostBuilderExtensions.ConfigureConfiguration(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.ConfigurationJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.ConfigurationJointExtensions.ApplyConfiguration(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions.ConfigureHostCreated<THost>(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.HostCreatedAsyncJointDelegate<THost>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.HostCreatedHostBuilderExtensions.ConfigureHostCreated<THost>(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.HostCreatedJointDelegate<THost>! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.HostCreatedJointExtensions.ApplyHostCreated<THost>(this THost host, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Joints.LoggingHostBuilderExtensions.ConfigureLogging(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.LoggingAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.LoggingHostBuilderExtensions.ConfigureLogging(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.LoggingJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.LoggingJointExtensions.ApplyLogging(this Microsoft.Extensions.Logging.ILoggingBuilder! builder, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Joints.ServiceHostBuilderExtensions.ConfigureServices(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.ServiceAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.ServiceHostBuilderExtensions.ConfigureServices(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.ServiceJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.ServiceJointExtensions.ApplyService(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Joints.SetupHostBuilderExtensions.ConfigureSetup(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SetupAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.SetupHostBuilderExtensions.ConfigureSetup(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SetupJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.SetupJointExtensions.ApplySetup(this Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.<Clone>$() -> Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!
+virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.EqualityContract.get -> System.Type!
+virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Equals(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? other) -> bool
+virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Joinery.Dovetail.DovetailExceptionPolicyDelegate.Invoke(System.Exception! exception) -> bool
+virtual Joinery.Dovetail.Infrastructure.DovetailContextBuilderFactory.Invoke(System.Collections.Generic.IDictionary<object!, object!>? properties = null, System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>? categories = null) -> Joinery.Dovetail.DovetailContextBuilder!
+virtual Joinery.Dovetail.Infrastructure.ServiceProviderFactoryAdapter.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<object!>!>
+virtual Joinery.Dovetail.Joints.ConfigurationAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.ConfigurationJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+virtual Joinery.Dovetail.Joints.HostCreatedAsyncJointDelegate<THost>.Invoke(Joinery.Dovetail.IDovetailContext! context, THost host, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.HostCreatedJointDelegate<THost>.Invoke(Joinery.Dovetail.IDovetailContext! context, THost host) -> void
+virtual Joinery.Dovetail.Joints.LoggingAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Logging.ILoggingBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.LoggingJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Logging.ILoggingBuilder! builder) -> void
+virtual Joinery.Dovetail.Joints.ServiceAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.ServiceJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+virtual Joinery.Dovetail.Joints.SetupAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.SetupJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context) -> void

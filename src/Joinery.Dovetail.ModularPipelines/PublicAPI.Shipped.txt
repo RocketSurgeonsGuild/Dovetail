@@ -1,0 +1,17 @@
+#nullable enable
+Joinery.Dovetail.Joints.IPipelineBuilderAsyncJoint
+Joinery.Dovetail.Joints.IPipelineBuilderAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IPipelineBuilderJoint
+Joinery.Dovetail.Joints.IPipelineBuilderJoint.Register(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder) -> void
+Joinery.Dovetail.Joints.PipelineBuilderAsyncJointDelegate
+Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions
+Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigurePipelineBuilder(Joinery.Dovetail.Joints.PipelineBuilderAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigurePipelineBuilder(Joinery.Dovetail.Joints.PipelineBuilderJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.PipelineBuilderJointDelegate
+Joinery.Dovetail.Joints.PipelineBuilderJointExtensions
+static Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions.ConfigurePipelineBuilder(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.PipelineBuilderAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.PipelineBuilderHostBuilderExtensions.ConfigurePipelineBuilder(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.PipelineBuilderJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.PipelineBuilderJointExtensions.ApplyPipelineBuilder(this ModularPipelines.PipelineBuilder! builder, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.PipelineBuilderAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.PipelineBuilderJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder) -> void

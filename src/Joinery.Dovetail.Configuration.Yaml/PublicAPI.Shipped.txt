@@ -1,0 +1,16 @@
+#nullable enable
+Joinery.Dovetail.Configuration.Yaml.Rivets.Exports
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationProvider
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationProvider.YamlConfigurationProvider(Joinery.Dovetail.Configuration.Yaml.YamlConfigurationSource! source) -> void
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationSource
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationSource.YamlConfigurationSource() -> void
+override Joinery.Dovetail.Configuration.Yaml.YamlConfigurationProvider.Load(System.IO.Stream! stream) -> void
+override Joinery.Dovetail.Configuration.Yaml.YamlConfigurationSource.Build(Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> Microsoft.Extensions.Configuration.IConfigurationProvider!
+static Joinery.Dovetail.Configuration.Yaml.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, Microsoft.Extensions.FileProviders.IFileProvider? provider, string! path, bool optional, bool reloadOnChange) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path, bool optional) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, string! path, bool optional, bool reloadOnChange) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlFile(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Action<Joinery.Dovetail.Configuration.Yaml.YamlConfigurationSource!>! configureSource) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.AddYamlStream(this Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.IO.Stream! stream) -> Microsoft.Extensions.Configuration.IConfigurationBuilder!

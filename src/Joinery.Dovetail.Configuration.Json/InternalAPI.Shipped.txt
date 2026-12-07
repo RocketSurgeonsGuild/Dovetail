@@ -1,0 +1,14 @@
+#nullable enable
+Joinery.Dovetail.Configuration.Json.JsonBrowserJoint
+Joinery.Dovetail.Configuration.Json.JsonBrowserJoint.JsonBrowserJoint() -> void
+Joinery.Dovetail.Configuration.Json.JsonBrowserJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Configuration.Json.JsonEmbeddedJoint
+Joinery.Dovetail.Configuration.Json.JsonEmbeddedJoint.JsonEmbeddedJoint() -> void
+Joinery.Dovetail.Configuration.Json.JsonEmbeddedJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Configuration.Json.JsonJoint
+Joinery.Dovetail.Configuration.Json.JsonJoint.JsonJoint() -> void
+Joinery.Dovetail.Configuration.Json.JsonJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

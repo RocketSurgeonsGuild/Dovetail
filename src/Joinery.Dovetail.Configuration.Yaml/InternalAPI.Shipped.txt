@@ -1,0 +1,25 @@
+#nullable enable
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationProvider
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationProvider.StaticConfigurationProvider(System.Collections.Generic.IDictionary<string!, string?>! data) -> void
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationSource
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationSource.Build(Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> Microsoft.Extensions.Configuration.IConfigurationProvider!
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationSource.Data.get -> System.Collections.Generic.IDictionary<string!, string?>!
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationSource.Data.set -> void
+Joinery.Dovetail.Configuration.Yaml.StaticConfigurationSource.StaticConfigurationSource() -> void
+Joinery.Dovetail.Configuration.Yaml.YamlBrowserJoint
+Joinery.Dovetail.Configuration.Yaml.YamlBrowserJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Configuration.Yaml.YamlBrowserJoint.YamlBrowserJoint() -> void
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationStreamParser
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationStreamParser.Parse(System.IO.Stream! input) -> System.Collections.Generic.IDictionary<string!, string?>!
+Joinery.Dovetail.Configuration.Yaml.YamlConfigurationStreamParser.YamlConfigurationStreamParser() -> void
+Joinery.Dovetail.Configuration.Yaml.YamlEmbeddedJoint
+Joinery.Dovetail.Configuration.Yaml.YamlEmbeddedJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Configuration.Yaml.YamlEmbeddedJoint.YamlEmbeddedJoint() -> void
+Joinery.Dovetail.Configuration.Yaml.YamlJoint
+Joinery.Dovetail.Configuration.Yaml.YamlJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
+Joinery.Dovetail.Configuration.Yaml.YamlJoint.YamlJoint() -> void
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.CreateYamlConfigurationSource(System.IO.Stream! stream) -> Microsoft.Extensions.Configuration.IConfigurationSource!
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

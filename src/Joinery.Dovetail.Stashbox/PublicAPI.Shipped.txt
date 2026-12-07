@@ -1,0 +1,33 @@
+#nullable enable
+Joinery.Dovetail.Joints.IStashboxAsyncJoint
+Joinery.Dovetail.Joints.IStashboxAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.IStashboxJoint
+Joinery.Dovetail.Joints.IStashboxJoint.Register(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container) -> void
+Joinery.Dovetail.Joints.StashboxAsyncJointDelegate
+Joinery.Dovetail.Joints.StashboxHostBuilderExtensions
+Joinery.Dovetail.Joints.StashboxHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!)
+Joinery.Dovetail.Joints.StashboxHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureStashbox(Joinery.Dovetail.Joints.StashboxAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.StashboxHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureStashbox(Joinery.Dovetail.Joints.StashboxJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+Joinery.Dovetail.Joints.StashboxJointDelegate
+Joinery.Dovetail.Joints.StashboxJointExtensions
+Joinery.Dovetail.Stashbox.Rivets.Exports
+Joinery.Dovetail.Stashbox.StashboxJoint
+Joinery.Dovetail.Stashbox.StashboxJoint.StashboxJoint() -> void
+Joinery.Dovetail.Stashbox.StashboxOptions
+Joinery.Dovetail.Stashbox.StashboxOptions.ConfigureContainer.get -> System.Action<Stashbox.Configuration.ContainerConfigurator!>?
+Joinery.Dovetail.Stashbox.StashboxOptions.ConfigureContainer.set -> void
+Joinery.Dovetail.Stashbox.StashboxOptions.StashboxOptions() -> void
+Joinery.Dovetail.Stashbox.StashboxOptions.ValidateLifetimesInDevelopment.get -> bool
+Joinery.Dovetail.Stashbox.StashboxOptions.ValidateLifetimesInDevelopment.set -> void
+Joinery.Dovetail.Stashbox.StashboxOptions.ValidateOnBuild.get -> bool
+Joinery.Dovetail.Stashbox.StashboxOptions.ValidateOnBuild.set -> void
+Joinery.Dovetail.Stashbox.StashboxOptionsExtensions
+Joinery.Dovetail.Stashbox.StashboxOptionsExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.Stashbox.StashboxOptionsExtensions.extension(Joinery.Dovetail.IDovetailContext!).StashboxOptions.get -> Joinery.Dovetail.Stashbox.StashboxOptions!
+static Joinery.Dovetail.Joints.StashboxHostBuilderExtensions.ConfigureStashbox(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.StashboxAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.StashboxHostBuilderExtensions.ConfigureStashbox(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.StashboxJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
+static Joinery.Dovetail.Joints.StashboxJointExtensions.ApplyStashbox(this Stashbox.IStashboxContainer! container, Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static Joinery.Dovetail.Stashbox.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
+static Joinery.Dovetail.Stashbox.StashboxOptionsExtensions.get_StashboxOptions(Joinery.Dovetail.IDovetailContext! context) -> Joinery.Dovetail.Stashbox.StashboxOptions!
+virtual Joinery.Dovetail.Joints.StashboxAsyncJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+virtual Joinery.Dovetail.Joints.StashboxJointDelegate.Invoke(Joinery.Dovetail.IDovetailContext! context, Stashbox.IStashboxContainer! container) -> void

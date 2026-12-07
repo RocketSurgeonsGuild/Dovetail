@@ -1,0 +1,19 @@
+#nullable enable
+const ModularPipelines.Generated.RuntimeMetadataRegistration.CommandSchemaVersion = 4 -> int
+const ModularPipelines.Generated.RuntimeMetadataRegistration.SchemaVersion = 2 -> int
+Joinery.Dovetail.DovetailHostingContextExtensions
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
+Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
+Joinery.Dovetail.Joints.PrivatePipelineBuilderAsyncJoint
+Joinery.Dovetail.Joints.PrivatePipelineBuilderAsyncJoint.PrivatePipelineBuilderAsyncJoint(Joinery.Dovetail.Joints.PipelineBuilderAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivatePipelineBuilderAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+Joinery.Dovetail.Joints.PrivatePipelineBuilderJoint
+Joinery.Dovetail.Joints.PrivatePipelineBuilderJoint.PrivatePipelineBuilderJoint(Joinery.Dovetail.Joints.PipelineBuilderJointDelegate! fromDelegate, int priority, string? expression = null) -> void
+Joinery.Dovetail.Joints.PrivatePipelineBuilderJoint.Register(Joinery.Dovetail.IDovetailContext! context, ModularPipelines.PipelineBuilder! builder) -> void
+ModularPipelines.Generated.RuntimeMetadataRegistration
+override Joinery.Dovetail.Joints.PrivatePipelineBuilderAsyncJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivatePipelineBuilderAsyncJoint.ToString() -> string?
+override Joinery.Dovetail.Joints.PrivatePipelineBuilderJoint.GetHashCode() -> int
+override Joinery.Dovetail.Joints.PrivatePipelineBuilderJoint.ToString() -> string?
+static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!
+static ModularPipelines.Generated.RuntimeMetadataRegistration.Register() -> void
