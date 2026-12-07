@@ -14,7 +14,7 @@ A class to help with executing conventions
 
 - Name: `AddHandler(Action<TDovetail>)`
 - Returns: [DovetailExecutor](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/dovetailexecutor.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
 
 Add a synchronous convention
 
@@ -44,7 +44,7 @@ public class DovetailExecutor
 
 - Name: `AddHandler(Func<TDovetail, ValueTask>)`
 - Returns: [DovetailExecutor](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/dovetailexecutor.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
 
 Add an asynchronous convention
 
@@ -74,7 +74,7 @@ public class DovetailExecutor
 
 - Name: `AddHandler(Func<TDovetail, CancellationToken, ValueTask>)`
 - Returns: [DovetailExecutor](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/dovetailexecutor.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs)
 
 Add an asynchronous convention
 
@@ -103,7 +103,7 @@ public class DovetailExecutor
 ## Execute
 
 - Name: `Execute`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L92-L99)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L92-L99)
 
 Run all the conventions
 
@@ -124,7 +124,7 @@ public class DovetailExecutor
 
 - Name: `ExecuteAsync(CancellationToken)`
 - Returns: `ValueTask`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L126-L138)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L126-L138)
 
 Run all the conventions
 
@@ -154,7 +154,7 @@ public class DovetailExecutor
 
 - Name: `ExecuteWithContext`
 - Returns: [IDovetailContext](/Dovetail/pr-preview/pr-500/api/joinery.dovetail/idovetailcontext.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L108-L115)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L108-L115)
 
 Run all the conventions
 
@@ -179,7 +179,7 @@ public class DovetailExecutor
 
 - Name: `ExecuteWithContextAsync(CancellationToken)`
 - Returns: `ValueTask<IDovetailContext>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.a8ed1c2042a0cfea3f77ac9a1637cb9f43665a64/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L148-L162)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.32693d9ea29b3d2ba30ff6044a47eb6a9e102014/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L148-L162)
 
 Run all the conventions
 
