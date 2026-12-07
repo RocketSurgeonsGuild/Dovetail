@@ -66,7 +66,10 @@ jobs:
             # autofix.ci uploads the diff and commits it back to the PR (incl. forks).
             - name: 🧹 Lint (hk fix)
               if: github.event_name == 'pull_request'
+              # TEMPORARY (diagnosing the api-tracking build hang on Linux): dump the process tree while hk runs.
+              timeout-minutes: 20
               run: |
+                  ( for m in 6 10 14; do sleep 240; echo "::group::process tree (~${m} min)"; ps -eo pid,ppid,etime,stat,pcpu,rss,args --forest | cut -c1-500; echo "::endgroup::"; done ) &
                   hk fix --from-ref "$DEFAULT_BRANCH" --to-ref "$HEAD"
               env:
                   DEFAULT_BRANCH: ${{ github.event.pull_request.base.sha }}
