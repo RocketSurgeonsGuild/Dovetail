@@ -66,22 +66,13 @@ jobs:
             # autofix.ci uploads the diff and commits it back to the PR (incl. forks).
             - name: 🧹 Lint (hk fix)
               if: github.event_name == 'pull_request'
-              # TEMPORARY (diagnosing the api-tracking build hang on Linux): dump the process tree while hk runs.
-              timeout-minutes: 12
+              # The api-tracking step builds the solution (about 5 minutes); a build that hangs fails here instead of after 6 hours.
+              timeout-minutes: 30
               run: |
-                  ( for m in 6 10 14; do sleep 240; echo "::group::process tree (~${m} min)"; ps -eo pid,ppid,etime,stat,pcpu,rss,args --forest | cut -c1-500; echo "::endgroup::"; done ) &
                   hk fix --from-ref "$DEFAULT_BRANCH" --to-ref "$HEAD"
               env:
                   DEFAULT_BRANCH: ${{ github.event.pull_request.base.sha }}
                   HEAD: ${{ github.event.pull_request.head.sha }}
-            # TEMPORARY (diagnosing the api-tracking build hang on Linux).
-            - name: Upload the api-tracking build log
-              if: always()
-              uses: actions/upload-artifact@v7
-              with:
-                  name: api-tracking-binlog
-                  path: /tmp/api-tracking/
-                  if-no-files-found: warn
             # Must be the LAST step: pushes the working-tree changes back as a
             # verified commit (and fails the check when a fix was needed).
             - name: ✍️ Apply fixes (autofix.ci)
