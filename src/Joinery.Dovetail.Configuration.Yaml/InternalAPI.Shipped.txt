@@ -18,8 +18,4 @@ Joinery.Dovetail.Configuration.Yaml.YamlEmbeddedJoint.YamlEmbeddedJoint() -> voi
 Joinery.Dovetail.Configuration.Yaml.YamlJoint
 Joinery.Dovetail.Configuration.Yaml.YamlJoint.Register(Joinery.Dovetail.IDovetailContext! context, Microsoft.Extensions.Configuration.IConfigurationBuilder! builder) -> void
 Joinery.Dovetail.Configuration.Yaml.YamlJoint.YamlJoint() -> void
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 static Joinery.Dovetail.Configuration.Yaml.YamlConfigurationExtensions.CreateYamlConfigurationSource(System.IO.Stream! stream) -> Microsoft.Extensions.Configuration.IConfigurationSource!
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

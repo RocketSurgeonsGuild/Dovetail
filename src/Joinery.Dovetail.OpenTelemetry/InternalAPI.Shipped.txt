@@ -1,7 +1,4 @@
 #nullable enable
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.Joints.PrivateOpenTelemetryAsyncJoint
 Joinery.Dovetail.Joints.PrivateOpenTelemetryAsyncJoint.PrivateOpenTelemetryAsyncJoint(Joinery.Dovetail.Joints.OpenTelemetryAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
 Joinery.Dovetail.Joints.PrivateOpenTelemetryAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, OpenTelemetry.IOpenTelemetryBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
@@ -12,4 +9,3 @@ override Joinery.Dovetail.Joints.PrivateOpenTelemetryAsyncJoint.GetHashCode() ->
 override Joinery.Dovetail.Joints.PrivateOpenTelemetryAsyncJoint.ToString() -> string?
 override Joinery.Dovetail.Joints.PrivateOpenTelemetryJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateOpenTelemetryJoint.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

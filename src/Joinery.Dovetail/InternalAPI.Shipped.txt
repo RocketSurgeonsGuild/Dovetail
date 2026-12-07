@@ -3,9 +3,6 @@ Joinery.Dovetail.DovetailContext.DovetailContext(System.Collections.Generic.IEnu
 Joinery.Dovetail.DovetailContext.Metadata.get -> System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
 Joinery.Dovetail.DovetailContextBuilder.Metadata.get -> System.Collections.Generic.List<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
 Joinery.Dovetail.DovetailContextBuilder.Properties.get -> Joinery.Dovetail.Infrastructure.IDovetailDictionary!
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.IDovetailContext.ExceptionPolicy.get -> Joinery.Dovetail.DovetailExceptionPolicyDelegate!
 Joinery.Dovetail.IDovetailContext.Metadata.get -> System.Collections.Immutable.ImmutableList<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
 Joinery.Dovetail.IDovetailContext.Properties.get -> Joinery.Dovetail.Infrastructure.IDovetailDictionary!
@@ -134,7 +131,6 @@ override Joinery.Dovetail.Joints.PrivateSetupAsyncJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateSetupAsyncJoint.ToString() -> string?
 override Joinery.Dovetail.Joints.PrivateSetupJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateSetupJoint.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!
 static Joinery.Dovetail.Infrastructure.DovetailDependency.operator !=(Joinery.Dovetail.Infrastructure.DovetailDependency left, Joinery.Dovetail.Infrastructure.DovetailDependency right) -> bool
 static Joinery.Dovetail.Infrastructure.DovetailDependency.operator ==(Joinery.Dovetail.Infrastructure.DovetailDependency left, Joinery.Dovetail.Infrastructure.DovetailDependency right) -> bool
 static Joinery.Dovetail.Infrastructure.DovetailResolver.LoadedCategories(System.Collections.Generic.IEnumerable<Joinery.Dovetail.DovetailCategory!>! categories) -> System.Collections.Immutable.ImmutableHashSet<Joinery.Dovetail.DovetailCategory!>!
