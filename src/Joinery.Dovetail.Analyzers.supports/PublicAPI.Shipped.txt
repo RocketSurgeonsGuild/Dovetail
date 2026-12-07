@@ -1,8 +1,0 @@
-#nullable enable
-Joinery.Dovetail.DovetailAttributesGenerator
-Joinery.Dovetail.DovetailAttributesGenerator.DovetailAttributesGenerator() -> void
-Joinery.Dovetail.DovetailAttributesGenerator.Initialize(Microsoft.CodeAnalysis.IncrementalGeneratorInitializationContext context) -> void
-Joinery.Dovetail.DovetailJointAnalyzer
-Joinery.Dovetail.DovetailJointAnalyzer.DovetailJointAnalyzer() -> void
-override Joinery.Dovetail.DovetailJointAnalyzer.Initialize(Microsoft.CodeAnalysis.Diagnostics.AnalysisContext! context) -> void
-override Joinery.Dovetail.DovetailJointAnalyzer.SupportedDiagnostics.get -> System.Collections.Immutable.ImmutableArray<Microsoft.CodeAnalysis.DiagnosticDescriptor!>
