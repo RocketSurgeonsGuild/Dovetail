@@ -13,7 +13,7 @@ A YAML file based `Configuration.FileConfigurationProvider`.
 ## YamlConfigurationProvider(YamlConfigurationSource)
 
 - Name: `Constructor(YamlConfigurationSource)`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.209536fbce7847a1dc548b047da342e0faeb71ec/src/Joinery.Dovetail.Configuration.Yaml/YamlConfigurationProvider.cs#L14)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-500-merge.Sha.bef0cb8b0d7267ac1cfcad96f05d1b7a9ea0b8ee/src/Joinery.Dovetail.Configuration.Yaml/YamlConfigurationProvider.cs#L14)
 
 A YAML file based `Configuration.FileConfigurationProvider`.
 
