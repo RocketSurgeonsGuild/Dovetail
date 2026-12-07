@@ -1,7 +1,4 @@
 #nullable enable
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.Testing.Joints.PrivateTestingAsyncJoint
 Joinery.Dovetail.Testing.Joints.PrivateTestingAsyncJoint.PrivateTestingAsyncJoint(Joinery.Dovetail.Testing.Joints.TestingAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
 Joinery.Dovetail.Testing.Joints.PrivateTestingAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
@@ -15,4 +12,3 @@ override Joinery.Dovetail.Testing.Joints.PrivateTestingAsyncJoint.GetHashCode() 
 override Joinery.Dovetail.Testing.Joints.PrivateTestingAsyncJoint.ToString() -> string?
 override Joinery.Dovetail.Testing.Joints.PrivateTestingJoint.GetHashCode() -> int
 override Joinery.Dovetail.Testing.Joints.PrivateTestingJoint.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

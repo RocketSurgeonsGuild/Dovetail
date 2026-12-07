@@ -6,9 +6,6 @@ Joinery.Dovetail.AutofacDovetailServiceProviderFactory.CreateServiceProvider(Aut
 Joinery.Dovetail.ConfigureAutofac
 Joinery.Dovetail.ConfigureAutofac.ConfigureAutofac() -> void
 Joinery.Dovetail.ConfigureAutofac.Register(Joinery.Dovetail.IDovetailContext! context) -> void
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.Joints.PrivateAutofacAsyncJoint
 Joinery.Dovetail.Joints.PrivateAutofacAsyncJoint.PrivateAutofacAsyncJoint(Joinery.Dovetail.Joints.AutofacAsyncJointDelegate! fromDelegate, int priority, string? expression = null) -> void
 Joinery.Dovetail.Joints.PrivateAutofacAsyncJoint.Register(Joinery.Dovetail.IDovetailContext! context, Autofac.ContainerBuilder! builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
@@ -19,4 +16,3 @@ override Joinery.Dovetail.Joints.PrivateAutofacAsyncJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateAutofacAsyncJoint.ToString() -> string?
 override Joinery.Dovetail.Joints.PrivateAutofacJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateAutofacJoint.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

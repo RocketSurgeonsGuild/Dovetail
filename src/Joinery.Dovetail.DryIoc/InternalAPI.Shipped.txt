@@ -1,7 +1,4 @@
 #nullable enable
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.DryIoc.ConfigureDryIoc
 Joinery.Dovetail.DryIoc.ConfigureDryIoc.ConfigureDryIoc() -> void
 Joinery.Dovetail.DryIoc.ConfigureDryIoc.Register(Joinery.Dovetail.IDovetailContext! context) -> void
@@ -19,4 +16,3 @@ override Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateDryIocAsyncJoint.ToString() -> string?
 override Joinery.Dovetail.Joints.PrivateDryIocJoint.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateDryIocJoint.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!

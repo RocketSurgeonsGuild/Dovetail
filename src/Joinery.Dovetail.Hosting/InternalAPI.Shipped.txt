@@ -1,7 +1,4 @@
 #nullable enable
-Joinery.Dovetail.DovetailHostingContextExtensions
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!)
-Joinery.Dovetail.DovetailHostingContextExtensions.extension(Joinery.Dovetail.IDovetailContext!).Environment.get -> Microsoft.Extensions.Hosting.IHostEnvironment!
 Joinery.Dovetail.Joints.PrivateHostApplicationAsyncJoint<TBuilder>
 Joinery.Dovetail.Joints.PrivateHostApplicationAsyncJoint<TBuilder>.PrivateHostApplicationAsyncJoint(Joinery.Dovetail.Joints.HostApplicationAsyncJointDelegate<TBuilder>! fromDelegate, int priority, string? expression = null) -> void
 Joinery.Dovetail.Joints.PrivateHostApplicationAsyncJoint<TBuilder>.Register(Joinery.Dovetail.IDovetailContext! context, TBuilder builder, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
@@ -12,4 +9,3 @@ override Joinery.Dovetail.Joints.PrivateHostApplicationAsyncJoint<TBuilder>.GetH
 override Joinery.Dovetail.Joints.PrivateHostApplicationAsyncJoint<TBuilder>.ToString() -> string?
 override Joinery.Dovetail.Joints.PrivateHostApplicationJoint<TBuilder>.GetHashCode() -> int
 override Joinery.Dovetail.Joints.PrivateHostApplicationJoint<TBuilder>.ToString() -> string?
-static Joinery.Dovetail.DovetailHostingContextExtensions.get_Environment(Joinery.Dovetail.IDovetailContext! context) -> Microsoft.Extensions.Hosting.IHostEnvironment!
