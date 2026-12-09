@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.1-beta.33`
+- Version: `0.9.1-beta.34`
 - Namespace: `Joinery.Dovetail.Attributes`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.7b56a96b25d188149cdf1c6a8242d0c0a2bcf1ae/src/Joinery.Dovetail/Attributes/DovetailCategoryAttribute.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.6200f546ef5c7c0ff98866ba39f014bf4b77ded0/src/Joinery.Dovetail/Attributes/DovetailCategoryAttribute.cs)
 - Inherits: `Attribute`
 
 Defines the category of a given convention
