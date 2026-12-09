@@ -21,7 +21,7 @@
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <!-- Sample.Uno pulls 10.0.12 of Pkcs and Xml through Uno (GHSA-7hqp-7c5m-4vq6 and others, fixed in 10.0.13). -->
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.0" />
-    <PackageVersion Include="Rocket.Surgery.ModularPipelines.Extensions" Version="0.2.5" />
+    <PackageVersion Include="Rocket.Surgery.ModularPipelines.Extensions" Version="0.3.0" />
     <!-- The build host (build/Build.cs) references the published Dovetail and Specular generators directly, as Rocket.Surgery.ModularPipelines.Extensions requires; they write ConfigureDovetail and the module scan into it. -->
     <PackageVersion Include="Joinery.Dovetail.ModularPipelines" Version="0.7.1" />
     <PackageVersion Include="Sourcy.DotNet" Version="1.1.1" />
@@ -46,7 +46,7 @@
         Configuration binding and schemas. Dovetail doesn't depend on it (applications add it themselves); the samples and tests do, and
         Joinery.Dovetail.Sdk.Tests builds against this version.
     -->
-    <PackageVersion Include="Optionary" Version="0.2.0" />
+    <PackageVersion Include="Optionary" Version="0.2.1" />
     <PackageVersion Include="bunit.web" Version="1.40.0" />
     <PackageVersion Include="DryIoc.Microsoft.DependencyInjection" Version="8.0.0" />
     <PackageVersion Include="Stashbox.Extensions.DependencyInjection" Version="6.0.0" />
@@ -73,7 +73,7 @@
 
 
     <!-- The build host (build/Build.cs) references it for its module scan; the Joinery.Dovetail.Sdk.Tests scaffolds reference it to prove Dovetail seeds Specular's provider without depending on Specular. -->
-    <PackageVersion Include="Specular" Version="0.4.1" />
+    <PackageVersion Include="Specular" Version="0.5.0" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
     <PackageVersion Include="Rocket.Surgery.Extensions.Testing.SourceGenerators" Version="11.0.2" />
