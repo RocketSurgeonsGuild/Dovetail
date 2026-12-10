@@ -1,0 +1,35 @@
+# LoggerProviderJointDelegate
+
+- Kind: `delegate`
+- Package: [Joinery.Dovetail.OpenTelemetry](/Dovetail/pr-preview/pr-544/api/joinery.dovetail.opentelemetry.md)
+- Version: `0.9.1-pr.38`
+- Namespace: `Joinery.Dovetail.OpenTelemetry.Joints`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-544-merge.Sha.d348bd2a5e867b0b9945298b5dfcaf860f000a57/src/Joinery.Dovetail.OpenTelemetry/Joints/LoggerProviderJointDelegate.cs)
+- Inherits: `MulticastDelegate`
+
+Delegate for the `Logs.LoggerProviderBuilder` part.
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.OpenTelemetry.Joints;
+
+public sealed delegate void LoggerProviderJointDelegate(
+    Joinery.Dovetail.IDovetailContext context,
+    OpenTelemetry.Logs.LoggerProviderBuilder builder)
+```
+
+## Delegate Parameters
+
+- `context` (`IDovetailContext`)
+- `builder` (`LoggerProviderBuilder`)
+
+## Constructors
+
+- [LoggerProviderJointDelegate(object, nint)](/Dovetail/pr-preview/pr-544/api/joinery.dovetail.opentelemetry/loggerproviderjointdelegate/constructors.md#constructor-object-nint)
+
+## Methods
+
+- [BeginInvoke(IDovetailContext, LoggerProviderBuilder, AsyncCallback, object)](/Dovetail/pr-preview/pr-544/api/joinery.dovetail.opentelemetry/loggerproviderjointdelegate/methods.md#begininvoke-idovetailcontext-loggerproviderbuilder-asynccallback-object) : `IAsyncResult` `virtual`
+- [EndInvoke(IAsyncResult)](/Dovetail/pr-preview/pr-544/api/joinery.dovetail.opentelemetry/loggerproviderjointdelegate/methods.md#endinvoke-iasyncresult) `virtual`
