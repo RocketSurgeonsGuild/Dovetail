@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail.Hosting](/Dovetail/pr-preview/pr-536/api/joinery.dovetail.hosting.md)
-- Version: `0.9.1-pr.37`
+- Version: `0.9.1-pr.42`
 - Namespace: `Joinery.Dovetail.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-536-merge.Sha.888e07140cb6350c5cb1a3daae95f4131ebe2a7c/src/Joinery.Dovetail.Hosting/obj/Release/net10.0/IHostApplicationJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-536-merge.Sha.7f43dc29a005be0c17c029b677214e09230e08bf/src/Joinery.Dovetail.Hosting/obj/Release/net10.0/IHostApplicationJoint.cs)
 - Implements: `IDovetailJoint`
 
 Joint interface for HostApplication. Implements the `Infrastructure.IDovetailJoint`
