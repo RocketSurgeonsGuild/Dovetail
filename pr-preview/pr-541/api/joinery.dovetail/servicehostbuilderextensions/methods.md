@@ -15,7 +15,7 @@ Builder-method extensions for applying Service parts to a [DovetailContextBuilde
 - Name: `ConfigureServices(DovetailContextBuilder, ServiceJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/pr-preview/pr-541/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.11b39d0072b9ad0ed7d1712e68c897dab6021c24/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.41101276920bc57b0e6696aebaffa1978fe572c7/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
 
 ```csharp
 public static class ServiceHostBuilderExtensions
@@ -49,7 +49,7 @@ public static class ServiceHostBuilderExtensions
 - Name: `ConfigureServices(DovetailContextBuilder, ServiceAsyncJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/pr-preview/pr-541/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.11b39d0072b9ad0ed7d1712e68c897dab6021c24/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.41101276920bc57b0e6696aebaffa1978fe572c7/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
 
 ```csharp
 public static class ServiceHostBuilderExtensions

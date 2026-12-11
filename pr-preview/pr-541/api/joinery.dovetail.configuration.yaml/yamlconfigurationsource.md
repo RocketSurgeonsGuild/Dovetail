@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail.Configuration.Yaml](/Dovetail/pr-preview/pr-541/api/joinery.dovetail.configuration.yaml.md)
-- Version: `0.9.1-pr.37`
+- Version: `0.9.1-pr.42`
 - Namespace: `Joinery.Dovetail.Configuration.Yaml`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.11b39d0072b9ad0ed7d1712e68c897dab6021c24/src/Joinery.Dovetail.Configuration.Yaml/YamlConfigurationSource.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-541-merge.Sha.41101276920bc57b0e6696aebaffa1978fe572c7/src/Joinery.Dovetail.Configuration.Yaml/YamlConfigurationSource.cs)
 - Inherits: `FileConfigurationSource`
 
 A YAML file based `Configuration.FileConfigurationSource`.
