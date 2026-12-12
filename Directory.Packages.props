@@ -138,4 +138,27 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
     <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
   </ItemGroup>
+  <!--
+      Dependency floors. A package this repository ships (src/Directory.Build.props sets DovetailDependencyFloor) asks for the first
+      release of each Microsoft.Extensions train rather than the latest patch above, so an application pinned to an earlier patch does not
+      hit NU1605 (a downgrade) when it references Dovetail. The tests and samples keep the latest patch. The versions come from properties
+      so that Renovate, which only reads literal versions, leaves them alone; list a package here when a src project first references it.
+  -->
+  <PropertyGroup Condition="'$(DovetailDependencyFloor)' == 'true'">
+    <DovetailMicrosoftExtensionsFloorVersion>10.0.0</DovetailMicrosoftExtensionsFloorVersion>
+    <DovetailMicrosoftExtensionsFloorVersion Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</DovetailMicrosoftExtensionsFloorVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DovetailDependencyFloor)' == 'true'">
+    <PackageVersion Update="Microsoft.Extensions.Configuration" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Configuration.Binder" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Configuration.FileExtensions" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Configuration.Json" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.DependencyInjection" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Hosting" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Logging" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Logging.Configuration" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Logging.Console" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Options" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+    <PackageVersion Update="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(DovetailMicrosoftExtensionsFloorVersion)" />
+  </ItemGroup>
 </Project>
