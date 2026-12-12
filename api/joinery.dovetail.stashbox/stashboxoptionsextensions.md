@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail.Stashbox](/Dovetail/api/joinery.dovetail.stashbox.md)
-- Version: `0.9.1-beta.42`
+- Version: `0.9.1-beta.43`
 - Namespace: `Joinery.Dovetail.Stashbox`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.272d29d098e19f76171539c56fee339271e87fef/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.a422586bca7eac99082d20e5a08170ed3f4eb069/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs)
 
 Extension members for accessing [StashboxOptions](/Dovetail/api/joinery.dovetail.stashbox/stashboxoptions.md) from the convention context.
 
