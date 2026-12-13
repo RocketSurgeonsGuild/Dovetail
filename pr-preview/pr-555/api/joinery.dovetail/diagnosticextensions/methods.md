@@ -15,7 +15,7 @@ Provides extension methods for retrieving metadata from Dovetail context builder
 - Name: `GetConnectedTo(Type)`
 - Modifiers: `static`
 - Returns: `IEnumerable<Type>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.57373da5a2bc38f277ada220bd73bb332058834c/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs#L29-L31)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.8ae7f158cd0e96ac1f2bc2030a31995130051ef9/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs#L29-L31)
 
 Gets the types of the steps that this joint is connected to
 
@@ -42,7 +42,7 @@ public static class DiagnosticExtensions
 - Name: `GetConnectedToStepNames(Type)`
 - Modifiers: `static`
 - Returns: `IEnumerable<string>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.57373da5a2bc38f277ada220bd73bb332058834c/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs#L37-L39)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.8ae7f158cd0e96ac1f2bc2030a31995130051ef9/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs#L37-L39)
 
 Gets the names of the steps that this joint is connected to
 
@@ -69,7 +69,7 @@ public static class DiagnosticExtensions
 - Name: `GetDiagnosticMetadata(DovetailContextBuilder, IEnumerable<DovetailCategory>)`
 - Modifiers: `extension`
 - Returns: [IEnumerable<DovetailDiagnosticMetadataJoint>](/Dovetail/pr-preview/pr-555/api/joinery.dovetail/dovetaildiagnosticmetadatajoint.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.57373da5a2bc38f277ada220bd73bb332058834c/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.8ae7f158cd0e96ac1f2bc2030a31995130051ef9/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs)
 
 ```csharp
 public static class DiagnosticExtensions
@@ -95,7 +95,7 @@ public static class DiagnosticExtensions
 - Name: `GetDiagnosticMetadata(IDovetailContext, IEnumerable<DovetailCategory>)`
 - Modifiers: `extension`
 - Returns: [IEnumerable<DovetailDiagnosticMetadataJoint>](/Dovetail/pr-preview/pr-555/api/joinery.dovetail/dovetaildiagnosticmetadatajoint.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.57373da5a2bc38f277ada220bd73bb332058834c/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-555-merge.Sha.8ae7f158cd0e96ac1f2bc2030a31995130051ef9/src/Joinery.Dovetail/Diagnostics/DiagnosticExtensions.cs)
 
 ```csharp
 public static class DiagnosticExtensions
