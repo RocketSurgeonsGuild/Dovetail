@@ -6,11 +6,11 @@ dotnet = [
   # The ASP.NET Core runtime (which includes the base runtime): the net10.0 test projects run on .NET 10, several of them on ASP.NET Core.
   { version = "10.0.15", runtime = "aspnetcore" },
 ]
-"github:microsoft/apm" = { version = "v0.39.4", bin = "apm" }
+"github:microsoft/apm" = { version = "v0.40.1", bin = "apm" }
 "github:eljulians/skillfile" = { version = "v1.10.0", bin = "skillfile" }
 hk = "2.16.0"
 pkl = "0.33.1"
-node = "26.14.0"
+node = "26.15.0"
 actionlint = "1.7.12"
 biome = "2.5.2"
 
@@ -27,7 +27,7 @@ biome = "2.5.2"
 "dotnet:NuGet.Mcp.Server" = "1.4.3"
 # The Aspire CLI the AppHost builds resolve (ASPIRE009); keep it on the same version as the Aspire.Hosting.* packages.
 "dotnet:Aspire.Cli" = "17.0.0"
-tombi = "1.11.4"
+tombi = "1.12.0"
 oxfmt = "0.75.0"
 
 [tasks]

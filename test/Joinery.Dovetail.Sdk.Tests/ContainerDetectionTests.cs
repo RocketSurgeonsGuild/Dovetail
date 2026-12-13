@@ -13,7 +13,7 @@ public class ContainerDetectionTests(string targetFramework)
     [Test]
     [Arguments("DovetailEnableAutofac", "Autofac.Extensions.DependencyInjection", null)]
     [Arguments("DovetailEnableDryIoc", "DryIoc.Microsoft.DependencyInjection", null)]
-    [Arguments("DovetailEnableStashbox", "Stashbox", "5.21.0")]
+    [Arguments("DovetailEnableStashbox", "Stashbox", null)]
     [Arguments("DovetailEnableStashbox", "Stashbox.Extensions.DependencyInjection", null)]
     [Arguments("DovetailEnableStashbox", "Stashbox.Extensions.Hosting", "6.0.0")]
     public async Task ContainerReferenced_WhenEnabled_InjectsIntegrationPackage(string enableProperty, string containerPackageId, string? containerVersion)
