@@ -2,10 +2,10 @@
 
 - Kind: `delegate`
 - Package: [Joinery.Dovetail.OpenTelemetry](/Dovetail/pr-preview/pr-552/api/joinery.dovetail.opentelemetry.md)
-- Version: `0.9.1-pr.50`
+- Version: `0.9.1-pr.60`
 - Namespace: `Joinery.Dovetail.OpenTelemetry.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-552-merge.Sha.9b90f805426cf6990ad78202473c2afe6f487bbe/src/Joinery.Dovetail.OpenTelemetry/Joints/MeterProviderJointDelegate.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-552-merge.Sha.befa3b5bddb1fb2d629495265a29163e1f110a03/src/Joinery.Dovetail.OpenTelemetry/Joints/MeterProviderJointDelegate.cs)
 - Inherits: `MulticastDelegate`
 
 Delegate for the `Metrics.MeterProvider` part.
