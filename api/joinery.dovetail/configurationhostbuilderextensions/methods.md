@@ -15,7 +15,7 @@ Builder-method extensions for applying Configuration parts to a [DovetailContext
 - Name: `ConfigureConfiguration(DovetailContextBuilder, ConfigurationJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2b374ae43aee1b9c4c8ef38381e20c009935daa8/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Configuration.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.95757c3e54f75bf5ba04bf998ef0fd09d2e97782/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Configuration.g.cs)
 
 ```csharp
 public static class ConfigurationHostBuilderExtensions
@@ -49,7 +49,7 @@ public static class ConfigurationHostBuilderExtensions
 - Name: `ConfigureConfiguration(DovetailContextBuilder, ConfigurationAsyncJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2b374ae43aee1b9c4c8ef38381e20c009935daa8/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Configuration.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.95757c3e54f75bf5ba04bf998ef0fd09d2e97782/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Configuration.g.cs)
 
 ```csharp
 public static class ConfigurationHostBuilderExtensions
