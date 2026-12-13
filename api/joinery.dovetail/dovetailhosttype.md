@@ -2,10 +2,10 @@
 
 - Kind: `enum`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.1-beta.43`
+- Version: `0.9.1-beta.46`
 - Namespace: `Joinery.Dovetail`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.a422586bca7eac99082d20e5a08170ed3f4eb069/src/Joinery.Dovetail/DovetailHostType.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.b60ad3b4bda9f066747e8e71efc730c7cc1bd8f9/src/Joinery.Dovetail/DovetailHostType.cs)
 
 The underlying host type (currently only checked for test host) This is so that conventions can avoid adding behaviors that might cause issues with unit testing such as writing to the console or debug pipes, or ensuring that something is configured in a correct way for testing. Careful consideration is needed to make sure that your system doesn't behave extremely differently in a live scenario vs a testing scenario
 

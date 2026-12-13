@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail.DryIoc](/Dovetail/api/joinery.dovetail.dryioc.md)
-- Version: `0.9.1-beta.43`
+- Version: `0.9.1-beta.46`
 - Namespace: `Joinery.Dovetail.DryIoc`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.a422586bca7eac99082d20e5a08170ed3f4eb069/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.b60ad3b4bda9f066747e8e71efc730c7cc1bd8f9/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs)
 
 Extension members for accessing [DryIocOptions](/Dovetail/api/joinery.dovetail.dryioc/dryiocoptions.md) from the convention context.
 
