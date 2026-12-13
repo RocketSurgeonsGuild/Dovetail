@@ -1,9 +1,9 @@
 # Joinery.Dovetail.Mermaid
 
 - Package: `Joinery.Dovetail.Mermaid`
-- Version: `0.9.1-beta.55`
+- Version: `0.9.1-beta.57`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.95757c3e54f75bf5ba04bf998ef0fd09d2e97782/src/Joinery.Dovetail.Mermaid)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/tree/Branch.main.Sha.ccc9b7dc9ead2fb5ea517bd3b3dadbfb64e14ac5/src/Joinery.Dovetail.Mermaid)
 - NuGet: [Joinery.Dovetail.Mermaid](https://www.nuget.org/packages/Joinery.Dovetail.Mermaid)
 
 ## Namespaces

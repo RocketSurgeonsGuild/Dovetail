@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail.Stashbox](/Dovetail/api/joinery.dovetail.stashbox.md)
-- Version: `0.9.1-beta.55`
+- Version: `0.9.1-beta.57`
 - Namespace: `Joinery.Dovetail.Stashbox`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.95757c3e54f75bf5ba04bf998ef0fd09d2e97782/src/Joinery.Dovetail.Stashbox/StashboxJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.ccc9b7dc9ead2fb5ea517bd3b3dadbfb64e14ac5/src/Joinery.Dovetail.Stashbox/StashboxJoint.cs)
 - Implements: `IDovetailJoint`, `IServiceAsyncJoint`
 
 A joint that registers Stashbox services into the context. This joint is automatically registered by the Dovetail generator, so it is not necessary to register this joint manually.
