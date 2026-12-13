@@ -2,6 +2,7 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
   <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail/build/Joinery.Dovetail.targets" />
   <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.Templates.Tasks/Joinery.Dovetail.Templates.Tasks.InRepo.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)DependencyFloor.targets" />
   <!--
     Analyzer release tracking (RS2000-RS2008) for every analyzer/generator project:
     https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md
