@@ -14,7 +14,7 @@ A policy that determines how to handle exceptions thrown by conventions
 - Name: `IgnoreNotSupported`
 - Modifiers: `static` `get`
 - Returns: [DovetailExceptionPolicyDelegate](/Dovetail/pr-preview/pr-552/api/joinery.dovetail/dovetailexceptionpolicydelegate.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-552-merge.Sha.5a6f05e038f98af7ef1ba66b13061646a8352a14/src/Joinery.Dovetail/DovetailExceptionPolicy.cs#L11)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-552-merge.Sha.9b90f805426cf6990ad78202473c2afe6f487bbe/src/Joinery.Dovetail/DovetailExceptionPolicy.cs#L11)
 
 A policy that ignores `NotSupportedException` exceptions
 
