@@ -15,7 +15,7 @@ Extension members for accessing [StashboxOptions](/Dovetail/api/joinery.dovetail
 - Name: `get_StashboxOptions(IDovetailContext)`
 - Modifiers: `static`
 - Returns: [StashboxOptions](/Dovetail/api/joinery.dovetail.stashbox/stashboxoptions.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.ccc9b7dc9ead2fb5ea517bd3b3dadbfb64e14ac5/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs#L14)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.10f57bb47dc007c04e06c8cd3a5291095a07874c/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs#L14)
 
 ```csharp
 public static class StashboxOptionsExtensions
