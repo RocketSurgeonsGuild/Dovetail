@@ -4,6 +4,12 @@
   <PropertyGroup>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
+    <!--
+        Directory.Packages.props pins the latest patch of each dependency, which is what the repository builds and tests against. Packed
+        packages ask for the first release of the major version instead (11.0.1 becomes 11.0.0), so an application pinned to an earlier
+        patch can still reference them: Rocket.Surgery.Sdk rewrites the nuspec after Pack (common/DependencyFloor.targets).
+    -->
+    <RocketSurgeryDependencyFloor>true</RocketSurgeryDependencyFloor>
     <RootNamespace>$(MSBuildProjectName.Replace('.Abstractions', '').Replace('.Attributes', '').Replace('.Analyzers', '').Replace('.Generators', ''))</RootNamespace>
     <!-- Default local/dev/test packs to the local feed; CI's build pipeline passes its own
          PackageOutputPath (artifacts/nuget, GitVersion-numbered) as a global property, which
