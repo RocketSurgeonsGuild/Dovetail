@@ -1,0 +1,31 @@
+# IPipelineBuilderJoint
+
+- Kind: `interface`
+- Package: [Joinery.Dovetail.ModularPipelines](/Dovetail/pr-preview/pr-566/api/joinery.dovetail.modularpipelines.md)
+- Version: `0.9.2-pr.7`
+- Namespace: `Joinery.Dovetail.Joints`
+- Target framework: `net11.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-566-merge.Sha.3e484844ee8682c52f8dd488edc478581be9095d/src/Joinery.Dovetail.ModularPipelines/obj/Release/net11.0/IPipelineBuilderJoint.cs)
+- Implements: `IDovetailJoint`
+
+Joint interface for PipelineBuilder. Implements the `Infrastructure.IDovetailJoint`
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Joints;
+
+public interface IPipelineBuilderJoint
+    : Joinery.Dovetail.Infrastructure.IDovetailJoint
+{
+    // ...
+}
+```
+
+## Methods
+
+- [Register(IDovetailContext, PipelineBuilder)](/Dovetail/pr-preview/pr-566/api/joinery.dovetail.modularpipelines/ipipelinebuilderjoint/methods.md#register-idovetailcontext-pipelinebuilder) `abstract` -- Register the PipelineBuilder part.
+
+## See Also
+
+- `Infrastructure.IDovetailJoint`
