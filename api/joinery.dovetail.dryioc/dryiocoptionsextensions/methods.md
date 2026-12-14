@@ -15,7 +15,7 @@ Extension members for accessing [DryIocOptions](/Dovetail/api/joinery.dovetail.d
 - Name: `get_DryIocOptions(IDovetailContext)`
 - Modifiers: `static`
 - Returns: [DryIocOptions](/Dovetail/api/joinery.dovetail.dryioc/dryiocoptions.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.10f57bb47dc007c04e06c8cd3a5291095a07874c/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs#L14)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2d0fb1609c88cf9464702b660e9431256ee1688e/src/Joinery.Dovetail.DryIoc/DryIocOptionsExtensions.cs#L14)
 
 ```csharp
 public static class DryIocOptionsExtensions
