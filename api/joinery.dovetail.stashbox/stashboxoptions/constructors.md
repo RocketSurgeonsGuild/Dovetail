@@ -12,7 +12,7 @@ Options for building the Stashbox Container
 ## StashboxOptions
 
 - Name: `Constructor`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.2d0fb1609c88cf9464702b660e9431256ee1688e/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs#L25)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.5bd6350e86093642e3a79720661ab589392b4e2e/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs#L25)
 
 ```csharp
 public class StashboxOptions
