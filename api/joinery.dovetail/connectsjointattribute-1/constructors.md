@@ -12,7 +12,7 @@ A marker interface to indicate a type is a convention and has a name
 ## ConnectsJointAttribute
 
 - Name: `Constructor`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.5bd6350e86093642e3a79720661ab589392b4e2e/src/Joinery.Dovetail/Infrastructure/ConnectsJointAttribute.cs#L9)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.b87e75b5cca469f22153c12a39e2419372536f09/src/Joinery.Dovetail/Infrastructure/ConnectsJointAttribute.cs#L9)
 
 A marker interface to indicate a type is a convention and has a name
 
