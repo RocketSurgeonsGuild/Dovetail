@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.2-beta.13`
+- Version: `0.9.2-beta.15`
 - Namespace: `Joinery.Dovetail.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.75332381f67c451539af2a3cf5600040fc7123c3/src/Joinery.Dovetail/obj/Release/net10.0/IServiceJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.c426753f525446355e44e386454af780f0968c0c/src/Joinery.Dovetail/obj/Release/net10.0/IServiceJoint.cs)
 - Implements: [IDovetailJoint](/Dovetail/api/joinery.dovetail/idovetailjoint.md)
 
 Joint interface for Service. Implements the [IDovetailJoint](/Dovetail/api/joinery.dovetail/idovetailjoint.md)
