@@ -13,7 +13,7 @@ A class to help with executing conventions
 ## DovetailExecutor(IDovetailContext)
 
 - Name: `Constructor(IDovetailContext)`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-574-merge.Sha.d487d0ac9799cc801788282781687ab4d2cef6de/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L10-L165)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-574-merge.Sha.21c94572cfe5ac02665692d42ab8b8e5f2e0f147/src/Joinery.Dovetail/Infrastructure/DovetailExecutor.cs#L10-L165)
 
 A class to help with executing conventions
 
