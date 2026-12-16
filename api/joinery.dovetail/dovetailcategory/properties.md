@@ -14,7 +14,7 @@ The category of a given convention
 - Name: `ValueComparer`
 - Modifiers: `static` `get`
 - Returns: [IEqualityComparer<DovetailCategory>](/Dovetail/api/joinery.dovetail/dovetailcategory.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.c426753f525446355e44e386454af780f0968c0c/src/Joinery.Dovetail/DovetailCategory.cs#L42)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.0097a8276ceb372bd3f8890077f88870b4cf66c5/src/Joinery.Dovetail/DovetailCategory.cs#L42)
 
 The value comparer for this category
 
