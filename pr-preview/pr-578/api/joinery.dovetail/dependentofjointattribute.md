@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-578/api/joinery.dovetail.md)
-- Version: `0.9.2-pr.15`
+- Version: `0.9.2-pr.18`
 - Namespace: `Joinery.Dovetail.Attributes`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-578-merge.Sha.1b122e30ccbdb52af9c5be291dcabc72a24b7214/src/Joinery.Dovetail/Attributes/DependentOfJointAttribute.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-578-merge.Sha.5b3a74735ff1ca03b848633656f8101bdd50fecc/src/Joinery.Dovetail/Attributes/DependentOfJointAttribute.cs)
 - Inherits: `Attribute`
 - Implements: [IDovetailDependency](/Dovetail/pr-preview/pr-578/api/joinery.dovetail/idovetaildependency.md)
 
