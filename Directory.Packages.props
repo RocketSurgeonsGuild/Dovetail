@@ -52,9 +52,9 @@
     <PackageVersion Include="Stashbox.Extensions.DependencyInjection" Version="6.0.1" />
     <PackageVersion Include="Stashbox" Version="5.22.0" />
     <PackageVersion Include="Serilog" Version="4.4.2" />
-    <PackageVersion Include="OpenTelemetry" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
     <PackageVersion Include="ZeroAlloc.Mediator" Version="7.0.4" />
     <PackageVersion Include="ZeroAlloc.Mediator.Cache" Version="7.0.4" />
     <PackageVersion Include="ZeroAlloc.Mediator.Generator" Version="7.0.4" />
