@@ -76,7 +76,7 @@
     <!-- The build host (build/Build.cs) references it for its module scan; the Joinery.Dovetail.Sdk.Tests scaffolds reference it to prove Dovetail seeds Specular's provider without depending on Specular. -->
     <PackageVersion Include="Specular" Version="0.5.1" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
-    <PackageVersion Include="Microsoft.Playwright" Version="1.66.0" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageVersion Include="Rocket.Surgery.Extensions.Testing.SourceGenerators" Version="11.0.3" />
     <PackageVersion Include="TUnit" Version="1.95.4" />
     <PackageVersion Include="TUnit.Mocks" Version="1.95.4" />
