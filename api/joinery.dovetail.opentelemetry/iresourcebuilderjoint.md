@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail.OpenTelemetry](/Dovetail/api/joinery.dovetail.opentelemetry.md)
-- Version: `0.9.2-beta.21`
+- Version: `0.9.2-beta.22`
 - Namespace: `Joinery.Dovetail.OpenTelemetry.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.7064dab7955a12e20ded10ccc32f75ca50cb0e0b/src/Joinery.Dovetail.OpenTelemetry/Joints/IResourceBuilderJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.9385538b06ca2b65ade3662b55ee06369b7f9eba/src/Joinery.Dovetail.OpenTelemetry/Joints/IResourceBuilderJoint.cs)
 - Implements: `IDovetailJoint`, [IOpenTelemetryJoint](/Dovetail/api/joinery.dovetail.opentelemetry/iopentelemetryjoint.md)
 
 Joint interface for `Resources.ResourceBuilder`. Implements the `Infrastructure.IDovetailJoint`
