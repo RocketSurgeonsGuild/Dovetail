@@ -5,7 +5,7 @@
 - Version: `0.9.2-pr.25`
 - Namespace: `Joinery.Dovetail.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-566-merge.Sha.a6ad9cb09b771f1e2f5a70a272839d0622d62054/src/Joinery.Dovetail/obj/Release/net10.0/LoggingAsyncJointDelegate.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-566-merge.Sha.f66a9dc90df44a14147f91988001b52751599b61/src/Joinery.Dovetail/obj/Release/net10.0/LoggingAsyncJointDelegate.cs)
 - Inherits: `MulticastDelegate`
 
 Async delegate for the Logging part.

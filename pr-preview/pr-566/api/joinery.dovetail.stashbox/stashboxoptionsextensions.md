@@ -5,7 +5,7 @@
 - Version: `0.9.2-pr.25`
 - Namespace: `Joinery.Dovetail.Stashbox`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-566-merge.Sha.a6ad9cb09b771f1e2f5a70a272839d0622d62054/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-566-merge.Sha.f66a9dc90df44a14147f91988001b52751599b61/src/Joinery.Dovetail.Stashbox/StashboxOptionsExtensions.cs)
 
 Extension members for accessing [StashboxOptions](/Dovetail/pr-preview/pr-566/api/joinery.dovetail.stashbox/stashboxoptions.md) from the convention context.
 
