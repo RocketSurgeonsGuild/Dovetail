@@ -13,7 +13,7 @@ Defines the category of a given convention
 ## DovetailCategoryAttribute(string)
 
 - Name: `Constructor(string)`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-574-merge.Sha.12f048f6b7e6e3f7023b562c781a0bf4a8dc7890/src/Joinery.Dovetail/Attributes/DovetailCategoryAttribute.cs#L7-L12)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-574-merge.Sha.e27d54bec3091c5c3b173ff561708bf98d400115/src/Joinery.Dovetail/Attributes/DovetailCategoryAttribute.cs#L7-L12)
 
 Defines the category of a given convention
 
