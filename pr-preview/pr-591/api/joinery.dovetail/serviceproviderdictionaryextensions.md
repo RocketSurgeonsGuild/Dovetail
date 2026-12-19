@@ -1,0 +1,21 @@
+# ServiceProviderDictionaryExtensions
+
+- Kind: `class`
+- Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-591/api/joinery.dovetail.md)
+- Version: `0.9.2-pr.28`
+- Namespace: `Joinery.Dovetail.Infrastructure`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-591-merge.Sha.56d0cd99f86096651b14c49f7a05c8c20342cd9d/src/Joinery.Dovetail/Infrastructure/ServiceProviderDictionaryExtensions.cs)
+
+Base convention extensions
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Infrastructure;
+
+public static class ServiceProviderDictionaryExtensions
+{
+    // ...
+}
+```
