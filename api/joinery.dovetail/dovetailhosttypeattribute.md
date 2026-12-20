@@ -2,10 +2,10 @@
 
 - Kind: `class`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.3-beta.5`
+- Version: `0.9.3-beta.6`
 - Namespace: `Joinery.Dovetail.Attributes`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.df6c2db3ab41e6e8c2d18f77151ae68539de12fb/src/Joinery.Dovetail/Attributes/DovetailHostTypeAttribute.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.92953070e0391d9abae97d1e31e0a8b2f0b4065d/src/Joinery.Dovetail/Attributes/DovetailHostTypeAttribute.cs)
 - Inherits: `Attribute`
 
 Defines the host type of a given convention
