@@ -2,6 +2,8 @@
   <PropertyGroup>
     <PackageDescription>MSBuild SDK for Dovetail: detects the host SDK, adds the Dovetail packages the project needs and emits the bootstrapping code.</PackageDescription>
     <PackageTags>$(PackageTags);microsoft.net.sdk;file-based-apps</PackageTags>
+    <!-- NU5100: the SDK's tasks assembly (below) is loaded by MSBuild from Sdk/tasks, and is not a reference of the application: it does not belong in lib. -->
+    <NoWarn>$(NoWarn);NU5100</NoWarn>
   </PropertyGroup>
 
   <!--
