@@ -29,6 +29,12 @@
       "enabled": false
     },
     {
+      "description": "The exception: the root global.json pins the published SDK that build/Build.cs builds with, and Rocket.Surgery.ModularPipelines.Extensions needs a Dovetail at least as new as the one it was built on (NU1605 otherwise). Must stay after the rule above, which it overrides",
+      "matchPackageNames": ["Joinery.Dovetail.Sdk"],
+      "matchFileNames": ["global.json"],
+      "enabled": true
+    },
+    {
       "description": "The per-Roslyn-version analyzer builds pin their dependencies on purpose",
       "matchFileNames": ["src/*.Analyzers.supports/**"],
       "enabled": false
