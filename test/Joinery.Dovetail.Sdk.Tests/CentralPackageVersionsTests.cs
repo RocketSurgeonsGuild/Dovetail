@@ -259,6 +259,33 @@ public class CentralPackageVersionsTests
         await story.Verify();
     }
 
+    // Only a restore of the solution knows what every project needs. Building, running or restoring one project never removes an
+    // entry, however the build is started, even one that no project on disk needs.
+    [Test]
+    public async Task BuildOfOneProject_RemovesNothing_EvenWhatNoProjectNeeds()
+    {
+        using var project = Repository();
+        AddConsoleApp(project, "app", "net10.0", buildable: true);
+        AddSolution(project, "app");
+        // ModularPipelines and the net11.0 entry: nothing on disk needs either.
+        WriteDovetailPackagesProps(
+            project,
+            Group(null, (ConsoleAppFramework, ConsoleAppFrameworkPin), (ModularPipelines, ModularPipelinesPin)),
+            Group("net10.0", (Hosting, HostingNet10Pin)),
+            Group("net11.0", (Hosting, HostingNet11Pin))
+        );
+        var story = new Story(project);
+
+        await story.Dotnet("A build in the project's folder, with its restore", "build", "app");
+        await story.Dotnet("A build without a restore", "build --no-restore", "app");
+        await story.Dotnet("A build of the project file from the repository's root", "build app/app.csproj");
+        await story.Dotnet("msbuild with -restore", "msbuild app/app.csproj -restore -t:Build -v:m -nologo");
+        await story.Dotnet("A run of the project", "run --project app/app.csproj");
+        await story.Dotnet("A restore of the solution is what removes them", "restore repo.slnx");
+
+        await story.Verify();
+    }
+
     [Test]
     public async Task ProjectOutsideTheSolution_KeepsTheEntriesItNeeds_WhileARestoreOfTheSolutionRemovesTheRest()
     {
