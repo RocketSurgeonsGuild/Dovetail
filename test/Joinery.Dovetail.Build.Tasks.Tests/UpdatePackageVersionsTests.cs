@@ -128,6 +128,6 @@ public sealed class UpdatePackageVersionsTests : IDisposable
             PruneCandidates = [.. ( pruneCandidates ?? [] ).Select(ITaskItem (z) => new TaskItem(z))],
             CoverageFile = coverageFile,
         };
-        return  !task.Execute()  ? throw new InvalidOperationException("UpdatePackageVersions never fails a build.") : task;
+        return !task.Execute() ? throw new InvalidOperationException("UpdatePackageVersions never fails a build.") : task;
     }
 }
