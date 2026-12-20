@@ -1,0 +1,25 @@
+# DistributedApplicationTestingJointExtensions
+
+- Kind: `class`
+- Package: [Joinery.Dovetail.Aspire.Testing](/Dovetail/v0.9.2/api/joinery.dovetail.aspire.testing.md)
+- Version: `0.9.2`
+- Namespace: `Joinery.Dovetail.Testing.Joints`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.e8376b1bbd10818c2effba66ae0e81352c6e9491/src/Joinery.Dovetail.Aspire.Testing/obj/Release/net10.0/DovetailJoint.DistributedApplicationTesting.g.cs)
+
+Extension methods for applying DistributedApplicationTesting parts.
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Testing.Joints;
+
+public static class DistributedApplicationTestingJointExtensions
+{
+    // ...
+}
+```
+
+## Methods
+
+- [ApplyDistributedApplicationTesting(IDistributedApplicationTestingBuilder, IDovetailContext, CancellationToken)](/Dovetail/v0.9.2/api/joinery.dovetail.aspire.testing/distributedapplicationtestingjointextensions/methods.md#applydistributedapplicationtesting-idistributedapplicationtestingbuilder-idovetailcontext-cancellationtoken) : `ValueTask` `extension` -- Applies the registered DistributedApplicationTesting parts.
