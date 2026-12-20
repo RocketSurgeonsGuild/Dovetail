@@ -72,6 +72,9 @@ host. Joints add the pipeline’s modules, options and services, and the pipelin
 (<code dir="auto">DovetailModularPipelinesVersion</code> picks another; a project that references <code dir="auto">ModularPipelines</code> keeps its own reference). A project file
 uses it the same way, <code dir="auto">&#x3C;Project Sdk="Joinery.Dovetail.Sdk.ModularPipelines"></code>, and needs no <code dir="auto">OutputType</code>: the SDK makes it an <code dir="auto">Exe</code>.
 Pin its version in <code dir="auto">global.json</code> under <code dir="auto">msbuild-sdks</code>, as for the other Dovetail SDKs.</p>
+<p>Under central package management, the version of <code dir="auto">ModularPipelines</code> moves into <code dir="auto">Dovetail.Packages.props</code>, a file beside the repository’s <code dir="auto">Directory.Packages.props</code> that restore keeps up to date
+and Renovate can update; <code dir="auto">DovetailModularPipelinesVersion</code> is then ignored. <code dir="auto">ModularPipelines.OpenTelemetry</code> (below) follows the version
+of <code dir="auto">ModularPipelines</code> and gets no entry of its own. See <a href="../../guides/microsoft-sdks/#central-package-versions">Central package versions</a>.</p>
 <p>With <code dir="auto">Joinery.Dovetail.Sdk</code> alone, a project that references <code dir="auto">ModularPipelines</code> on <code dir="auto">net11.0</code> or later gets the same: the SDK adds
 <code dir="auto">Joinery.Dovetail.ModularPipelines</code> and <code dir="auto">ModularPipelines.OpenTelemetry</code>, and declares the ModularPipelines host for an application
 (<code dir="auto">DovetailEnableModularPipelines=false</code> opts out of all of it). Without either SDK, reference <code dir="auto">Joinery.Dovetail.ModularPipelines</code>
