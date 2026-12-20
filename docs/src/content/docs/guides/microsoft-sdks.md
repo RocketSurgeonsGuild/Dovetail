@@ -172,7 +172,7 @@ against (`DovetailAzureFunctionsWorkerVersion` picks another), so a project only
 A project that references `Microsoft.Azure.Functions.Worker` itself keeps its own reference and version, and the SDK adds nothing. Do
 that when an extension needs a newer worker than the SDK's, since NuGet reports a package downgrade (`NU1605`) for the implicit one. With
 central package management, a `PackageVersion` for the worker in `Directory.Packages.props` sets the version of the implicit reference;
-with `DovetailEnableCentralPackageVersions` on, restore writes that `PackageVersion` to `Dovetail.Packages.props` for you (see
+with `DovetailEnableCentralPackageVersions` on (the default), restore writes that `PackageVersion` to `Dovetail.Packages.props` for you (see
 [Central package versions](#central-package-versions)).
 
 `Azure.Functions.Sdk` brings `Microsoft.NET.Sdk.Worker`, so the application is a generic host (`HostApplication`). It also gets the
@@ -238,21 +238,24 @@ Some Dovetail SDKs add third-party packages to a project, as implicit package re
 | `Microsoft.Azure.Functions.Worker` | `Joinery.Dovetail.Sdk.Azure.Functions` ([Azure Functions](#azure-functions))                  | `DovetailAzureFunctionsWorkerVersion`           |
 
 Each comes at the version the SDK was built with, and its property picks another. So the versions only move when the SDK's version
-does, or when someone edits a property. A repository that manages its package versions centrally can have the SDKs write them to a
-file of its own instead, where Renovate, or anyone, updates them like any other `PackageVersion`. Turn it on in `Directory.Build.props`:
+does, or when someone edits a property. In a repository that manages its package versions centrally (`ManagePackageVersionsCentrally` in a
+`Directory.Packages.props`), the SDKs write them to a file of its own instead, where Renovate, or anyone, updates them like any other
+`PackageVersion`. That is on by default. Turn it off in `Directory.Build.props`:
 
 ```xml
 <Project>
   <PropertyGroup>
-    <DovetailEnableCentralPackageVersions>true</DovetailEnableCentralPackageVersions>
+    <DovetailEnableCentralPackageVersions>false</DovetailEnableCentralPackageVersions>
   </PropertyGroup>
 </Project>
 ```
 
-An environment variable or a global property works too. The SDK looks for the file before it reads the project, so the flag usually comes
-too late in the project file, and the build warns `DT0022`. It is off by default, and it only does anything with central package
-management on (`ManagePackageVersionsCentrally` in a `Directory.Packages.props`). Without central package management, or with the flag
-off, nothing changes: the SDKs add their packages at the version properties above. It is a feature of the Dovetail SDKs; a project that
+An environment variable or a global property works too. The SDK looks for the file before it reads the project, so the project file is
+too late to turn it back on once it was off (the build warns `DT0022`). Without central package management, or with the flag off,
+nothing changes: the SDKs add their packages at the version properties above.
+
+A repository on central package management that moves to this version of the SDK gets the file on its next restore, and has to commit
+it: a continuous integration build never writes the file, and fails with `DT0020` while an entry is missing. It is a feature of the Dovetail SDKs; a project that
 references the Dovetail packages without one doesn't get it.
 
 The `Joinery.Dovetail.*` packages are not in the file. They move with the SDK, at its own version.
@@ -431,7 +434,7 @@ manages itself stays Dovetail's, and one the repository pins in `Directory.Packa
 
 Restore doesn't import the `build` assets of NuGet packages, so an item declared there is only seen by the build: the entry is then
 written by the first build instead of the first restore, and is never removed. Declare it from an MSBuild SDK or the repository's own
-files to have restore manage it. The items do nothing without `DovetailEnableCentralPackageVersions`.
+files to have restore manage it. The items do nothing with `DovetailEnableCentralPackageVersions` off.
 
 ### Diagnostics
 

@@ -4,7 +4,7 @@
       Joinery.Dovetail.PackageVersions.CrossTargeting.targets in the outer build of a multi-targeted project), once the whole project,
       Dovetail.Packages.props and Directory.Packages.props have been evaluated.
 
-      It is on (_DovetailCentralPackageVersionsActive) when the flag is, the repository manages its package versions centrally
+      It is on (_DovetailCentralPackageVersionsActive) unless the flag is false, when the repository manages its package versions centrally
       (ManagePackageVersionsCentrally, a Directory.Packages.props) and Dovetail.Packages.props has a place. Otherwise nothing here does
       anything, and the SDK adds its packages at the Dovetail*Version properties, as it always has.
 
@@ -19,7 +19,7 @@
   <!-- Applied where nothing could register Joinery.Dovetail.PackageVersions.props in CustomAfterDirectoryBuildProps in time. -->
   <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props" Condition="!$(CustomAfterDirectoryBuildProps.Contains('Joinery.Dovetail.PackageVersions.props'))" />
 
-  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' == 'true'">
+  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' != 'false'">
     <_DovetailCentralPackageVersionsActive Condition="'$(_DovetailPackagesPropsPath)' != '' and '$(ManagePackageVersionsCentrally)' == 'true' and '$(CentralPackageVersionsFileImported)' == 'true'">true</_DovetailCentralPackageVersionsActive>
   </PropertyGroup>
 

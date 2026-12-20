@@ -1,6 +1,6 @@
 <Project>
   <!--
-      DovetailEnableCentralPackageVersions (off by default): under central package management, the versions of the third-party packages
+      DovetailEnableCentralPackageVersions (on unless it is false): under central package management, the versions of the third-party packages
       the Dovetail SDKs add to a project (ConsoleAppFramework, Microsoft.Extensions.Hosting, OpenTelemetry.Extensions.Hosting,
       ModularPipelines, Microsoft.Azure.Functions.Worker) live in Dovetail.Packages.props, a file the repository commits beside its root
       Directory.Packages.props, so Renovate (or anyone) can update them. Restore writes the file; see Joinery.Dovetail.PackageVersions.targets.
@@ -12,9 +12,9 @@
       same either way, except that a <PackageVersion Update> in Directory.Packages.props then finds no entry to change. A copy of this file ships in every Microsoft SDK mirror (Joinery.Dovetail.Sdk.Web and the rest), which register it
       before they import the Microsoft SDK. It has to stand alone.
 
-      The flag has to be set by now: in a Directory.Build.props, an environment variable or a global property.
+      Turning it off has to happen by now: in a Directory.Build.props, an environment variable or a global property.
   -->
-  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' == 'true' and '$(ImportDirectoryPackagesProps)' != 'false'">
+  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' != 'false' and '$(ImportDirectoryPackagesProps)' != 'false'">
     <!-- DovetailPackagesPropsPath names the file outright (an absolute path; a relative one is resolved against the project). -->
     <_DovetailPackagesPropsPath Condition="'$(DovetailPackagesPropsPath)' != ''">$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(DovetailPackagesPropsPath)'))</_DovetailPackagesPropsPath>
 

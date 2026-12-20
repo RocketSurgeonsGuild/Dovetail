@@ -682,7 +682,7 @@ public class CentralPackageVersionsTests
             $"""
             <Project>
               <PropertyGroup>
-                {( enable ? "<DovetailEnableCentralPackageVersions>true</DovetailEnableCentralPackageVersions>" : "" )}
+                {( enable ? "" : "<DovetailEnableCentralPackageVersions>false</DovetailEnableCentralPackageVersions>" )}
                 {( versionProperty is null ? "" : $"<DovetailConsoleAppFrameworkVersion>{versionProperty}</DovetailConsoleAppFrameworkVersion>" )}
               </PropertyGroup>
               <ItemGroup>

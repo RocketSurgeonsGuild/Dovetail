@@ -27,8 +27,7 @@ It chains `Joinery.Dovetail.Sdk` and adds `ModularPipelines` itself, at the vers
 uses it the same way, `<Project Sdk="Joinery.Dovetail.Sdk.ModularPipelines">`, and needs no `OutputType`: the SDK makes it an `Exe`.
 Pin its version in `global.json` under `msbuild-sdks`, as for the other Dovetail SDKs.
 
-Under central package management, `DovetailEnableCentralPackageVersions=true` (in `Directory.Build.props`) moves the version of
-`ModularPipelines` into `Dovetail.Packages.props`, a file beside the repository's `Directory.Packages.props` that restore keeps up to date
+Under central package management, the version of `ModularPipelines` moves into `Dovetail.Packages.props`, a file beside the repository's `Directory.Packages.props` that restore keeps up to date
 and Renovate can update; `DovetailModularPipelinesVersion` is then ignored. `ModularPipelines.OpenTelemetry` (below) follows the version
 of `ModularPipelines` and gets no entry of its own. See [Central package versions](../../guides/microsoft-sdks/#central-package-versions).
 

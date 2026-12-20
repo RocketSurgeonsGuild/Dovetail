@@ -112,6 +112,16 @@ internal static class Config
                 {
                     continue;
                 }
+
+                // Where DovetailEnableCentralPackageVersions (on by default) looked for Dovetail.Packages.props: every project evaluates the
+                // search, and CentralPackageVersionsTests covers what it finds.
+                if (property.Key.StartsWith("_DovetailPackagesProps", StringComparison.Ordinal)
+                 || property.Key.StartsWith("_DovetailGit", StringComparison.Ordinal)
+                 || property.Key == "_DovetailRepositoryRoot")
+                {
+                    continue;
+                }
+
                 writer.WritePropertyName(property.Key);
                 writer.WriteValue(ExternalPackageVersionPlaceholders.TryGetValue(property.Key, out var placeholder) ? placeholder : property.Value);
             }
