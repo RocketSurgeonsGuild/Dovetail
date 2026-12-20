@@ -169,7 +169,7 @@ against (`DovetailAzureFunctionsWorkerVersion` picks another), so a project only
 A project that references `Microsoft.Azure.Functions.Worker` itself keeps its own reference and version, and the SDK adds nothing. Do
 that when an extension needs a newer worker than the SDK's, since NuGet reports a package downgrade (`NU1605`) for the implicit one. With
 central package management, a `PackageVersion` for the worker in `Directory.Packages.props` sets the version of the implicit reference;
-with `DovetailEnableCentralPackageVersions` on, restore writes that `PackageVersion` to `Dovetail.Packages.props` for you (see
+with `DovetailEnableCentralPackageVersions` on (the default), restore writes that `PackageVersion` to `Dovetail.Packages.props` for you (see
 [Central package versions](#central-package-versions)).
 
 `Azure.Functions.Sdk` brings `Microsoft.NET.Sdk.Worker`, so the application is a generic host (`HostApplication`). It also gets the
@@ -235,21 +235,24 @@ Some Dovetail SDKs add third-party packages to a project, as implicit package re
 | `Microsoft.Azure.Functions.Worker` | `Joinery.Dovetail.Sdk.Azure.Functions` ([Azure Functions](#azure-functions))                  | `DovetailAzureFunctionsWorkerVersion`           |
 
 Each comes at the version the SDK was built with, and its property picks another. So the versions only move when the SDK's version
-does, or when someone edits a property. A repository that manages its package versions centrally can have the SDKs write them to a
-file of its own instead, where Renovate, or anyone, updates them like any other `PackageVersion`. Turn it on in `Directory.Build.props`:
+does, or when someone edits a property. In a repository that manages its package versions centrally (`ManagePackageVersionsCentrally` in a
+`Directory.Packages.props`), the SDKs write them to a file of its own instead, where Renovate, or anyone, updates them like any other
+`PackageVersion`. That is on by default. Turn it off in `Directory.Build.props`:
 
 ```xml
 <Project>
   <PropertyGroup>
-    <DovetailEnableCentralPackageVersions>true</DovetailEnableCentralPackageVersions>
+    <DovetailEnableCentralPackageVersions>false</DovetailEnableCentralPackageVersions>
   </PropertyGroup>
 </Project>
 ```
 
-An environment variable or a global property works too. The SDK looks for the file before it reads the project, so the flag usually comes
-too late in the project file, and the build warns `DT0022`. It is off by default, and it only does anything with central package
-management on (`ManagePackageVersionsCentrally` in a `Directory.Packages.props`). Without central package management, or with the flag
-off, nothing changes: the SDKs add their packages at the version properties above. It is a feature of the Dovetail SDKs; a project that
+An environment variable or a global property works too. The SDK looks for the file before it reads the project, so the project file is
+too late to turn it back on once it was off (the build warns `DT0022`). Without central package management, or with the flag off,
+nothing changes: the SDKs add their packages at the version properties above.
+
+A repository on central package management that moves to this version of the SDK gets the file on its next restore, and has to commit
+it: a continuous integration build never writes the file, and fails with `DT0020` while an entry is missing. It is a feature of the Dovetail SDKs; a project that
 references the Dovetail packages without one doesn't get it.
 
 The `Joinery.Dovetail.*` packages are not in the file. They move with the SDK, at its own version.
@@ -396,6 +399,39 @@ entry on 10.x with a rule of its own, as Dovetail's own Renovate configuration d
 Add `OpenTelemetry.Extensions.Hosting`, with its own version boundary, if the SDK ever pins it per target framework too; today it has one
 version, and one entry. The `Directory.Packages.props` entries of a repository that already holds `Microsoft.Extensions.*` this way need no
 second rule: leave out `matchFileNames` and the one rule covers both files.
+
+### Packages from other libraries
+
+Dovetail's SDKs are not the only ones that add packages. Anything evaluated before the Dovetail SDK's targets (another MSBuild SDK's
+props or targets, a `Directory.Build.props`) can declare a package for `Dovetail.Packages.props` with a `DovetailCentralPackageVersion`
+item:
+
+```xml
+<ItemGroup>
+    <DovetailCentralPackageVersion Include="Some.Package" Version="1.2.3" />
+    <!-- A package with a version per target framework: a base one, then one from each target framework on, lowest first -->
+    <DovetailCentralPackageVersion Include="Other.Package" Version="10.0.1" />
+    <DovetailCentralPackageVersion Include="Other.Package" Version="11.0.1" TargetFramework="net11.0" />
+    <DovetailCentralPackageVersion Include="Other.Package" Version="12.0.0" TargetFramework="net12.0" />
+</ItemGroup>
+```
+
+A package with a version per target framework gets an entry for each range its pins cut out, each under its own condition (here:
+before `net11.0`, `net11.0` up to `net12.0`, and `net12.0` and later), and only for the ranges the repository's projects are in. No
+target framework is built in: a pin for a later one is one more item, and when a package gains one, restore moves its entries to the
+new ranges.
+
+`Version` is the contributor's pin, and the entry follows the same rules as Dovetail's own: restore writes it when a project needs
+the package, raises a version below the pin, and a restore of the solution removes it once no project needs it. A project needs the
+package when it gets it as a `DovetailSdkImplicitPackageReference`, or references it itself without a version
+(`<PackageReference Include="Some.Package" />`, in the project, a `Directory.Build.props` or a `Directory.Build.targets`); until the
+file has the entry, the package restores at the pin. A package that a `Directory.Build.props` or `Directory.Build.targets` anywhere
+in the repository references keeps its entry on a restore of the solution, even when no project of the solution gets that reference. A package Dovetail
+manages itself stays Dovetail's, and one the repository pins in `Directory.Packages.props` stays the repository's.
+
+Restore doesn't import the `build` assets of NuGet packages, so an item declared there is only seen by the build: the entry is then
+written by the first build instead of the first restore, and is never removed. Declare it from an MSBuild SDK or the repository's own
+files to have restore manage it. The items do nothing with `DovetailEnableCentralPackageVersions` off.
 
 ### Diagnostics
 
