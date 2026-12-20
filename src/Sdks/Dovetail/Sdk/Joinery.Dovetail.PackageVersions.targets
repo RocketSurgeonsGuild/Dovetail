@@ -1,0 +1,157 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions, evaluation: imported at the top of Joinery.Dovetail.HostDetection.targets (and by
+      Joinery.Dovetail.PackageVersions.CrossTargeting.targets in the outer build of a multi-targeted project), once the whole project,
+      Dovetail.Packages.props and Directory.Packages.props have been evaluated.
+
+      It is on (_DovetailCentralPackageVersionsActive) when the flag is, the repository manages its package versions centrally
+      (ManagePackageVersionsCentrally, a Directory.Packages.props) and Dovetail.Packages.props has a place. Otherwise nothing here does
+      anything, and the SDK adds its packages at the Dovetail*Version properties, as it always has.
+
+      Dovetail's entries are the PackageVersion items Dovetail.Packages.props defines. Here they are reconciled with the repository's own:
+        - the repository pins the package itself (a PackageVersion in Directory.Packages.props): its entry wins, and Dovetail's is dropped
+          from this evaluation, so NuGet sees one version (no NU1506);
+        - Directory.Packages.props changes the version of Dovetail's entry (PackageVersion Update): that version wins, as it is;
+        - otherwise the entry is Dovetail's (_DovetailManaged): a plain version below the one this SDK was built against is raised to it
+          (never lowered) in this evaluation. Restore raises it in the file too, but never on a continuous integration build.
+  -->
+
+  <!-- Applied where nothing could register Joinery.Dovetail.PackageVersions.props in CustomAfterDirectoryBuildProps in time. -->
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props" Condition="!$(CustomAfterDirectoryBuildProps.Contains('Joinery.Dovetail.PackageVersions.props'))" />
+
+  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' == 'true'">
+    <_DovetailCentralPackageVersionsActive Condition="'$(_DovetailPackagesPropsPath)' != '' and '$(ManagePackageVersionsCentrally)' == 'true' and '$(CentralPackageVersionsFileImported)' == 'true'">true</_DovetailCentralPackageVersionsActive>
+  </PropertyGroup>
+
+  <!--
+      The entries of Dovetail.Packages.props, told apart from every other PackageVersion by the file that defines them. _DovetailKey
+      names each item exactly (an item copied from it keeps the key), so the Removes below take Dovetail's item and leave the
+      repository's one of the same package where it is.
+  -->
+  <ItemGroup Condition="'$(_DovetailPackagesPropsPath)' != ''">
+    <PackageVersion Update="@(PackageVersion)">
+      <_DovetailKey>%(Identity)|%(DefiningProjectFullPath)</_DovetailKey>
+    </PackageVersion>
+    <_DovetailFilePackageVersion Include="@(PackageVersion->WithMetadataValue('DefiningProjectFullPath', '$(_DovetailPackagesPropsPath)'))" />
+  </ItemGroup>
+  <!-- Not on (no central package management): the file changes nothing. -->
+  <ItemGroup Condition="'$(_DovetailPackagesPropsPath)' != '' and '$(_DovetailCentralPackageVersionsActive)' != 'true'">
+    <PackageVersion Remove="@(_DovetailFilePackageVersion)" MatchOnMetadata="_DovetailKey" />
+    <_DovetailFilePackageVersion Remove="@(_DovetailFilePackageVersion)" />
+  </ItemGroup>
+
+  <!--
+      The SDK's own version of each package (its pin): generated into the Packages.props of the SDK that adds the package when it is
+      packed, from the version this repository's Directory.Packages.props pins. Microsoft.Extensions.Hosting and
+      OpenTelemetry.Extensions.Hosting have a pin for net10.0 (and earlier) and one for net11.0 and later; Dovetail.Packages.props has an
+      entry for each target framework the projects use when the two differ (PerTargetFramework). The bucket is the same rule as the
+      Hosting versions in Joinery.Dovetail.HostDetection.targets, and the conditions Dovetail.Packages.props writes.
+  -->
+  <PropertyGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <_DovetailPackageVersionsBucket>net10.0</_DovetailPackageVersionsBucket>
+    <_DovetailPackageVersionsBucket Condition="'$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">net11.0</_DovetailPackageVersionsBucket>
+    <_DovetailSdkMicrosoftExtensionsHostingVersion>$(_DovetailSdkNet10MicrosoftExtensionsHostingVersion)</_DovetailSdkMicrosoftExtensionsHostingVersion>
+    <_DovetailSdkMicrosoftExtensionsHostingVersion Condition="'$(_DovetailPackageVersionsBucket)' == 'net11.0'">$(_DovetailSdkNet11MicrosoftExtensionsHostingVersion)</_DovetailSdkMicrosoftExtensionsHostingVersion>
+    <_DovetailSdkOpenTelemetryExtensionsHostingVersion>$(_DovetailSdkNet10OpenTelemetryExtensionsHostingVersion)</_DovetailSdkOpenTelemetryExtensionsHostingVersion>
+    <_DovetailSdkOpenTelemetryExtensionsHostingVersion Condition="'$(_DovetailPackageVersionsBucket)' == 'net11.0'">$(_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion)</_DovetailSdkOpenTelemetryExtensionsHostingVersion>
+    <_DovetailMicrosoftExtensionsHostingPerTargetFramework>false</_DovetailMicrosoftExtensionsHostingPerTargetFramework>
+    <_DovetailMicrosoftExtensionsHostingPerTargetFramework Condition="'$(_DovetailSdkNet10MicrosoftExtensionsHostingVersion)' != '$(_DovetailSdkNet11MicrosoftExtensionsHostingVersion)'">true</_DovetailMicrosoftExtensionsHostingPerTargetFramework>
+    <_DovetailOpenTelemetryExtensionsHostingPerTargetFramework>false</_DovetailOpenTelemetryExtensionsHostingPerTargetFramework>
+    <_DovetailOpenTelemetryExtensionsHostingPerTargetFramework Condition="'$(_DovetailSdkNet10OpenTelemetryExtensionsHostingVersion)' != '$(_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion)'">true</_DovetailOpenTelemetryExtensionsHostingPerTargetFramework>
+  </PropertyGroup>
+
+  <!--
+      Every package Dovetail.Packages.props can hold (_DovetailManageablePackage), and the ones this project's SDKs can add
+      (_DovetailCentralPackage: those whose SDK is applied, so its pin is set). Joinery.Dovetail.* packages are not among them: they move
+      with the SDK. Nor are the packages whose version follows another one (ModularPipelines.OpenTelemetry follows ModularPipelines,
+      ZeroAlloc.Validation.Options the project's ZeroAlloc.Validation). VersionProperty is the property that chose the version before.
+  -->
+  <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <_DovetailManageablePackage Include="ConsoleAppFramework" SdkVersion="$(_DovetailSdkConsoleAppFrameworkVersion)" PerTargetFramework="false" VersionProperty="DovetailConsoleAppFrameworkVersion" />
+    <_DovetailManageablePackage Include="Microsoft.Azure.Functions.Worker" SdkVersion="$(_DovetailSdkAzureFunctionsWorkerVersion)" PerTargetFramework="false" VersionProperty="DovetailAzureFunctionsWorkerVersion" />
+    <_DovetailManageablePackage
+      Include="Microsoft.Extensions.Hosting"
+      SdkVersion="$(_DovetailSdkMicrosoftExtensionsHostingVersion)"
+      Net10Version="$(_DovetailSdkNet10MicrosoftExtensionsHostingVersion)"
+      Net11Version="$(_DovetailSdkNet11MicrosoftExtensionsHostingVersion)"
+      PerTargetFramework="$(_DovetailMicrosoftExtensionsHostingPerTargetFramework)"
+      VersionProperty="DovetailMicrosoftExtensionsHostingVersion" />
+    <_DovetailManageablePackage Include="ModularPipelines" SdkVersion="$(_DovetailSdkModularPipelinesVersion)" PerTargetFramework="false" VersionProperty="DovetailModularPipelinesVersion" />
+    <_DovetailManageablePackage
+      Include="OpenTelemetry.Extensions.Hosting"
+      SdkVersion="$(_DovetailSdkOpenTelemetryExtensionsHostingVersion)"
+      Net10Version="$(_DovetailSdkNet10OpenTelemetryExtensionsHostingVersion)"
+      Net11Version="$(_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion)"
+      PerTargetFramework="$(_DovetailOpenTelemetryExtensionsHostingPerTargetFramework)"
+      VersionProperty="DovetailOpenTelemetryExtensionsHostingVersion" />
+    <_DovetailCentralPackage Include="@(_DovetailManageablePackage->WithoutMetadataValue('SdkVersion', ''))" />
+  </ItemGroup>
+
+  <!-- Reconcile Dovetail's entries with the repository's own (see the top of this file). -->
+  <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <_DovetailConsumerPackageVersion Include="@(PackageVersion->WithoutMetadataValue('DefiningProjectFullPath', '$(_DovetailPackagesPropsPath)'))" />
+
+    <!-- Directory.Packages.props changed the version of Dovetail's entry: held at that version. -->
+    <_DovetailFilePackageVersion Update="@(_DovetailPackagesPropsSnapshot)">
+      <_DovetailFileVersion>%(_DovetailPackagesPropsSnapshot.Version)</_DovetailFileVersion>
+    </_DovetailFilePackageVersion>
+    <_DovetailFilePackageVersion Update="@(_DovetailFilePackageVersion)">
+      <_DovetailHeld Condition="'%(_DovetailFileVersion)' != '' and '%(Version)' != '%(_DovetailFileVersion)'">true</_DovetailHeld>
+    </_DovetailFilePackageVersion>
+    <_DovetailHeldPackageVersion Include="@(_DovetailFilePackageVersion->WithMetadataValue('_DovetailHeld', 'true'))" />
+
+    <!-- The repository pins the package itself: its entry wins, and Dovetail's leaves this evaluation. -->
+    <_DovetailUnshadowedPackageVersion Include="@(_DovetailFilePackageVersion)" />
+    <_DovetailUnshadowedPackageVersion Remove="@(_DovetailConsumerPackageVersion)" />
+    <_DovetailShadowedPackageVersion Include="@(_DovetailFilePackageVersion)" />
+    <_DovetailShadowedPackageVersion Remove="@(_DovetailUnshadowedPackageVersion)" />
+    <PackageVersion Remove="@(_DovetailShadowedPackageVersion)" MatchOnMetadata="_DovetailKey" />
+
+    <!-- What is left, of the packages Dovetail manages, is Dovetail's. -->
+    <_DovetailOwnPackageVersion Include="@(_DovetailUnshadowedPackageVersion)" />
+    <_DovetailOwnPackageVersion Remove="@(_DovetailHeldPackageVersion)" />
+    <_DovetailForeignPackageVersion Include="@(_DovetailOwnPackageVersion)" />
+    <_DovetailForeignPackageVersion Remove="@(_DovetailManageablePackage)" />
+    <_DovetailOwnPackageVersion Remove="@(_DovetailForeignPackageVersion)" />
+    <_DovetailOwnPackageVersion Update="@(_DovetailCentralPackage)">
+      <_DovetailSdkVersion>%(_DovetailCentralPackage.SdkVersion)</_DovetailSdkVersion>
+    </_DovetailOwnPackageVersion>
+
+    <PackageVersion Update="@(_DovetailOwnPackageVersion)">
+      <_DovetailManaged>true</_DovetailManaged>
+      <_DovetailSdkVersion>%(_DovetailOwnPackageVersion._DovetailSdkVersion)</_DovetailSdkVersion>
+      <_DovetailFileVersion>%(Version)</_DovetailFileVersion>
+    </PackageVersion>
+    <!--
+        Raised to the SDK's pin: a plain version (not a range or a floating one) below it, or the same version as a prerelease when the
+        pin is a release. VersionLessThan ignores the prerelease label, so the second test covers that. _DovetailRaised first: the
+        conditions read the version before it changes.
+    -->
+    <PackageVersion Update="@(_DovetailOwnPackageVersion)">
+      <_DovetailRaised Condition="'%(_DovetailSdkVersion)' != '' and $([System.Text.RegularExpressions.Regex]::IsMatch('%(Version)', '^\d+(\.\d+){1,3}(-[0-9A-Za-z][0-9A-Za-z.-]*)?$')) and ($([MSBuild]::VersionLessThan('%(Version)', '%(_DovetailSdkVersion)')) or ($([MSBuild]::VersionEquals('%(Version)', '%(_DovetailSdkVersion)')) and $([System.String]::Copy('%(Version)').Contains('-')) and !$([System.String]::Copy('%(_DovetailSdkVersion)').Contains('-'))))">true</_DovetailRaised>
+      <Version Condition="'%(_DovetailRaised)' == 'true'">%(_DovetailSdkVersion)</Version>
+    </PackageVersion>
+  </ItemGroup>
+
+  <!--
+      With the flag on, the SDK's pin is the version a package gets while Dovetail.Packages.props has no entry for it (the first restore
+      writes the entry): a Dovetail*Version property the project sets is ignored (DT0021 says so). The packages declared so far (by an
+      SDK's Sdk.props) are set here, so host detection reads the pin; ImplicitPackageReferences.targets sets the rest.
+  -->
+  <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <DovetailSdkImplicitPackageReference Update="@(_DovetailCentralPackage)" Version="%(_DovetailCentralPackage.SdkVersion)" />
+  </ItemGroup>
+
+  <!--
+      DT0022: the flag was only turned on after Joinery.Dovetail.PackageVersions.props had run (in the project file, say), so
+      Dovetail.Packages.props is not part of this build.
+  -->
+  <Target
+    Name="_DovetailWarnCentralPackageVersionsSetTooLate"
+    BeforeTargets="Build"
+    Condition="'$(DovetailEnableCentralPackageVersions)' == 'true' and '$(_DovetailPackagesPropsPath)' == '' and '$(ManagePackageVersionsCentrally)' == 'true' and '$(CentralPackageVersionsFileImported)' == 'true' and '$(IsCrossTargetingBuild)' != 'true' and '$(ImportDirectoryPackagesProps)' != 'false'">
+    <Warning
+      Code="DT0022"
+      Text="Dovetail: DovetailEnableCentralPackageVersions is set after Directory.Build.props, so Dovetail.Packages.props is not used. Set it in Directory.Build.props (or as a global property) instead." />
+  </Target>
+</Project>

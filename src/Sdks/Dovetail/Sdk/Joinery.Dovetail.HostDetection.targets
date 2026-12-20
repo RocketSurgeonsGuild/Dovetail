@@ -1,5 +1,10 @@
 <Project>
   <!--
+      DovetailEnableCentralPackageVersions: reconciles the entries of Dovetail.Packages.props with the repository's own PackageVersions,
+      before anything below reads them (see the file).
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.targets" />
+  <!--
       Registered via CustomAfterMicrosoftCommonTargets (see Sdk.props) instead of living inline in
       Sdk.targets. Applied in a Directory.Build.props, Sdk.targets is imported by its own trailing SDK-targets slot,
       which runs BEFORE the consuming project's own body (e.g. a worker.csproj's <OutputType>Exe</OutputType>)
@@ -262,6 +267,14 @@
       HelperName="global::Joinery.Dovetail.DovetailPipelineHelpers"
       HasBuildExpression="false" />
     <_DovetailModularPipelinesVersion Include="@(_DovetailModularPipelinesReference->'%(VersionOverride)'->Distinct())" />
+    <!--
+        With DovetailEnableCentralPackageVersions on, the implicit reference carries the SDK's pin only for the first restore: the version
+        that counts is the PackageVersion (Dovetail.Packages.props, or the repository's own), which ImplicitPackageReferences.targets
+        gives the reference, so it comes before the reference's Version.
+    -->
+    <_DovetailModularPipelinesVersion
+      Include="@(PackageVersion->WithMetadataValue('Identity', 'ModularPipelines')->'%(Version)'->Distinct())"
+      Condition="'@(_DovetailModularPipelinesVersion)' == '' and '$(_DovetailCentralPackageVersionsActive)' == 'true'" />
     <_DovetailModularPipelinesVersion Include="@(_DovetailModularPipelinesReference->'%(Version)'->Distinct())" Condition="'@(_DovetailModularPipelinesVersion)' == ''" />
     <_DovetailModularPipelinesVersion Include="@(PackageVersion->WithMetadataValue('Identity', 'ModularPipelines')->'%(Version)'->Distinct())" Condition="'@(_DovetailModularPipelinesVersion)' == ''" />
     <DovetailSdkImplicitPackageReference

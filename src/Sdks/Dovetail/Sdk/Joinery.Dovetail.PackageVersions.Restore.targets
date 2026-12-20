@@ -1,0 +1,81 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions, restore: keeps Dovetail.Packages.props up to date. Imported in the inner build of a project (by
+      Joinery.Dovetail.PackageVersions.Items.targets) and in the outer build of a multi-targeted one (by
+      Joinery.Dovetail.PackageVersions.CrossTargeting.targets), which is where NuGet runs both of the steps below.
+
+      NuGet's restore walks every project of the restore (the entry points and every project they reference) twice, and the second
+      walk only starts once the first has finished for all of them:
+        1. _GenerateRestoreProjectPathWalk: each project writes what it needs (_DovetailCollectPackageVersionJournal) to its own file in
+           the restore's journal, a folder for this restore (MSBuildRestoreSessionId) under the user's temporary folder. This walk, not
+           _GenerateRestoreGraphProjectEntry (which only runs for the entry points), so a project only reached through a
+           ProjectReference has its entries added too.
+        2. _GenerateProjectRestoreGraph: each project calls Joinery.Dovetail.PackageVersions.proj with the same global properties, so
+           MSBuild runs it once per restore and hands the others its result. It reads the whole journal and updates the file once, under
+           a lock (another restore, of another solution or from an IDE, can run at the same time): adds the missing entries, raises the
+           ones below the SDK's pin and, on a restore of a solution, removes the ones no project needs any more.
+      A continuous integration build (ContinuousIntegrationBuild=true) writes nothing: an entry this project needs and the file lacks
+      is an error (DT0020) instead.
+
+      The restore that first needs an entry restores the package at the SDK's pin (an implicit reference, as without the flag): NuGet
+      has already read every project by the time the file changes. The build after it, and every evaluation from then on, reads the file.
+  -->
+  <PropertyGroup>
+    <_DovetailPackageVersionsStateDirectory>$([MSBuild]::EnsureTrailingSlash('$([System.IO.Path]::GetTempPath())'))Joinery.Dovetail-$([System.Environment]::UserName)/$([MSBuild]::StableStringHash('$(_DovetailPackagesPropsPath.ToLowerInvariant())'))/</_DovetailPackageVersionsStateDirectory>
+    <_DovetailPackageVersionsReadOnly>false</_DovetailPackageVersionsReadOnly>
+    <_DovetailPackageVersionsReadOnly Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</_DovetailPackageVersionsReadOnly>
+    <!--
+        Removal needs to know what every project needs, so only a restore of a solution removes entries (and the leader evaluates the
+        projects under the repository that the solution leaves out). DovetailPruneCentralPackageVersions=true asks for it on another
+        restore (a traversal project: the projects it reaches can't tell they are restored through one), false never removes.
+    -->
+    <_DovetailPrunePackageVersions>$(DovetailPruneCentralPackageVersions)</_DovetailPrunePackageVersions>
+    <_DovetailPrunePackageVersions Condition="'$(_DovetailPrunePackageVersions)' == '' and '$(_RestoreSolutionFileUsed)' == 'true' and '$(RestoreRecursive)' != 'false'">true</_DovetailPrunePackageVersions>
+    <_DovetailPrunePackageVersions Condition="'$(_DovetailPrunePackageVersions)' != 'true'">false</_DovetailPrunePackageVersions>
+    <!-- What the last restore of this project added to the file that the project needed (see _DovetailCheckPackageVersions). -->
+    <_DovetailPackageVersionsAddedMarker>$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).dovetail-packages.added.txt</_DovetailPackageVersionsAddedMarker>
+  </PropertyGroup>
+
+  <Target
+    Name="_DovetailRecordPackageVersions"
+    AfterTargets="_GenerateRestoreProjectPathWalk"
+    DependsOnTargets="_DovetailCollectPackageVersionJournal"
+    Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true' and '$(MSBuildRestoreSessionId)' != ''">
+    <ItemGroup>
+      <_DovetailJournalFileLine Include="project|$(MSBuildProjectFullPath)" />
+      <_DovetailJournalFileLine Include="readonly|$(_DovetailPackageVersionsReadOnly)" />
+      <_DovetailJournalFileLine Include="prune|$(_DovetailPrunePackageVersions)" />
+      <_DovetailJournalFileLine Include="@(_DovetailJournalLine)" />
+    </ItemGroup>
+    <WriteLinesToFile
+      File="$(_DovetailPackageVersionsStateDirectory)sessions/$(MSBuildRestoreSessionId)/$([MSBuild]::StableStringHash('$(MSBuildProjectFullPath)')).txt"
+      Lines="@(_DovetailJournalFileLine)"
+      Overwrite="true" />
+    <Error
+      Code="DT0020"
+      Condition="'$(_DovetailPackageVersionsReadOnly)' == 'true' and '@(_DovetailJournalLine->WithMetadataValue('Kind', 'missing'))' != ''"
+      Text="Dovetail: Dovetail.Packages.props ($(_DovetailPackagesPropsPath)) has no version for @(_DovetailJournalLine->WithMetadataValue('Kind', 'missing')->'%(EntryName)'->Distinct(), ', '), which $(MSBuildProjectName) needs. On a continuous integration build (ContinuousIntegrationBuild=true) Dovetail does not write the file: run 'dotnet restore' locally and commit Dovetail.Packages.props." />
+  </Target>
+
+  <Target
+    Name="_DovetailMaintainPackageVersions"
+    AfterTargets="_GenerateProjectRestoreGraph"
+    Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true' and '$(MSBuildRestoreSessionId)' != ''">
+    <MSBuild
+      Projects="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.proj"
+      Targets="Maintain"
+      Properties="DovetailPackagesPropsFile=$(_DovetailPackagesPropsPath);DovetailStateDirectory=$(_DovetailPackageVersionsStateDirectory);DovetailRestoreSession=$(MSBuildRestoreSessionId)"
+      RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained">
+      <Output TaskParameter="TargetOutputs" ItemName="_DovetailAddedByRestore" />
+    </MSBuild>
+    <!--
+        What the restore added that this project needed: read by the build's check (Joinery.Dovetail.PackageVersions.Items.targets), which
+        sees ContinuousIntegrationBuild even when it comes from a package's props, which restore doesn't import.
+    -->
+    <ItemGroup>
+      <_DovetailAddedForProject Include="@(_DovetailJournalLine->WithMetadataValue('Kind', 'missing')->'%(EntryName)'->Distinct())" Condition="'@(_DovetailAddedByRestore)' != ''" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_DovetailPackageVersionsAddedMarker)" Lines="@(_DovetailAddedForProject)" Overwrite="true" Condition="'@(_DovetailAddedForProject)' != ''" />
+    <Delete Files="$(_DovetailPackageVersionsAddedMarker)" Condition="'@(_DovetailAddedForProject)' == '' and Exists('$(_DovetailPackageVersionsAddedMarker)')" />
+  </Target>
+</Project>

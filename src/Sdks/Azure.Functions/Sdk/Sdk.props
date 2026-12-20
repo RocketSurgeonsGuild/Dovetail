@@ -22,6 +22,14 @@
       Azure.Functions.Sdk restores and builds a project of its own for the Functions host's binding extensions (azure_functions.g.csproj, under
       obj/). That project names Azure.Functions.Sdk itself and imports no Directory.Build.props, so Dovetail never reaches it.
   -->
+  <!--
+      DovetailEnableCentralPackageVersions: Dovetail.Packages.props comes before Directory.Packages.props, which the Microsoft SDK imports
+      below, so the copy of Joinery.Dovetail.PackageVersions.props this package ships is registered first (see Joinery.Dovetail.Sdk's Sdk.props).
+  -->
+  <PropertyGroup Condition="'$(MicrosoftCommonPropsHasBeenImported)' != 'true' and !$(CustomAfterDirectoryBuildProps.Contains('Joinery.Dovetail.PackageVersions.props'))">
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' != ''">$(CustomAfterDirectoryBuildProps);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+  </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)Packages.props" />
   <Import Project="Sdk.props" Sdk="Azure.Functions.Sdk" Version="$(DovetailAzureFunctionsSdkVersion)" />
 

@@ -104,9 +104,11 @@ internal static class Config
                     continue;
                 }
 
-                // The per-target-framework pins Joinery.Dovetail.Sdk's Packages.props carries; the version a project gets is the
-                // DovetailMicrosoftExtensionsHostingVersion (or DovetailOpenTelemetryExtensionsHostingVersion) chosen from them.
-                if (property.Key.StartsWith("_DovetailSdkNet", StringComparison.Ordinal) && property.Key.EndsWith("Version", StringComparison.Ordinal))
+                // The SDKs' own pins, which their Packages.props carry next to the Dovetail*Version properties a project can set: the
+                // per-target-framework ones of Joinery.Dovetail.Sdk (the version a project gets is the DovetailMicrosoftExtensionsHostingVersion,
+                // or DovetailOpenTelemetryExtensionsHostingVersion, chosen from them), and the ones DovetailEnableCentralPackageVersions
+                // reads (_DovetailSdkConsoleAppFrameworkVersion and the rest), which are the defaults of those properties.
+                if (property.Key.StartsWith("_DovetailSdk", StringComparison.Ordinal) && property.Key.EndsWith("Version", StringComparison.Ordinal))
                 {
                     continue;
                 }
@@ -273,11 +275,29 @@ internal static class Config
         var allImports = items.Children
             .Expand(z => z is TreeNode tn ? tn.Children : [])
             .ToArray();
+        // The imports of DovetailEnableCentralPackageVersions (see WithoutCentralPackageVersionsFiles), by them or of them, go before
+        // anything is picked, so each file's first import is the one it had before the feature.
         return (
-            allImports.OfType<Import>().DistinctBy(z => z.ProjectFilePath).Where(z => !z.ProjectFilePath.StartsWith(dotnetRoot)).OrderBy(z => z.Text),
-            allImports.OfType<NoImport>().DistinctBy(z => z.ProjectFilePath).Where(z => !z.ProjectFilePath.StartsWith(dotnetRoot)).OrderBy(z => z.Text)
+            allImports.OfType<Import>()
+                      .Where(z => !IsCentralPackageVersionsFile(z.ProjectFilePath) && !IsCentralPackageVersionsFile(z.ImportedProjectFilePath) && !IsCentralPackageVersionsFile(z.Text))
+                      .DistinctBy(z => z.ProjectFilePath)
+                      .Where(z => !z.ProjectFilePath.StartsWith(dotnetRoot))
+                      .OrderBy(z => z.Text),
+            allImports.OfType<NoImport>()
+                      .Where(z => !IsCentralPackageVersionsFile(z.ProjectFilePath) && !IsCentralPackageVersionsFile(z.Text))
+                      .DistinctBy(z => z.ProjectFilePath)
+                      .Where(z => !z.ProjectFilePath.StartsWith(dotnetRoot))
+                      .OrderBy(z => z.Text)
         );
     }
+
+    /// <summary>
+    /// The files of DovetailEnableCentralPackageVersions (<c>Joinery.Dovetail.PackageVersions.*</c>), which every Dovetail SDK imports (or
+    /// registers, see <see cref="AllPropertyNames"/>) whether the flag is on or not. With it off they do nothing; the feature's own tests
+    /// (CentralPackageVersionsTests) cover them.
+    /// </summary>
+    private static bool IsCentralPackageVersionsFile(string? path) =>
+        path?.Contains("Joinery.Dovetail.PackageVersions.", StringComparison.Ordinal) == true;
 
     public static FrozenSet<string> AllPropertyNames => field ??= Directory.EnumerateFiles(Path.Combine(RootDirectory, "src"), "*.props", SearchOption.AllDirectories)
         .Concat(Directory.EnumerateFiles(Path.Combine(RootDirectory, "src"), "*.targets", SearchOption.AllDirectories))
@@ -289,6 +309,9 @@ internal static class Config
         )
         // Joinery.Dovetail.Sdk.Console defaults OutputType to Exe, which would otherwise list the property in every snapshot.
         .Where(z => z != "OutputType")
+        // The Dovetail SDKs append the files of DovetailEnableCentralPackageVersions to these .NET SDK properties, flag or no flag (see
+        // IsCentralPackageVersionsFile); listed, every snapshot would show the .NET SDK's own value of them.
+        .Where(z => z is not "CustomAfterDirectoryBuildProps" and not "CustomAfterMicrosoftCommonCrossTargetingTargets")
         .ToFrozenSet();
 
     public static string RootDirectory => field ??= FindRootDirectory();

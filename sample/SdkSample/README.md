@@ -192,7 +192,12 @@ that are still running keep the SDK files they read before.
   MSBuild SDKs resolved from NuGet need an explicit version.
 - `NuGet.config` clears the repository's feeds and maps `Joinery.Dovetail*` to the local feed.
 - `Directory.Packages.props` (empty) and `Directory.Build.targets` stop MSBuild here instead of picking up the repository's central
-  package management and build targets.
+  package management and build targets. Without central package management, the SDK's implicit references (`ConsoleAppFramework` and
+  `Microsoft.Extensions.Hosting` for a console application, for one) carry the versions the SDK pins, and
+  `DovetailEnableCentralPackageVersions` changes nothing here. In a repository that manages its versions centrally, that flag has
+  restore write those versions to a committed `Dovetail.Packages.props` beside the root `Directory.Packages.props`, for Renovate to
+  update (extend `github>RocketSurgeonsGuild/Dovetail:dovetail-packages`); see
+  [Central package versions](https://rocketsurgeonsguild.github.io/Dovetail/guides/microsoft-sdks/#central-package-versions).
 - `SdkSample.Web/Properties/launchSettings.json` gives the web app its endpoint (`http://localhost:5198`, in Development), which the
   AppHost reads to expose it.
 - `.gitignore` ignores `appsettings.local.*`. With configuration enabled, the SDK warns when no

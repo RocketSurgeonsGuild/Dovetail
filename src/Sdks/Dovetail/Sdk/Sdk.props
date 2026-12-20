@@ -7,6 +7,23 @@
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' != 'true'">
     <_DovetailImportsMicrosoftNETSdk>true</_DovetailImportsMicrosoftNETSdk>
   </PropertyGroup>
+
+  <!--
+      DovetailEnableCentralPackageVersions: Dovetail.Packages.props has to come before Directory.Packages.props, which NuGet.props imports
+      from Microsoft.Common.props. Microsoft.Common.props imports CustomAfterDirectoryBuildProps right after Directory.Build.props (where
+      the flag is set) and before NuGet.props, so Joinery.Dovetail.PackageVersions.props goes there, unless Microsoft.Common.props has
+      already been imported (this SDK next to another one): then Joinery.Dovetail.PackageVersions.targets imports it. The outer build of
+      a multi-targeted project imports CustomAfterMicrosoftCommonCrossTargetingTargets instead of CustomAfterMicrosoftCommonTargets, and
+      restore runs there. Both files do nothing unless the flag is on.
+  -->
+  <PropertyGroup Condition="'$(MicrosoftCommonPropsHasBeenImported)' != 'true' and !$(CustomAfterDirectoryBuildProps.Contains('Joinery.Dovetail.PackageVersions.props'))">
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' != ''">$(CustomAfterDirectoryBuildProps);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+  </PropertyGroup>
+  <PropertyGroup Condition="!$(CustomAfterMicrosoftCommonCrossTargetingTargets.Contains('Joinery.Dovetail.PackageVersions.CrossTargeting.targets'))">
+    <CustomAfterMicrosoftCommonCrossTargetingTargets Condition="'$(CustomAfterMicrosoftCommonCrossTargetingTargets)' != ''">$(CustomAfterMicrosoftCommonCrossTargetingTargets);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.CrossTargeting.targets</CustomAfterMicrosoftCommonCrossTargetingTargets>
+    <CustomAfterMicrosoftCommonCrossTargetingTargets Condition="'$(CustomAfterMicrosoftCommonCrossTargetingTargets)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.CrossTargeting.targets</CustomAfterMicrosoftCommonCrossTargetingTargets>
+  </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" Condition="'$(_DovetailImportsMicrosoftNETSdk)' == 'true'" />
 
   <!-- DovetailVersion: the version of every Dovetail package this SDK adds, generated when the SDK is packed -->

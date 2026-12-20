@@ -17,6 +17,12 @@ namespace Joinery.Dovetail.Sdk.Tests;
 public sealed record PackageVerificationResult(string PackageId, string Version, IReadOnlyList<string> Files);
 
 /// <summary>
+/// What a <c>dotnet</c> command run by <see cref="SdkTestProject.Dotnet"/> exited with, and what it wrote (standard output, then
+/// standard error).
+/// </summary>
+public sealed record DotnetResult(int ExitCode, string Output);
+
+/// <summary>
 /// Scaffolds a throwaway consumer project wired to the packed SDKs in the repo's
 /// <c>artifacts/</c> directory. Evaluation-level assertions run in-proc via the MSBuild
 /// runtime and are snapshotted with Verify; end-to-end behavior (restore/build/run/test/pack)
@@ -603,6 +609,23 @@ public sealed class SdkTestProject : IDisposable
         // Warnings (say, about a missing .gitignore entry) can precede the JSON.
         using var document = System.Text.Json.JsonDocument.Parse(stdout[stdout.IndexOf('{', StringComparison.Ordinal)..]);
         return document.RootElement.Clone();
+    }
+
+    /// <summary>
+    /// Runs <c>dotnet</c> with <paramref name="arguments"/> from <paramref name="relativePath"/> (relative to the scaffold, the scaffold
+    /// itself by default) and returns its exit code and output without failing on a non-zero exit code, for commands that are expected
+    /// to fail (say, a restore that reports an error) and for running several commands at once.
+    /// </summary>
+    public async Task<DotnetResult> Dotnet(string arguments, string relativePath = "")
+    {
+        var psi = CreateHermeticStartInfo(arguments);
+        psi.WorkingDirectory = Path.Combine(Directory, relativePath);
+        using var proc = Process.Start(psi)!;
+        // Both streams at once: a process that fills one while nobody reads it blocks.
+        var stdout = proc.StandardOutput.ReadToEndAsync();
+        var stderr = proc.StandardError.ReadToEndAsync();
+        await proc.WaitForExitAsync();
+        return new(proc.ExitCode, await stdout + await stderr);
     }
 
     private async Task<string> RunDotnet(string arguments, string workingDirectory)

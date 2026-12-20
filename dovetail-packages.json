@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Joinery.Dovetail.Sdk: turn on Renovate's nuget manager, which updates the PackageVersion entries of Dovetail.Packages.props (DovetailEnableCentralPackageVersions) like those of any other .props file. Extend it as github>RocketSurgeonsGuild/Dovetail:dovetail-packages. Grouping, automerge, labels and version limits are left to the repository that extends it.",
+  "nuget": {
+    "enabled": true
+  }
+}

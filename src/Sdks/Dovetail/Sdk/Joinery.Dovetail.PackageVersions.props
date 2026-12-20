@@ -1,0 +1,75 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions (off by default): under central package management, the versions of the third-party packages
+      the Dovetail SDKs add to a project (ConsoleAppFramework, Microsoft.Extensions.Hosting, OpenTelemetry.Extensions.Hosting,
+      ModularPipelines, Microsoft.Azure.Functions.Worker) live in Dovetail.Packages.props, a file the repository commits beside its root
+      Directory.Packages.props, so Renovate (or anyone) can update them. Restore writes the file; see Joinery.Dovetail.PackageVersions.targets.
+
+      This file imports it. Sdk.props registers it in CustomAfterDirectoryBuildProps, which Microsoft.Common.props imports right after
+      Directory.Build.props and before NuGet.props imports Directory.Packages.props, so Dovetail.Packages.props comes first and
+      Directory.Packages.props can override an entry. An SDK that is only reached after Microsoft.Common.props (an <Sdk> element next to
+      another SDK) imports it from Joinery.Dovetail.PackageVersions.targets instead, after Directory.Packages.props: the versions are the
+      same either way, except that a <PackageVersion Update> in Directory.Packages.props then finds no entry to change. A copy of this file ships in every Microsoft SDK mirror (Joinery.Dovetail.Sdk.Web and the rest), which register it
+      before they import the Microsoft SDK. It has to stand alone.
+
+      The flag has to be set by now: in a Directory.Build.props, an environment variable or a global property.
+  -->
+  <PropertyGroup Condition="'$(DovetailEnableCentralPackageVersions)' == 'true' and '$(ImportDirectoryPackagesProps)' != 'false'">
+    <!-- DovetailPackagesPropsPath names the file outright (an absolute path; a relative one is resolved against the project). -->
+    <_DovetailPackagesPropsPath Condition="'$(DovetailPackagesPropsPath)' != ''">$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(DovetailPackagesPropsPath)'))</_DovetailPackagesPropsPath>
+
+    <!--
+        Otherwise it sits beside the root Directory.Packages.props: the nearest one (or DirectoryPackagesPropsPath, when the repository
+        sets it), then each one above it, up to four more, without leaving the git repository (a .git folder, or the .git file of a
+        worktree or submodule) the project is in.
+    -->
+    <_DovetailPackagesPropsFileName>$(_DirectoryPackagesPropsFile)</_DovetailPackagesPropsFileName>
+    <_DovetailPackagesPropsFileName Condition="'$(_DovetailPackagesPropsFileName)' == ''">Directory.Packages.props</_DovetailPackagesPropsFileName>
+    <_DovetailGitDirectoryRoot>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', '.git/HEAD'))</_DovetailGitDirectoryRoot>
+    <_DovetailGitFileRoot>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', '.git'))</_DovetailGitFileRoot>
+    <_DovetailRepositoryRoot>$(_DovetailGitDirectoryRoot)</_DovetailRepositoryRoot>
+    <_DovetailRepositoryRoot Condition="'$(_DovetailGitFileRoot)' != '' and $(_DovetailGitFileRoot.Length) &gt; $(_DovetailRepositoryRoot.Length)">$(_DovetailGitFileRoot)</_DovetailRepositoryRoot>
+    <_DovetailRepositoryRoot Condition="'$(_DovetailRepositoryRoot)' != ''">$([MSBuild]::EnsureTrailingSlash('$(_DovetailRepositoryRoot)'))</_DovetailRepositoryRoot>
+
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsPath)' == '' and '$(DirectoryPackagesPropsPath)' != ''">$([System.IO.Path]::GetDirectoryName('$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(DirectoryPackagesPropsPath)'))'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsPath)' == '' and '$(DirectoryPackagesPropsPath)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', '$(_DovetailPackagesPropsFileName)'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsRoot>$(_DovetailPackagesPropsSearch)</_DovetailPackagesPropsRoot>
+  </PropertyGroup>
+
+  <!-- One level up at a time: stop at the repository root, and take the next file above only while it is still inside the repository. -->
+  <PropertyGroup Condition="'$(_DovetailPackagesPropsSearch)' != '' and !Exists('$(_DovetailPackagesPropsSearch)/.git')">
+    <_DovetailPackagesPropsSearch>$([MSBuild]::GetDirectoryNameOfFileAbove('$([System.IO.Path]::GetDirectoryName('$(_DovetailPackagesPropsSearch)'))', '$(_DovetailPackagesPropsFileName)'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsSearch)' != '' and '$(_DovetailRepositoryRoot)' != '' and !$([MSBuild]::EnsureTrailingSlash('$(_DovetailPackagesPropsSearch)').StartsWith('$(_DovetailRepositoryRoot)'))"></_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsRoot Condition="'$(_DovetailPackagesPropsSearch)' != ''">$(_DovetailPackagesPropsSearch)</_DovetailPackagesPropsRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_DovetailPackagesPropsSearch)' != '' and !Exists('$(_DovetailPackagesPropsSearch)/.git')">
+    <_DovetailPackagesPropsSearch>$([MSBuild]::GetDirectoryNameOfFileAbove('$([System.IO.Path]::GetDirectoryName('$(_DovetailPackagesPropsSearch)'))', '$(_DovetailPackagesPropsFileName)'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsSearch)' != '' and '$(_DovetailRepositoryRoot)' != '' and !$([MSBuild]::EnsureTrailingSlash('$(_DovetailPackagesPropsSearch)').StartsWith('$(_DovetailRepositoryRoot)'))"></_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsRoot Condition="'$(_DovetailPackagesPropsSearch)' != ''">$(_DovetailPackagesPropsSearch)</_DovetailPackagesPropsRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_DovetailPackagesPropsSearch)' != '' and !Exists('$(_DovetailPackagesPropsSearch)/.git')">
+    <_DovetailPackagesPropsSearch>$([MSBuild]::GetDirectoryNameOfFileAbove('$([System.IO.Path]::GetDirectoryName('$(_DovetailPackagesPropsSearch)'))', '$(_DovetailPackagesPropsFileName)'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsSearch)' != '' and '$(_DovetailRepositoryRoot)' != '' and !$([MSBuild]::EnsureTrailingSlash('$(_DovetailPackagesPropsSearch)').StartsWith('$(_DovetailRepositoryRoot)'))"></_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsRoot Condition="'$(_DovetailPackagesPropsSearch)' != ''">$(_DovetailPackagesPropsSearch)</_DovetailPackagesPropsRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_DovetailPackagesPropsSearch)' != '' and !Exists('$(_DovetailPackagesPropsSearch)/.git')">
+    <_DovetailPackagesPropsSearch>$([MSBuild]::GetDirectoryNameOfFileAbove('$([System.IO.Path]::GetDirectoryName('$(_DovetailPackagesPropsSearch)'))', '$(_DovetailPackagesPropsFileName)'))</_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsSearch Condition="'$(_DovetailPackagesPropsSearch)' != '' and '$(_DovetailRepositoryRoot)' != '' and !$([MSBuild]::EnsureTrailingSlash('$(_DovetailPackagesPropsSearch)').StartsWith('$(_DovetailRepositoryRoot)'))"></_DovetailPackagesPropsSearch>
+    <_DovetailPackagesPropsRoot Condition="'$(_DovetailPackagesPropsSearch)' != ''">$(_DovetailPackagesPropsSearch)</_DovetailPackagesPropsRoot>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_DovetailPackagesPropsPath)' == '' and '$(_DovetailPackagesPropsRoot)' != ''">
+    <_DovetailPackagesPropsPath>$([MSBuild]::NormalizePath('$(_DovetailPackagesPropsRoot)', 'Dovetail.Packages.props'))</_DovetailPackagesPropsPath>
+  </PropertyGroup>
+
+  <Import Project="$(_DovetailPackagesPropsPath)" Condition="'$(_DovetailPackagesPropsPath)' != '' and Exists('$(_DovetailPackagesPropsPath)')" />
+
+  <!--
+      The file's versions as it set them, before Directory.Packages.props: an entry whose version Directory.Packages.props then changes
+      (<PackageVersion Update="..." Version="..." />) is the repository's choice, and Dovetail leaves it alone. Items are evaluated in
+      document order, so this is a copy of each entry as it was here.
+  -->
+  <ItemGroup Condition="'$(_DovetailPackagesPropsPath)' != ''">
+    <_DovetailPackagesPropsSnapshot Include="@(PackageVersion->WithMetadataValue('DefiningProjectFullPath', '$(_DovetailPackagesPropsPath)'))" />
+  </ItemGroup>
+</Project>

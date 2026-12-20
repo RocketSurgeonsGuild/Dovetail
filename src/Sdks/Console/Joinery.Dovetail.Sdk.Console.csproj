@@ -8,7 +8,8 @@
       Writes Sdk/Packages.props into the package: DovetailConsoleSdkDovetailSdkVersion, the version of Joinery.Dovetail.Sdk that
       Sdk/Sdk.props chains, which is this SDK's own version (every Dovetail package ships at one version), and
       DovetailConsoleAppFrameworkVersion, the version of ConsoleAppFramework that Directory.Packages.props pins. An application can set
-      either first to choose another. As in Joinery.Dovetail.Sdk, the versions are only known when the SDK is packed, so the file is
+      either first to choose another. _DovetailSdkConsoleAppFrameworkVersion is the same pin, which the application doesn't set
+      (DovetailEnableCentralPackageVersions). As in Joinery.Dovetail.Sdk, the versions are only known when the SDK is packed, so the file is
       generated then rather than kept in the repository.
   -->
   <Target Name="_DovetailConsoleGeneratePackagesProps" BeforeTargets="_GetPackageFiles;Pack">
@@ -24,6 +25,8 @@
       <_DovetailConsolePackagesPropsLine Include="&lt;PropertyGroup&gt;" />
       <_DovetailConsolePackagesPropsLine Include="&lt;DovetailConsoleSdkDovetailSdkVersion Condition=&quot;%27%24(DovetailConsoleSdkDovetailSdkVersion)%27 == %27%27&quot;&gt;$(Version)&lt;/DovetailConsoleSdkDovetailSdkVersion&gt;" />
       <_DovetailConsolePackagesPropsLine Include="&lt;DovetailConsoleAppFrameworkVersion Condition=&quot;%27%24(DovetailConsoleAppFrameworkVersion)%27 == %27%27&quot;&gt;$(_DovetailConsoleAppFrameworkVersion)&lt;/DovetailConsoleAppFrameworkVersion&gt;" />
+      <!-- The pin itself, which DovetailEnableCentralPackageVersions uses whatever the application sets DovetailConsoleAppFrameworkVersion to. -->
+      <_DovetailConsolePackagesPropsLine Include="&lt;_DovetailSdkConsoleAppFrameworkVersion&gt;$(_DovetailConsoleAppFrameworkVersion)&lt;/_DovetailSdkConsoleAppFrameworkVersion&gt;" />
       <_DovetailConsolePackagesPropsLine Include="&lt;/PropertyGroup&gt;" />
       <_DovetailConsolePackagesPropsLine Include="&lt;/Project&gt;" />
     </ItemGroup>
