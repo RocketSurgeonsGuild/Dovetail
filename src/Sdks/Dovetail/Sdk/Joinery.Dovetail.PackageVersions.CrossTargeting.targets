@@ -1,0 +1,26 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions in the outer build of a multi-targeted project (TargetFrameworks), which imports
+      CustomAfterMicrosoftCommonCrossTargetingTargets rather than CustomAfterMicrosoftCommonTargets (Sdk.props registers this file there).
+      NuGet runs its restore walk in the outer build, so the restore's steps (Joinery.Dovetail.PackageVersions.Restore.targets) run here;
+      what the project needs comes from the inner build of each target framework.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.targets" />
+
+  <!-- The same global properties as NuGet's own call for each target framework, so restore's evaluations are reused. -->
+  <Target
+    Name="_DovetailCollectPackageVersionJournal"
+    DependsOnTargets="_GetRestoreTargetFrameworksAsItems"
+    Returns="@(_DovetailJournalLine)"
+    Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <MSBuild
+      Condition="'@(_RestoreTargetFrameworkItems)' != ''"
+      Projects="$(MSBuildProjectFullPath)"
+      Targets="_DovetailCollectPackageVersionJournal"
+      Properties="TargetFramework=%(_RestoreTargetFrameworkItems.Identity);$(_GenerateRestoreGraphProjectEntryInputProperties)">
+      <Output TaskParameter="TargetOutputs" ItemName="_DovetailJournalLine" />
+    </MSBuild>
+  </Target>
+
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Restore.targets" Condition="'$(_DovetailPackagesPropsPath)' != ''" />
+</Project>

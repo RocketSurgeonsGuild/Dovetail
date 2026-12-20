@@ -1,0 +1,153 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions, the entries this project needs: imported after Directory.Build.targets (ImplicitPackageReferences.targets
+      registers it in CustomAfterDirectoryBuildTargets), once every DovetailSdkImplicitPackageReference has become a PackageReference and
+      the repository's own files have added theirs (see Joinery.Dovetail.PackageVersions.targets for the rest).
+
+        - required: a package the SDK adds to this project (an implicit reference), unless the repository pins it itself. Restore adds
+          its entry to Dovetail.Packages.props when there is none, and raises a version below the SDK's pin.
+        - kept: a package the project references itself without a version, relying on the entry in Dovetail.Packages.props (or an entry
+          Directory.Packages.props changed the version of). Never added, but never removed while a project relies on it.
+        - every other entry of a package Dovetail manages leaves this evaluation, so a project only carries the versions it uses (a
+          central version of a package nobody here references would otherwise reach the project through transitive pinning, and a
+          package another SDK references implicitly can't have one: NU1009).
+  -->
+  <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <!-- A contributed package (DovetailCentralPackageVersion) the project references without a version is required too. -->
+    <_DovetailUnreferencedContributedPackage Include="@(_DovetailContributedPackage)" />
+    <_DovetailUnreferencedContributedPackage Remove="@(PackageReference->WithMetadataValue('Version', '')->WithMetadataValue('VersionOverride', ''))" />
+    <_DovetailReferencedContributedPackage Include="@(_DovetailContributedPackage)" />
+    <_DovetailReferencedContributedPackage Remove="@(_DovetailUnreferencedContributedPackage)" />
+
+    <_DovetailNotImplicitPackage Include="@(_DovetailCentralPackage)" />
+    <_DovetailNotImplicitPackage Remove="@(_DovetailImplicitPackage)" />
+    <_DovetailNotImplicitPackage Remove="@(_DovetailReferencedContributedPackage)" />
+    <_DovetailRequiredPackageVersion Include="@(_DovetailCentralPackage)" />
+    <_DovetailRequiredPackageVersion Remove="@(_DovetailNotImplicitPackage)" />
+    <_DovetailRequiredPackageVersion Remove="@(PackageVersion->WithoutMetadataValue('_DovetailManaged', 'true'))" />
+
+    <_DovetailKeptPackageVersion Include="@(PackageReference->WithMetadataValue('Version', '')->WithMetadataValue('VersionOverride', '')->WithoutMetadataValue('IsImplicitlyDefined', 'true'))" />
+    <_DovetailKeptPackageVersion Remove="@(_DovetailImplicitPackage)" />
+    <_DovetailUnkeptPackageVersion Include="@(_DovetailKeptPackageVersion)" />
+    <_DovetailUnkeptPackageVersion Remove="@(PackageVersion->WithMetadataValue('_DovetailManaged', 'true'))" />
+    <_DovetailKeptPackageVersion Remove="@(_DovetailUnkeptPackageVersion)" />
+    <_DovetailKeptPackageVersion Include="@(_DovetailHeldPackageVersion)" />
+
+    <_DovetailMissingPackageVersion Include="@(_DovetailRequiredPackageVersion)" />
+    <_DovetailMissingPackageVersion Remove="@(PackageVersion)" />
+    <_DovetailUnraisedPackageVersion Include="@(_DovetailRequiredPackageVersion)" />
+    <_DovetailUnraisedPackageVersion Remove="@(PackageVersion->WithMetadataValue('_DovetailRaised', 'true'))" />
+    <_DovetailBelowPinPackageVersion Include="@(_DovetailRequiredPackageVersion)" />
+    <_DovetailBelowPinPackageVersion Remove="@(_DovetailUnraisedPackageVersion)" />
+
+    <_DovetailUnusedPackageVersion Include="@(PackageVersion->WithMetadataValue('_DovetailManaged', 'true'))" />
+    <_DovetailUnusedPackageVersion Remove="@(_DovetailRequiredPackageVersion)" />
+    <_DovetailUnusedPackageVersion Remove="@(_DovetailKeptPackageVersion)" />
+    <PackageVersion Remove="@(_DovetailUnusedPackageVersion)" MatchOnMetadata="_DovetailKey" />
+
+    <!-- Until the file has its entry (the first restore writes it), a contributed package the project references is at its pin. -->
+    <_DovetailUnversionedContributedPackage Include="@(_DovetailReferencedContributedPackage)" />
+    <_DovetailUnversionedContributedPackage Remove="@(PackageVersion)" />
+    <PackageVersion Include="@(_DovetailUnversionedContributedPackage)" Version="%(SdkVersion)" />
+  </ItemGroup>
+
+  <!--
+      The lines this project adds to the restore's journal (Joinery.Dovetail.PackageVersions.Restore.targets), for this target framework;
+      the outer build of a multi-targeted project collects them from each target framework (Joinery.Dovetail.PackageVersions.CrossTargeting.targets).
+  -->
+  <Target Name="_DovetailCollectPackageVersionJournal" Returns="@(_DovetailJournalLine)" Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <ItemGroup>
+      <!--
+          The lines that carry the pin (Version) come first: metadata read without the name of its item list is read from every
+          _DovetailJournalLine there is so far too, and the lines after them have no SdkVersion (a kept package is a PackageReference).
+          EntryName names the entry in messages: with the project's target framework only when the package has one entry per target framework.
+      -->
+      <_DovetailJournalLine
+        Include="@(_DovetailRequiredPackageVersion->'required|%(Identity)|$(TargetFramework)|%(SdkVersion)')"
+        Kind="required"
+        PackageId="%(Identity)"
+        Version="%(SdkVersion)" />
+      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(TargetFramework)')" Kind="missing" PackageId="%(Identity)" Version="%(SdkVersion)" EntryName="%(Identity) ($(TargetFramework))" />
+      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithoutMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(TargetFramework)')" Kind="missing" PackageId="%(Identity)" Version="%(SdkVersion)" EntryName="%(Identity)" />
+      <_DovetailJournalLine Include="@(_DovetailBelowPinPackageVersion->'below|%(Identity)|$(TargetFramework)')" Kind="below" PackageId="%(Identity)" Version="%(SdkVersion)" />
+      <_DovetailJournalLine Include="@(_DovetailManageablePackage->'manageable|%(Identity)')" Kind="manageable" />
+      <_DovetailJournalLine Include="@(_DovetailKeptPackageVersion->'keep|%(Identity)|$(TargetFramework)')" Kind="keep" />
+      <!-- Every pin of every package, from which the restore's leader works out the ranges of target frameworks its entries are for. -->
+      <_DovetailJournalLine Include="@(_DovetailPin->'pin|%(Identity)|%(TargetFramework)|%(Version)')" Kind="pin" />
+    </ItemGroup>
+  </Target>
+
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Restore.targets" />
+  <!--
+      The task assembly (src/Joinery.Dovetail.Build.Tasks) ships in this SDK package (tasks/netstandard2.0, see Joinery.Dovetail.Sdk.csproj):
+      the Joinery.Dovetail package's copy is not there during the first restore.
+  -->
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.UpdatePackageVersions" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
+
+  <!--
+      The build's check, for what restore didn't do: a restore that runs no targets (Visual Studio's and Rider's, a static graph restore),
+      a build with no restore at all, or a continuous integration build whose restore couldn't see ContinuousIntegrationBuild (a package
+      that sets it, such as DotNet.ReproducibleBuilds, is not imported during restore).
+        - continuous integration (ContinuousIntegrationBuild=true): an entry missing from the file, or one the restore had to add, is an
+          error (DT0020). The committed file is out of date, and a build must not change it.
+        - otherwise an entry missing from the file, or below the SDK's pin, is written now: this build has the SDK's pin, the next one the file.
+      It never removes an entry: only the leader of a restore that runs targets (Joinery.Dovetail.PackageVersions.proj) sees every project.
+  -->
+  <Target
+    Name="_DovetailCheckPackageVersions"
+    BeforeTargets="ResolvePackageAssets"
+    DependsOnTargets="_DovetailCollectPackageVersionJournal"
+    Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <ReadLinesFromFile File="$(_DovetailPackageVersionsAddedMarker)" Condition="'$(ContinuousIntegrationBuild)' == 'true' and Exists('$(_DovetailPackageVersionsAddedMarker)')">
+      <Output TaskParameter="Lines" ItemName="_DovetailAddedByRestore" />
+    </ReadLinesFromFile>
+    <Error
+      Code="DT0020"
+      Condition="'$(ContinuousIntegrationBuild)' == 'true' and '@(_DovetailAddedByRestore)' != ''"
+      Text="Dovetail: Dovetail.Packages.props ($(_DovetailPackagesPropsPath)) had no version for @(_DovetailAddedByRestore, ', '), which $(MSBuildProjectName) needs, and restore added it on this continuous integration build (ContinuousIntegrationBuild was not set when restore ran). Run 'dotnet restore' locally and commit Dovetail.Packages.props, and set ContinuousIntegrationBuild in Directory.Build.props, as an environment variable or as a global property, so restore fails instead of writing the file." />
+    <Error
+      Code="DT0020"
+      Condition="'$(ContinuousIntegrationBuild)' == 'true' and '@(_DovetailMissingPackageVersion)' != ''"
+      Text="Dovetail: Dovetail.Packages.props ($(_DovetailPackagesPropsPath)) has no version for @(_DovetailJournalLine->WithMetadataValue('Kind', 'missing')->'%(EntryName)'->Distinct(), ', '), which $(MSBuildProjectName) needs. On a continuous integration build (ContinuousIntegrationBuild=true) Dovetail does not write the file: run 'dotnet restore' locally and commit Dovetail.Packages.props." />
+
+    <Joinery.Dovetail.Build.Tasks.UpdatePackageVersions
+      Condition="'$(ContinuousIntegrationBuild)' != 'true' and ('@(_DovetailMissingPackageVersion)' != '' or '@(_DovetailBelowPinPackageVersion)' != '')"
+      File="$(_DovetailPackagesPropsPath)"
+      LockDirectory="$(_DovetailPackageVersionsStateDirectory)"
+      Lines="@(_DovetailJournalLine)"
+      ContinueOnError="true">
+      <Output TaskParameter="Added" ItemName="_DovetailAddedByBuild" />
+      <Output TaskParameter="Failure" PropertyName="_DovetailPackageVersionsFailure" />
+    </Joinery.Dovetail.Build.Tasks.UpdatePackageVersions>
+    <Warning
+      Code="DT0023"
+      Condition="'$(_DovetailPackageVersionsFailure)' != ''"
+      Text="Dovetail: could not update Dovetail.Packages.props ($(_DovetailPackagesPropsPath)): $(_DovetailPackageVersionsFailure). This build uses the versions the SDK pins." />
+    <Message
+      Importance="high"
+      Condition="'@(_DovetailAddedByBuild)' != ''"
+      Text="Dovetail: added @(_DovetailAddedByBuild->'%(Identity) %(Version)', ', ') to Dovetail.Packages.props, which restore did not update. This build of $(MSBuildProjectName) uses the version the SDK pins; the next one uses the file." />
+    <Message
+      Importance="low"
+      Condition="'$(RestoreUseStaticGraphEvaluation)' == 'true'"
+      Text="Dovetail: a static graph restore (RestoreUseStaticGraphEvaluation=true) runs no MSBuild targets, so it never removes entries from Dovetail.Packages.props. A restore of the solution with -p:RestoreUseStaticGraphEvaluation=false does." />
+  </Target>
+
+  <!--
+      DT0021: with the flag on, the version of a package Dovetail.Packages.props manages comes from the file (or, until the file has it, the
+      SDK's pin), so a Dovetail*Version property the project sets to something else is ignored.
+  -->
+  <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <_DovetailIgnoredVersionProperty Include="@(_DovetailRequiredPackageVersion->WithMetadataValue('Identity', 'ConsoleAppFramework'))" PropertyValue="$(DovetailConsoleAppFrameworkVersion)" />
+    <_DovetailIgnoredVersionProperty Include="@(_DovetailRequiredPackageVersion->WithMetadataValue('Identity', 'Microsoft.Azure.Functions.Worker'))" PropertyValue="$(DovetailAzureFunctionsWorkerVersion)" />
+    <_DovetailIgnoredVersionProperty Include="@(_DovetailRequiredPackageVersion->WithMetadataValue('Identity', 'Microsoft.Extensions.Hosting'))" PropertyValue="$(DovetailMicrosoftExtensionsHostingVersion)" />
+    <_DovetailIgnoredVersionProperty Include="@(_DovetailRequiredPackageVersion->WithMetadataValue('Identity', 'ModularPipelines'))" PropertyValue="$(DovetailModularPipelinesVersion)" />
+    <_DovetailIgnoredVersionProperty Include="@(_DovetailRequiredPackageVersion->WithMetadataValue('Identity', 'OpenTelemetry.Extensions.Hosting'))" PropertyValue="$(DovetailOpenTelemetryExtensionsHostingVersion)" />
+  </ItemGroup>
+  <Target Name="_DovetailWarnIgnoredVersionProperties" BeforeTargets="Build" Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true' and '@(_DovetailIgnoredVersionProperty)' != ''">
+    <Warning
+      Code="DT0021"
+      Condition="'%(_DovetailIgnoredVersionProperty.PropertyValue)' != '' and '%(_DovetailIgnoredVersionProperty.PropertyValue)' != '%(_DovetailIgnoredVersionProperty.SdkVersion)'"
+      Text="Dovetail: %(_DovetailIgnoredVersionProperty.VersionProperty) is set to '%(_DovetailIgnoredVersionProperty.PropertyValue)', but DovetailEnableCentralPackageVersions is on, so the version of %(_DovetailIgnoredVersionProperty.Identity) comes from Dovetail.Packages.props and %(_DovetailIgnoredVersionProperty.VersionProperty) is ignored. Change the version in $(_DovetailPackagesPropsPath), pin %(_DovetailIgnoredVersionProperty.Identity) in Directory.Packages.props, or remove %(_DovetailIgnoredVersionProperty.VersionProperty)." />
+  </Target>
+</Project>

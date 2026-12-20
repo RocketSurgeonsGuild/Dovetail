@@ -18,7 +18,7 @@
       "src/Joinery.Dovetail.Mermaid/Joinery.Dovetail.Mermaid.csproj",
       "src/Joinery.Dovetail.ModularPipelines/Joinery.Dovetail.ModularPipelines.csproj",
       "src/Joinery.Dovetail.Hosting/Joinery.Dovetail.Hosting.csproj",
-      "src/Joinery.Dovetail.Templates.Tasks/Joinery.Dovetail.Templates.Tasks.csproj",
+      "src/Joinery.Dovetail.Build.Tasks/Joinery.Dovetail.Build.Tasks.csproj",
       "src/Sdks/Dovetail/Joinery.Dovetail.Sdk.csproj",
       "src/Sdks/Azure.Functions/Joinery.Dovetail.Sdk.Azure.Functions.csproj",
       "src/Sdks/BlazorWebAssembly/Joinery.Dovetail.Sdk.BlazorWebAssembly.csproj",

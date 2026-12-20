@@ -70,8 +70,16 @@ Commands are built from the host's services, so they can inject anything the oth
 Set `DovetailUseDefaultProgram` to `false` to leave `Program.cs` to you. The `ConsoleApp` joint is still declared, so your entry point
 can call `ApplyConsoleApp(context)` itself. Set `DovetailConsoleApp` to `false` to turn all of it off.
 
-| Property                             | Default                     | Effect                                                   |
-| ------------------------------------ | --------------------------- | -------------------------------------------------------- |
-| `DovetailConsoleApp`                 | `true` with the console SDK | Declares the `ConsoleApp` joint and writes `Program.cs`. |
-| `DovetailUseDefaultProgram`          | `true`                      | `false` keeps the generated `Program.cs` out.            |
-| `DovetailConsoleAppFrameworkVersion` | the version the SDK pins    | The ConsoleAppFramework version the SDK adds.            |
+| Property                             | Default                     | Effect                                                                                                                                             |
+| ------------------------------------ | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DovetailConsoleApp`                 | `true` with the console SDK | Declares the `ConsoleApp` joint and writes `Program.cs`.                                                                                           |
+| `DovetailUseDefaultProgram`          | `true`                      | `false` keeps the generated `Program.cs` out.                                                                                                      |
+| `DovetailConsoleAppFrameworkVersion` | the version the SDK pins    | The ConsoleAppFramework version the SDK adds (ignored under central package management, unless `DovetailEnableCentralPackageVersions` is `false`). |
+
+## Package versions
+
+Under central package management, the versions of
+ConsoleAppFramework and `Microsoft.Extensions.Hosting` move out of the SDK and into `Dovetail.Packages.props`, a file beside the repository's
+`Directory.Packages.props` that restore keeps up to date and Renovate can update. `DovetailConsoleAppFrameworkVersion` is then ignored.
+`Microsoft.Extensions.Hosting` gets one entry for `net10.0` and earlier and one for `net11.0` and later, as the console applications
+need. See [Central package versions](../../guides/microsoft-sdks/#central-package-versions).

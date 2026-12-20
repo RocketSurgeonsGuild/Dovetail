@@ -46,13 +46,13 @@
   </PropertyGroup>
 
   <!--
-      Writes one template with its tokens replaced (src/Joinery.Dovetail.Templates.Tasks). In-repo builds register it from that
-      project's output instead (Joinery.Dovetail.Templates.Tasks.InRepo.targets).
+      Writes one template with its tokens replaced (src/Joinery.Dovetail.Build.Tasks). In-repo builds register it from that
+      project's output instead (Joinery.Dovetail.Build.Tasks.InRepo.targets).
   -->
   <UsingTask
-    TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate"
-    AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Templates.Tasks.dll"
-    Condition="'$(_DovetailTemplatesTasksAssembly)' == ''"
+    TaskName="Joinery.Dovetail.Build.Tasks.ExpandTemplate"
+    AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll"
+    Condition="'$(_DovetailBuildTasksAssembly)' == ''"
   />
 
   <!-- DovetailTemplate item metadata schema -->

@@ -1,0 +1,11 @@
+﻿[
+  {
+    Step: Directory.Packages.props updates the entry of the file,
+    Project: app,
+    Active: true,
+    PackageVersion: {
+      DefiningProjectFullPath: Dovetail.Packages.props,
+      Version: 5.8.0
+    }
+  }
+]

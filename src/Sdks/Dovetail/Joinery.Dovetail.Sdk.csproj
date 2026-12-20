@@ -2,56 +2,95 @@
   <PropertyGroup>
     <PackageDescription>MSBuild SDK for Dovetail: detects the host SDK, adds the Dovetail packages the project needs and emits the bootstrapping code.</PackageDescription>
     <PackageTags>$(PackageTags);microsoft.net.sdk;file-based-apps</PackageTags>
+    <!-- NU5100: the SDK's tasks assembly (below) is loaded by MSBuild from Sdk/tasks, and is not a reference of the application: it does not belong in lib. -->
+    <NoWarn>$(NoWarn);NU5100</NoWarn>
   </PropertyGroup>
+
+  <!--
+      The SDK's tasks (src/Joinery.Dovetail.Build.Tasks), which
+      DovetailEnableCentralPackageVersions and the .gitignore check of the configuration run during restore. They ship here, not only in the Joinery.Dovetail package, because that package
+      is not there during the first restore. Not a real reference: nothing compiles against it and the package doesn't depend on it.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="../../Joinery.Dovetail.Build.Tasks/Joinery.Dovetail.Build.Tasks.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="../../Joinery.Dovetail.Build.Tasks/bin/$(Configuration)/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" Pack="true" PackagePath="Sdk/tasks/netstandard2.0" Visible="false" />
+  </ItemGroup>
 
   <!--
       Every Dovetail package ships at the same version, so the SDK adds each one at $(DovetailVersion), which defaults to the
       version of the SDK itself. An application can set DovetailVersion to move every package the SDK adds together.
       A file-based app also gets Microsoft.Extensions.Hosting and OpenTelemetry.Extensions.Hosting, at
-      $(DovetailMicrosoftExtensionsHostingVersion) and $(DovetailOpenTelemetryExtensionsHostingVersion), which
-      Joinery.Dovetail.HostDetection.targets chooses for the application's target framework once the project is evaluated: the
-      versions Directory.Packages.props pins for net10.0, or for net11.0 and later. Packages.props carries both pins of each
-      (_DovetailSdkNet10*Version, _DovetailSdkNet11*Version), since an application on net11.0 can't take the 10.x packages when
-      something it references needs 11.x (ModularPipelines 4 needs Microsoft.Extensions.Hosting 11). This project is
-      netstandard2.0, so its own evaluation holds the net10.0 pins; the net11.0 ones come from evaluating it again for net11.0.
+      $(DovetailMicrosoftExtensionsHostingVersion) and $(DovetailOpenTelemetryExtensionsHostingVersion): the versions
+      Directory.Packages.props pins for the application's target framework, since an application on net11.0 can't take the 10.x
+      packages when something it references needs 11.x (ModularPipelines 4 needs Microsoft.Extensions.Hosting 11).
+
+      This project is netstandard2.0, so its own evaluation holds the base pins (for every target framework below the first of
+      DovetailPinnedTargetFrameworks); the pins from each of those target frameworks on come from evaluating it again for that
+      target framework. Joinery.Dovetail.PackageVersions.Pins.targets, generated below, carries them all and picks the one for the
+      application's target framework once the project is evaluated.
+
+      When Directory.Packages.props pins another version from a later target framework on (net12.0), add it to
+      DovetailPinnedTargetFrameworks, lowest first: nothing else names a target framework.
   -->
+  <PropertyGroup>
+    <DovetailPinnedTargetFrameworks>net11.0</DovetailPinnedTargetFrameworks>
+  </PropertyGroup>
   <Target Name="_DovetailGetPinnedHostingVersions" Returns="@(_DovetailPinnedHostingVersion)">
     <ItemGroup>
-      <_DovetailPinnedHostingVersion Include="@(PackageVersion)" Condition="'%(Identity)' == 'Microsoft.Extensions.Hosting' or '%(Identity)' == 'OpenTelemetry.Extensions.Hosting'" />
+      <_DovetailPinnedHostingVersion Include="@(PackageVersion->WithMetadataValue('Identity', 'Microsoft.Extensions.Hosting'))" SdkProperty="_DovetailSdkMicrosoftExtensionsHostingVersion" PinTargetFramework="$(DovetailPinTargetFramework)" />
+      <_DovetailPinnedHostingVersion Include="@(PackageVersion->WithMetadataValue('Identity', 'OpenTelemetry.Extensions.Hosting'))" SdkProperty="_DovetailSdkOpenTelemetryExtensionsHostingVersion" PinTargetFramework="$(DovetailPinTargetFramework)" />
     </ItemGroup>
   </Target>
   <Target Name="_DovetailGeneratePackagesProps" BeforeTargets="_GetPackageFiles;Pack">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="_DovetailGetPinnedHostingVersions" Properties="TargetFramework=net11.0">
-      <Output TaskParameter="TargetOutputs" ItemName="_DovetailNet11PinnedHostingVersion" />
+    <ItemGroup>
+      <_DovetailPinnedTargetFramework Include="$(DovetailPinnedTargetFrameworks)" />
+      <_DovetailBasePin Include="@(PackageVersion->WithMetadataValue('Identity', 'Microsoft.Extensions.Hosting'))" SdkProperty="_DovetailSdkMicrosoftExtensionsHostingVersion" />
+      <_DovetailBasePin Include="@(PackageVersion->WithMetadataValue('Identity', 'OpenTelemetry.Extensions.Hosting'))" SdkProperty="_DovetailSdkOpenTelemetryExtensionsHostingVersion" />
+    </ItemGroup>
+    <MSBuild
+      Projects="$(MSBuildProjectFullPath)"
+      Targets="_DovetailGetPinnedHostingVersions"
+      Properties="TargetFramework=%(_DovetailPinnedTargetFramework.Identity);DovetailPinTargetFramework=%(_DovetailPinnedTargetFramework.Identity)">
+      <Output TaskParameter="TargetOutputs" ItemName="_DovetailTargetFrameworkPin" />
     </MSBuild>
     <PropertyGroup>
       <_DovetailPackagesProps>$(IntermediateOutputPath)Packages.props</_DovetailPackagesProps>
-      <_DovetailNet10MicrosoftExtensionsHostingVersion>@(PackageVersion->WithMetadataValue('Identity', 'Microsoft.Extensions.Hosting')->'%(Version)')</_DovetailNet10MicrosoftExtensionsHostingVersion>
-      <_DovetailNet10OpenTelemetryExtensionsHostingVersion>@(PackageVersion->WithMetadataValue('Identity', 'OpenTelemetry.Extensions.Hosting')->'%(Version)')</_DovetailNet10OpenTelemetryExtensionsHostingVersion>
-      <_DovetailNet11MicrosoftExtensionsHostingVersion>@(_DovetailNet11PinnedHostingVersion->WithMetadataValue('Identity', 'Microsoft.Extensions.Hosting')->'%(Version)')</_DovetailNet11MicrosoftExtensionsHostingVersion>
-      <_DovetailNet11OpenTelemetryExtensionsHostingVersion>@(_DovetailNet11PinnedHostingVersion->WithMetadataValue('Identity', 'OpenTelemetry.Extensions.Hosting')->'%(Version)')</_DovetailNet11OpenTelemetryExtensionsHostingVersion>
+      <_DovetailPinsTargets>$(IntermediateOutputPath)Joinery.Dovetail.PackageVersions.Pins.targets</_DovetailPinsTargets>
+      <_DovetailBasePinCount>@(_DovetailBasePin->Count())</_DovetailBasePinCount>
+      <_DovetailTargetFrameworkPinCount>@(_DovetailTargetFrameworkPin->Count())</_DovetailTargetFrameworkPinCount>
+      <_DovetailPinnedTargetFrameworkCount>@(_DovetailPinnedTargetFramework->Count())</_DovetailPinnedTargetFrameworkCount>
+      <_DovetailExpectedTargetFrameworkPinCount>$([MSBuild]::Multiply(2, $(_DovetailPinnedTargetFrameworkCount)))</_DovetailExpectedTargetFrameworkPinCount>
     </PropertyGroup>
     <Error
-      Condition="'$(_DovetailNet10MicrosoftExtensionsHostingVersion)' == '' or '$(_DovetailNet11MicrosoftExtensionsHostingVersion)' == '' or '$(_DovetailNet10OpenTelemetryExtensionsHostingVersion)' == '' or '$(_DovetailNet11OpenTelemetryExtensionsHostingVersion)' == ''"
-      Text="Directory.Packages.props pins no net10.0 or no net11.0 version of Microsoft.Extensions.Hosting or OpenTelemetry.Extensions.Hosting, which Joinery.Dovetail.Sdk adds to a file-based app."
+      Condition="'$(_DovetailBasePinCount)' != '2' or '$(_DovetailTargetFrameworkPinCount)' != '$(_DovetailExpectedTargetFrameworkPinCount)'"
+      Text="Directory.Packages.props pins no version of Microsoft.Extensions.Hosting or OpenTelemetry.Extensions.Hosting (which Joinery.Dovetail.Sdk adds to a file-based app) for every target framework: base, $(DovetailPinnedTargetFrameworks)."
     />
     <ItemGroup>
       <!-- %24 is $ and %27 is ': the file reads the consumer's properties, which must not be expanded here -->
+      <_DovetailPinsTargetsLine Include="&lt;Project&gt;" />
+      <_DovetailPinsTargetsLine Include="&lt;!-- Generated when Joinery.Dovetail.Sdk is packed: the versions Directory.Packages.props pinned, from each target framework on. The last PropertyGroup whose condition holds picks the one for the project. --&gt;" />
+      <_DovetailPinsTargetsLine Include="@(_DovetailBasePin->'&lt;PropertyGroup&gt;&lt;%(SdkProperty)&gt;%(Version)&lt;/%(SdkProperty)&gt;&lt;/PropertyGroup&gt;')" />
+      <_DovetailPinsTargetsLine Include="@(_DovetailTargetFrameworkPin->'&lt;PropertyGroup Condition=&quot;%27%24(TargetFramework)%27 != %27%27 and %24([MSBuild]::IsTargetFrameworkCompatible(%27%24(TargetFramework)%27, %27%(PinTargetFramework)%27))&quot;&gt;&lt;%(SdkProperty)&gt;%(Version)&lt;/%(SdkProperty)&gt;&lt;/PropertyGroup&gt;')" />
+      <_DovetailPinsTargetsLine Include="&lt;ItemGroup Condition=&quot;%27%24(_DovetailCentralPackageVersionsActive)%27 == %27true%27&quot;&gt;" />
+      <_DovetailPinsTargetsLine Include="@(_DovetailBasePin->'&lt;_DovetailSdkPin Include=&quot;%(Identity)&quot; Version=&quot;%(Version)&quot; /&gt;')" />
+      <_DovetailPinsTargetsLine Include="@(_DovetailTargetFrameworkPin->'&lt;_DovetailSdkPin Include=&quot;%(Identity)&quot; Version=&quot;%(Version)&quot; TargetFramework=&quot;%(PinTargetFramework)&quot; /&gt;')" />
+      <_DovetailPinsTargetsLine Include="&lt;/ItemGroup&gt;" />
+      <_DovetailPinsTargetsLine Include="&lt;/Project&gt;" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_DovetailPinsTargets)" Lines="@(_DovetailPinsTargetsLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <!-- %24 is $ and %27 is ': the file reads the consumer's properties, which must not be expanded here -->
       <_DovetailPackagesPropsLine Include="&lt;Project&gt;" />
-      <_DovetailPackagesPropsLine Include="&lt;!-- Generated when Joinery.Dovetail.Sdk is packed. DovetailVersion is only set when the application has not set it already, and Joinery.Dovetail.HostDetection.targets picks the Hosting versions. --&gt;" />
+      <_DovetailPackagesPropsLine Include="&lt;!-- Generated when Joinery.Dovetail.Sdk is packed. DovetailVersion is only set when the application has not set it already. --&gt;" />
       <_DovetailPackagesPropsLine Include="&lt;PropertyGroup&gt;" />
       <_DovetailPackagesPropsLine Include="&lt;DovetailVersion Condition=&quot;%27%24(DovetailVersion)%27 == %27%27&quot;&gt;$(Version)&lt;/DovetailVersion&gt;" />
-      <_DovetailPackagesPropsLine Include="&lt;_DovetailSdkNet10MicrosoftExtensionsHostingVersion&gt;$(_DovetailNet10MicrosoftExtensionsHostingVersion)&lt;/_DovetailSdkNet10MicrosoftExtensionsHostingVersion&gt;" />
-      <_DovetailPackagesPropsLine Include="&lt;_DovetailSdkNet11MicrosoftExtensionsHostingVersion&gt;$(_DovetailNet11MicrosoftExtensionsHostingVersion)&lt;/_DovetailSdkNet11MicrosoftExtensionsHostingVersion&gt;" />
-      <_DovetailPackagesPropsLine Include="&lt;_DovetailSdkNet10OpenTelemetryExtensionsHostingVersion&gt;$(_DovetailNet10OpenTelemetryExtensionsHostingVersion)&lt;/_DovetailSdkNet10OpenTelemetryExtensionsHostingVersion&gt;" />
-      <_DovetailPackagesPropsLine Include="&lt;_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion&gt;$(_DovetailNet11OpenTelemetryExtensionsHostingVersion)&lt;/_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion&gt;" />
       <_DovetailPackagesPropsLine Include="&lt;/PropertyGroup&gt;" />
       <_DovetailPackagesPropsLine Include="&lt;/Project&gt;" />
     </ItemGroup>
     <WriteLinesToFile File="$(_DovetailPackagesProps)" Lines="@(_DovetailPackagesPropsLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
-      <None Include="$(_DovetailPackagesProps)" Pack="true" PackagePath="Sdk" />
-      <FileWrites Include="$(_DovetailPackagesProps)" />
+      <None Include="$(_DovetailPackagesProps);$(_DovetailPinsTargets)" Pack="true" PackagePath="Sdk" />
+      <FileWrites Include="$(_DovetailPackagesProps);$(_DovetailPinsTargets)" />
     </ItemGroup>
   </Target>
 </Project>

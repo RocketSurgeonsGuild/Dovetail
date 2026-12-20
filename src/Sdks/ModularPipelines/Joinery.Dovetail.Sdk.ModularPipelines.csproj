@@ -8,7 +8,8 @@
       Writes Sdk/Packages.props into the package: DovetailModularPipelinesSdkDovetailSdkVersion, the version of Joinery.Dovetail.Sdk that
       Sdk/Sdk.props chains, which is this SDK's own version (every Dovetail package ships at one version), and
       DovetailModularPipelinesVersion, the version of ModularPipelines that Directory.Packages.props pins. An application can set either
-      first to choose another. As in Joinery.Dovetail.Sdk, the versions are only known when the SDK is packed, so the file is generated
+      first to choose another. _DovetailSdkModularPipelinesVersion is the same pin, which the application doesn't set
+      (DovetailEnableCentralPackageVersions). As in Joinery.Dovetail.Sdk, the versions are only known when the SDK is packed, so the file is generated
       then rather than kept in the repository.
   -->
   <Target Name="_DovetailModularPipelinesGeneratePackagesProps" BeforeTargets="_GetPackageFiles;Pack">
@@ -24,6 +25,8 @@
       <_DovetailModularPipelinesPackagesPropsLine Include="&lt;PropertyGroup&gt;" />
       <_DovetailModularPipelinesPackagesPropsLine Include="&lt;DovetailModularPipelinesSdkDovetailSdkVersion Condition=&quot;%27%24(DovetailModularPipelinesSdkDovetailSdkVersion)%27 == %27%27&quot;&gt;$(Version)&lt;/DovetailModularPipelinesSdkDovetailSdkVersion&gt;" />
       <_DovetailModularPipelinesPackagesPropsLine Include="&lt;DovetailModularPipelinesVersion Condition=&quot;%27%24(DovetailModularPipelinesVersion)%27 == %27%27&quot;&gt;$(_DovetailModularPipelinesVersion)&lt;/DovetailModularPipelinesVersion&gt;" />
+      <!-- The pin itself, which DovetailEnableCentralPackageVersions uses whatever the application sets DovetailModularPipelinesVersion to. -->
+      <_DovetailModularPipelinesPackagesPropsLine Include="&lt;_DovetailSdkModularPipelinesVersion&gt;$(_DovetailModularPipelinesVersion)&lt;/_DovetailSdkModularPipelinesVersion&gt;" />
       <_DovetailModularPipelinesPackagesPropsLine Include="&lt;/PropertyGroup&gt;" />
       <_DovetailModularPipelinesPackagesPropsLine Include="&lt;/Project&gt;" />
     </ItemGroup>

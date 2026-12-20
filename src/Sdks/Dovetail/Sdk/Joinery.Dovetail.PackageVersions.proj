@@ -1,0 +1,105 @@
+<Project>
+  <!--
+      DovetailEnableCentralPackageVersions: the restore's leader. Every project of a restore calls Maintain with the same global
+      properties (Joinery.Dovetail.PackageVersions.Restore.targets), after every one of them has written its lines to the restore's journal,
+      so MSBuild runs it once and hands the others its result: the entries it added to Dovetail.Packages.props.
+
+        DovetailPackagesPropsFile    the file
+        DovetailStateDirectory       this user's folder for the file: the lock, and the journal of each restore (sessions/)
+        DovetailRestoreSession       this restore (MSBuildRestoreSessionId)
+
+      It never fails the restore: a project that needs an entry on a continuous integration build reports DT0020 itself.
+  -->
+  <!--
+      The task assembly (src/Joinery.Dovetail.Build.Tasks) ships in this SDK package (tasks/netstandard2.0, see Joinery.Dovetail.Sdk.csproj):
+      the Joinery.Dovetail package's copy is not there during the first restore.
+  -->
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.UpdatePackageVersions" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
+
+  <PropertyGroup>
+    <_DovetailSessionDirectory>$(DovetailStateDirectory)sessions/$(DovetailRestoreSession)/</_DovetailSessionDirectory>
+    <_DovetailPackagesPropsDirectory>$([System.IO.Path]::GetDirectoryName('$(DovetailPackagesPropsFile)'))/</_DovetailPackagesPropsDirectory>
+  </PropertyGroup>
+
+  <Target Name="Maintain" Returns="@(_DovetailAdded)">
+    <!--
+        The journal, and the entries a removal would take: the file's entries of manageable packages that no project of the restore
+        relies on, when every project asked for removal (a restore of a solution). Read-only when any project is on a continuous
+        integration build.
+    -->
+    <Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal File="$(DovetailPackagesPropsFile)" StateDirectory="$(DovetailStateDirectory)" Session="$(DovetailRestoreSession)">
+      <Output TaskParameter="Lines" ItemName="_DovetailJournalLine" />
+      <Output TaskParameter="ReadOnly" PropertyName="_DovetailReadOnly" />
+      <Output TaskParameter="PruneCandidates" ItemName="_DovetailPruneCandidate" />
+      <Output TaskParameter="RepositoryProjects" ItemName="_DovetailRepositoryProject" />
+    </Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal>
+
+    <!--
+        A removal needs every project under the repository: the ones the restore left out (not in the solution, or filtered out of it)
+        are evaluated for what they need, which only keeps entries. They are evaluated by a dotnet msbuild of their own (Cover, below):
+        a project this restore never asked for must not be able to fail it, and MSBuild counts an error logged while evaluating a child
+        project (an SDK that can't be resolved, a malformed project file) against the whole build, whatever ContinueOnError says. If
+        that build fails for any reason it never writes its last line, and nothing is removed.
+    -->
+    <PropertyGroup Condition="'@(_DovetailRepositoryProject)' != ''">
+      <_DovetailCoverageProjects>$(_DovetailSessionDirectory)coverage/projects.txt</_DovetailCoverageProjects>
+      <_DovetailCoverageResult>$(_DovetailSessionDirectory)coverage/lines.txt</_DovetailCoverageResult>
+      <_DovetailDotnet>$(DOTNET_HOST_PATH)</_DovetailDotnet>
+      <_DovetailDotnet Condition="'$(_DovetailDotnet)' == ''">dotnet</_DovetailDotnet>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="'@(_DovetailRepositoryProject)' != ''" File="$(_DovetailCoverageProjects)" Lines="@(_DovetailRepositoryProject->'%(FullPath)')" Overwrite="true" ContinueOnError="true" />
+    <Delete Condition="'@(_DovetailRepositoryProject)' != ''" Files="$(_DovetailCoverageResult)" ContinueOnError="true" />
+    <Exec
+      Condition="'@(_DovetailRepositoryProject)' != ''"
+      Command="&quot;$(_DovetailDotnet)&quot; msbuild &quot;$(MSBuildThisFileFullPath)&quot; -t:Cover -nologo -noAutoResponse -nodeReuse:false -m:1 -tl:off -v:q &quot;-p:DovetailCoverageProjects=$(_DovetailCoverageProjects)&quot; &quot;-p:DovetailCoverageResult=$(_DovetailCoverageResult)&quot;"
+      WorkingDirectory="$(_DovetailPackagesPropsDirectory)"
+      EchoOff="true"
+      IgnoreExitCode="true"
+      IgnoreStandardErrorWarningFormat="true"
+      StandardOutputImportance="low"
+      StandardErrorImportance="low"
+      ContinueOnError="true" />
+
+    <!-- Adds, raises and removes; it does nothing when the journal asks for none of them. -->
+    <Joinery.Dovetail.Build.Tasks.UpdatePackageVersions
+      Condition="'$(_DovetailReadOnly)' != 'true'"
+      File="$(DovetailPackagesPropsFile)"
+      LockDirectory="$(DovetailStateDirectory)"
+      Lines="@(_DovetailJournalLine)"
+      PruneCandidates="@(_DovetailPruneCandidate)"
+      CoverageFile="$(_DovetailCoverageResult)"
+      ScanDirectory="$(_DovetailPackagesPropsDirectory)"
+      ContinueOnError="true">
+      <Output TaskParameter="Added" ItemName="_DovetailAdded" />
+      <Output TaskParameter="Failure" PropertyName="_DovetailFailure" />
+    </Joinery.Dovetail.Build.Tasks.UpdatePackageVersions>
+    <Warning
+      Code="DT0023"
+      Condition="'$(_DovetailFailure)' != ''"
+      Text="Dovetail: could not update Dovetail.Packages.props ($(DovetailPackagesPropsFile)): $(_DovetailFailure). This build uses the versions the SDK pins." />
+  </Target>
+
+  <!--
+      Run by Maintain in a process of its own (dotnet msbuild), never in a restore: what the projects in DovetailCoverageProjects (one
+      path a line) need, written to DovetailCoverageResult, then complete|true. A project that fails to evaluate fails this build, and
+      the file is left without that line.
+  -->
+  <Target Name="Cover">
+    <ReadLinesFromFile File="$(DovetailCoverageProjects)">
+      <Output TaskParameter="Lines" ItemName="_DovetailCoverageProject" />
+    </ReadLinesFromFile>
+    <MSBuild
+      Projects="@(_DovetailCoverageProject)"
+      Targets="_DovetailCollectPackageVersionJournal"
+      Properties="ExcludeRestorePackageImports=true"
+      SkipNonexistentTargets="true"
+      SkipNonexistentProjects="true">
+      <Output TaskParameter="TargetOutputs" ItemName="_DovetailCoverageLine" />
+    </MSBuild>
+    <ItemGroup>
+      <_DovetailCoverageLine Include="complete|true" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(DovetailCoverageResult)" Lines="@(_DovetailCoverageLine)" Overwrite="true" />
+  </Target>
+</Project>

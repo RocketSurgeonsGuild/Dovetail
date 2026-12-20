@@ -13,6 +13,14 @@
       Dovetail alone: the same imports, in the same order, as <Sdk Name="Joinery.Dovetail.Sdk" /> next to Microsoft.NET.Sdk.WebAssembly. A project that
       already gets Joinery.Dovetail.Sdk that way (in a Directory.Build.props, say) does not get it twice.
   -->
+  <!--
+      DovetailEnableCentralPackageVersions: Dovetail.Packages.props comes before Directory.Packages.props, which the Microsoft SDK imports
+      below, so the copy of Joinery.Dovetail.PackageVersions.props this package ships is registered first (see Joinery.Dovetail.Sdk's Sdk.props).
+  -->
+  <PropertyGroup Condition="'$(MicrosoftCommonPropsHasBeenImported)' != 'true' and !$(CustomAfterDirectoryBuildProps.Contains('Joinery.Dovetail.PackageVersions.props'))">
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' != ''">$(CustomAfterDirectoryBuildProps);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+    <CustomAfterDirectoryBuildProps Condition="'$(CustomAfterDirectoryBuildProps)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.props</CustomAfterDirectoryBuildProps>
+  </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk.WebAssembly" />
 
   <!-- DovetailSdkVersion, generated when the SDK is packed. Imported after the Microsoft SDK, so a Directory.Build.props can set it first. -->

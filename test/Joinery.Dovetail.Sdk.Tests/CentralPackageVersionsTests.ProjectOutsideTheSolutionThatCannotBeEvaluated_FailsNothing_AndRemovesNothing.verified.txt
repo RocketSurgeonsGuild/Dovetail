@@ -1,0 +1,18 @@
+﻿[
+  {
+    Step: A restore of the solution succeeds and removes nothing,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]

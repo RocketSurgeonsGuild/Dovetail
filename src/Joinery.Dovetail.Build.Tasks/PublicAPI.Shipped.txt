@@ -1,0 +1,59 @@
+#nullable enable
+Joinery.Dovetail.Build.Tasks.ExpandTemplate
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.ExpandTemplate() -> void
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.File.get -> string!
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.File.set -> void
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.HostName.get -> string!
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.HostName.set -> void
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.HostType.get -> string!
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.HostType.set -> void
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.OutputFile.get -> string!
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.OutputFile.set -> void
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.Template.get -> Microsoft.Build.Framework.ITaskItem!
+Joinery.Dovetail.Build.Tasks.ExpandTemplate.Template.set -> void
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Directory.get -> string!
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Directory.set -> void
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.FindInGitIgnore() -> void
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Found.get -> bool
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Found.set -> void
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Patterns.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Patterns.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.File.get -> string!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.File.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.Lines.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.Lines.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.PruneCandidates.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.PruneCandidates.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.ReadOnly.get -> bool
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.ReadOnly.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.ReadPackageVersionsJournal() -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.RepositoryProjects.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.RepositoryProjects.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.Session.get -> string!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.Session.set -> void
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.StateDirectory.get -> string!
+Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.StateDirectory.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Added.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Added.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.CoverageFile.get -> string!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.CoverageFile.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Failure.get -> string!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Failure.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.File.get -> string!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.File.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Lines.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Lines.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.LockDirectory.get -> string!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.LockDirectory.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.PruneCandidates.get -> Microsoft.Build.Framework.ITaskItem![]!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.PruneCandidates.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.ScanDirectory.get -> string!
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.ScanDirectory.set -> void
+Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.UpdatePackageVersions() -> void
+override Joinery.Dovetail.Build.Tasks.ExpandTemplate.Execute() -> bool
+override Joinery.Dovetail.Build.Tasks.FindInGitIgnore.Execute() -> bool
+override Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal.Execute() -> bool
+override Joinery.Dovetail.Build.Tasks.UpdatePackageVersions.Execute() -> bool

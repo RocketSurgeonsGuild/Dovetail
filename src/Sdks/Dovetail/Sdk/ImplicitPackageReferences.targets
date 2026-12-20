@@ -34,6 +34,13 @@
           - nothing pins it: the reference carries the SDK's version and is marked implicit, which is what lets it keep the
             version under central package management. Without central package management it is a plain versioned reference.
     -->
+    <!--
+        DovetailEnableCentralPackageVersions: a package Dovetail.Packages.props manages gets the SDK's pin while the file has no entry for
+        it (the first restore), whatever Dovetail*Version property the project sets (see Joinery.Dovetail.PackageVersions.targets).
+    -->
+    <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+        <DovetailSdkImplicitPackageReference Update="@(_DovetailCentralPackage)" Version="%(_DovetailCentralPackage.SdkVersion)" />
+    </ItemGroup>
     <ItemGroup>
         <!-- Remove matches items by identity, which an item Condition can't do for another item type: %(Item.Identity) in an item function there doesn't batch. -->
         <_DovetailImplicitPackage Include="@(DovetailSdkImplicitPackageReference)" />
@@ -49,4 +56,17 @@
         </PackageReference>
         <PackageReference Include="@(_DovetailImplicitUnpinned)" IsImplicitlyDefined="true" />
     </ItemGroup>
+
+    <!--
+        DovetailEnableCentralPackageVersions: which entries of Dovetail.Packages.props this project needs, and keeping the file up to date
+        (Joinery.Dovetail.PackageVersions.Items.targets). It reads the project's PackageReferences, and Directory.Build.targets can add
+        some: Microsoft.Common.targets imports that file after this one (CustomAfterMicrosoftCommonTargets comes at the end of
+        Microsoft.Common.CurrentVersion.targets, Directory.Build.targets after that), so the file is registered in
+        CustomAfterDirectoryBuildTargets, which Microsoft.Common.targets imports right after Directory.Build.targets, whether or not
+        there is one. A project that turns ImportDirectoryBuildTargets off still gets it.
+    -->
+    <PropertyGroup Condition="'$(_DovetailPackagesPropsPath)' != '' and !$(CustomAfterDirectoryBuildTargets.Contains('Joinery.Dovetail.PackageVersions.Items.targets'))">
+        <CustomAfterDirectoryBuildTargets Condition="'$(CustomAfterDirectoryBuildTargets)' != ''">$(CustomAfterDirectoryBuildTargets);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Items.targets</CustomAfterDirectoryBuildTargets>
+        <CustomAfterDirectoryBuildTargets Condition="'$(CustomAfterDirectoryBuildTargets)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Items.targets</CustomAfterDirectoryBuildTargets>
+    </PropertyGroup>
 </Project>

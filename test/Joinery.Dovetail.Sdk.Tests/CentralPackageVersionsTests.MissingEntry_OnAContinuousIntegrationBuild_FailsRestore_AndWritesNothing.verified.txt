@@ -1,0 +1,11 @@
+﻿[
+  {
+    Step: A continuous integration restore fails and writes nothing,
+    Command: dotnet restore -p:ContinuousIntegrationBuild=true (in app),
+    Succeeded: false,
+    Diagnostics: [
+      error DT0020: Dovetail: Dovetail.Packages.props ({repository}/Dovetail.Packages.props) has no version for ConsoleAppFramework, Microsoft.Extensions.Hosting (net10.0), which app needs. On a continuous integration build (ContinuousIntegrationBuild=true) Dovetail does not write the file: run 'dotnet restore' locally and commit Dovetail.Packages.props.
+    ],
+    File: (no file)
+  }
+]

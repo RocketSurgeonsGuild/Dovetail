@@ -1,0 +1,15 @@
+﻿[
+  {
+    Step: The pipeline project takes ModularPipelines from the file,
+    Project: build,
+    Active: true,
+    PackageVersion: {
+      DefiningProjectFullPath: Dovetail.Packages.props,
+      Version: {modularpipelines-version},
+      _DovetailManaged: true
+    },
+    PackageReference: {
+      Version: 
+    }
+  }
+]

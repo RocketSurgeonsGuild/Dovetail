@@ -1,0 +1,7 @@
+﻿{
+  Entries: [
+    ConsoleAppFramework {consoleappframework-version},
+    Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (net10.0),
+    Microsoft.Extensions.Hosting {net11.0-microsoft-extensions-hosting-version} (net11.0)
+  ]
+}

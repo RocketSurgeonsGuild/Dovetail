@@ -1,0 +1,115 @@
+﻿[
+  {
+    Step: A build in the project's folder, with its restore,
+    Command: dotnet build (in app),
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: A build without a restore,
+    Command: dotnet build --no-restore (in app),
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: A build of the project file from the repository's root,
+    Command: dotnet build app/app.csproj,
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: msbuild with -restore,
+    Command: dotnet msbuild app/app.csproj -restore -t:Build -v:m -nologo,
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: A run of the project,
+    Command: dotnet run --project app/app.csproj,
+    Succeeded: true,
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="ModularPipelines" Version="{modularpipelines-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: A restore of the solution is what removes them,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: removed ModularPipelines {modularpipelines-version}; removed Microsoft.Extensions.Hosting {net11.0-microsoft-extensions-hosting-version} (net11.0 and later).
+    ],
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]

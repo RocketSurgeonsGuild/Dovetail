@@ -1,0 +1,113 @@
+﻿[
+  {
+    Step: The restore that writes the entries restores each project's pin,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: added ConsoleAppFramework {consoleappframework-version}; added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (before net11.0); added Microsoft.Extensions.Hosting {net11.0-microsoft-extensions-hosting-version} (net11.0 and later); added Serilog 4.2.0 (before net11.0); added Serilog 4.3.0 (net11.0 to net12.0).
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+    <PackageVersion Include="Serilog" Version="4.2.0" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net12.0'))">
+    <PackageVersion Include="Serilog" Version="4.3.0" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+,
+    Resolved: {
+      app10: {
+        ConsoleAppFramework: {consoleappframework-version},
+        Microsoft.Extensions.Hosting: {net10.0-microsoft-extensions-hosting-version},
+        Serilog: 4.2.0
+      },
+      app11: {
+        ConsoleAppFramework: {consoleappframework-version},
+        Microsoft.Extensions.Hosting: {net11.0-microsoft-extensions-hosting-version},
+        Serilog: 4.3.0
+      }
+    }
+  },
+  {
+    Step: The next restore takes both from the file and changes nothing,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+    <PackageVersion Include="Serilog" Version="4.2.0" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0')) and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net12.0'))">
+    <PackageVersion Include="Serilog" Version="4.3.0" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+,
+    Resolved: {
+      app10: {
+        ConsoleAppFramework: {consoleappframework-version},
+        Microsoft.Extensions.Hosting: {net10.0-microsoft-extensions-hosting-version},
+        Serilog: 4.2.0
+      },
+      app11: {
+        ConsoleAppFramework: {consoleappframework-version},
+        Microsoft.Extensions.Hosting: {net11.0-microsoft-extensions-hosting-version},
+        Serilog: 4.3.0
+      }
+    }
+  },
+  {
+    Step: No project on net11.0 references it any more: a restore of the solution removes that entry alone,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: removed Serilog 4.3.0 (net11.0 to net12.0).
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+    <PackageVersion Include="Serilog" Version="4.2.0" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]

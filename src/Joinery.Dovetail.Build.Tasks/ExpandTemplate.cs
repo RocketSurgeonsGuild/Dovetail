@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Build.Framework;
 
-namespace Joinery.Dovetail.Templates.Tasks;
+namespace Joinery.Dovetail.Build.Tasks;
 
 /// <summary>
 ///     Writes one DovetailTemplate with its tokens replaced (Joinery.Dovetail.Templates.targets): every non-empty metadata value of

@@ -1,0 +1,77 @@
+﻿[
+  {
+    Step: The first restore of the solution,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: added ConsoleAppFramework {consoleappframework-version}; added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (before net11.0); added Microsoft.Extensions.Hosting {net11.0-microsoft-extensions-hosting-version} (net11.0 and later).
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: The only project on net11.0 is gone: a restore of one project keeps its entry,
+    Command: dotnet restore (in app),
+    Succeeded: true,
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net11.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: A restore of the solution removes it,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: removed Microsoft.Extensions.Hosting {net11.0-microsoft-extensions-hosting-version} (net11.0 and later).
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]

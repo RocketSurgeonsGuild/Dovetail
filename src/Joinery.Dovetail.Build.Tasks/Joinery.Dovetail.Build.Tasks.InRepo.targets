@@ -2,18 +2,18 @@
   <!--
       In-repo builds (src, test, sample and benchmarks import this from their Directory.Build.targets) write templates with the task
       from this project's output instead of a packed Dovetail: Joinery.Dovetail.Templates.targets only registers the packed copy when
-      _DovetailTemplatesTasksAssembly is empty. TaskHostFactory runs each call in a short-lived task host, so no long-lived MSBuild
+      _DovetailBuildTasksAssembly is empty. TaskHostFactory runs each call in a short-lived task host, so no long-lived MSBuild
       node keeps (and locks) an old copy of the DLL while it is rebuilt.
   -->
   <PropertyGroup>
-    <_DovetailTemplatesTasksAssembly>$(MSBuildThisFileDirectory)bin/$(Configuration)/netstandard2.0/Joinery.Dovetail.Templates.Tasks.dll</_DovetailTemplatesTasksAssembly>
+    <_DovetailBuildTasksAssembly>$(MSBuildThisFileDirectory)bin/$(Configuration)/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll</_DovetailBuildTasksAssembly>
   </PropertyGroup>
-  <UsingTask TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailTemplatesTasksAssembly)" TaskFactory="TaskHostFactory" Condition="'$(RsgApiTrackingOutput)' == ''" />
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailBuildTasksAssembly)" TaskFactory="TaskHostFactory" Condition="'$(RsgApiTrackingOutput)' == ''" />
   <!--
       The api-tracking tool's build (it passes RsgApiTrackingOutput) loads the task in-process: on the Linux runners that build hung
       with every node waiting on an idle task host. Its nodes don't outlive it (-nodeReuse:false), so none keeps the DLL.
   -->
-  <UsingTask TaskName="Joinery.Dovetail.Templates.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailTemplatesTasksAssembly)" Condition="'$(RsgApiTrackingOutput)' != ''" />
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.ExpandTemplate" AssemblyFile="$(_DovetailBuildTasksAssembly)" Condition="'$(RsgApiTrackingOutput)' != ''" />
   <!--
       Builds the task first, for every project that could emit a template (any project importing Joinery.Dovetail.Templates.targets),
       except the task itself, the generator and the MSBuild SDK packages (DovetailSdkPackage), which run no templates. Not a real
@@ -22,10 +22,10 @@
       into another folder.
   -->
   <ItemGroup
-    Condition="'$(MSBuildProjectName)' != 'Joinery.Dovetail.Templates.Tasks' and '$(DovetailSdkPackage)' != 'true' and !$(MSBuildProjectName.StartsWith('Joinery.Dovetail.Analyzers')) and '@(ProjectReference->AnyHaveMetadataValue('Filename', 'Joinery.Dovetail.Templates.Tasks'))' != 'true'"
+    Condition="'$(MSBuildProjectName)' != 'Joinery.Dovetail.Build.Tasks' and '$(DovetailSdkPackage)' != 'true' and !$(MSBuildProjectName.StartsWith('Joinery.Dovetail.Analyzers')) and '@(ProjectReference->AnyHaveMetadataValue('Filename', 'Joinery.Dovetail.Build.Tasks'))' != 'true'"
   >
     <ProjectReference
-      Include="$(MSBuildThisFileDirectory)Joinery.Dovetail.Templates.Tasks.csproj"
+      Include="$(MSBuildThisFileDirectory)Joinery.Dovetail.Build.Tasks.csproj"
       ReferenceOutputAssembly="false"
       PrivateAssets="all"
       AdditionalProperties=""

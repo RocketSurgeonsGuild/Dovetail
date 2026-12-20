@@ -32,9 +32,20 @@
       DovetailMirrorPackage item in its project, naming the property Packages.props sets to the version Directory.Packages.props pins:
 
           <DovetailMirrorPackage Include="Microsoft.Azure.Functions.Worker" Property="DovetailAzureFunctionsWorkerVersion" />
+
+      SdkProperty, when set, names a private property Packages.props sets to the same version unconditionally: the SDK's own pin, which
+      DovetailEnableCentralPackageVersions uses whatever the application sets Property to.
   -->
   <ItemGroup>
     <DovetailMirrorPackage Update="@(PackageVersion)" Version="%(PackageVersion.Version)" />
+  </ItemGroup>
+
+  <!--
+      DovetailEnableCentralPackageVersions: a mirror imports the Microsoft SDK, and with it Directory.Packages.props, before it chains
+      Joinery.Dovetail.Sdk, so it ships its own copy of the file that imports Dovetail.Packages.props, which its Sdk.props registers first.
+  -->
+  <ItemGroup Condition="'$(DovetailMicrosoftSdk)' != ''">
+    <None Include="$(MSBuildThisFileDirectory)Dovetail/Sdk/Joinery.Dovetail.PackageVersions.props" Pack="true" PackagePath="Sdk/" />
   </ItemGroup>
 
   <Target Name="_DovetailMirrorGeneratePackagesProps" BeforeTargets="_GetPackageFiles;Pack" Condition="'$(DovetailMicrosoftSdk)' != ''">
@@ -62,6 +73,9 @@
       />
       <_DovetailMirrorPackagesPropsLine
         Include="@(DovetailMirrorPackage->'&lt;%(Property) Condition=&quot;%27%24(%(Property))%27 == %27%27&quot;&gt;%(Version)&lt;/%(Property)&gt;')"
+      />
+      <_DovetailMirrorPackagesPropsLine
+        Include="@(DovetailMirrorPackage->WithoutMetadataValue('SdkProperty', '')->'&lt;%(SdkProperty)&gt;%(Version)&lt;/%(SdkProperty)&gt;')"
       />
       <_DovetailMirrorPackagesPropsLine Include="&lt;/PropertyGroup&gt;" />
       <_DovetailMirrorPackagesPropsLine Include="&lt;/Project&gt;" />
