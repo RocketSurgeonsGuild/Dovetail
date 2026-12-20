@@ -20,6 +20,7 @@ public class CentralPackageVersionsTests
     private const string ConsoleAppFramework = "ConsoleAppFramework";
     private const string Hosting = "Microsoft.Extensions.Hosting";
     private const string ModularPipelines = "ModularPipelines";
+    private const string Serilog = "Serilog";
 
     // The conditions of the entries Dovetail writes for a package with a version per target framework.
     private const string Net11Condition = "$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))";
@@ -40,10 +41,11 @@ public class CentralPackageVersionsTests
         AddConsoleApp(project, "app", "net10.0");
         AddConsoleApp(project, "multi", "net10.0;net11.0");
         AddSolution(project, "app", "multi");
+        var story = new Story(project);
 
-        await Succeeded(project, "restore repo.slnx");
+        await story.Dotnet("A restore of the solution writes the file", "restore repo.slnx");
 
-        await Verify(ScrubPins(project.ReadFile(FileName)));
+        await story.Verify();
     }
 
     [Test]
@@ -51,25 +53,15 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
+        var story = new Story(project);
 
-        await Succeeded(project, "restore", "app");
-
-        // The restore that wrote the file restored the SDK's pins.
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(ConsoleAppFrameworkPin);
-        await ResolvedVersion(project, "app", Hosting).Should().BeEqualTo(HostingNet10Pin);
-        await Entries(project).Should().BeEquivalentTo([Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0")]);
+        await story.Dotnet("The restore that writes the file restores the SDK's pins", "restore", "app", resolved: ["app"]);
 
         // From then on the file decides: a version above the SDK's pin is the project's version, and is never lowered.
         SetVersion(project, ConsoleAppFramework, "99.0.0");
-        var evaluation = await EvaluateWithoutRestore(project, "app");
+        await story.Evaluate("A version above the pin, set in the file, is the project's version", "app", ConsoleAppFramework);
 
-        var packageVersion = ItemOf(evaluation, "PackageVersion", ConsoleAppFramework);
-        await packageVersion["Version"].Should().BeEqualTo("99.0.0");
-        await packageVersion["_DovetailManaged"].Should().BeEqualTo("true");
-        await packageVersion["DefiningProjectFullPath"].Should().EndWith(FileName);
-        var reference = ItemOf(evaluation, "PackageReference", ConsoleAppFramework);
-        await reference["Version"].Should().BeEmpty();
-        await reference.ContainsKey("IsImplicitlyDefined").Should().BeFalse();
+        await story.Verify();
     }
 
     [Test]
@@ -77,15 +69,11 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
+        var story = new Story(project);
 
-        var result = await project.Dotnet("restore -p:ContinuousIntegrationBuild=true", "app");
+        await story.Dotnet("A continuous integration restore fails and writes nothing", "restore -p:ContinuousIntegrationBuild=true", "app", fails: true);
 
-        await result.ExitCode.Should().NotBeEqualTo(0);
-        await result.Output.Should().Contain("error DT0020");
-        // Every missing entry, in no particular order; the one with a version per target framework names it.
-        var missing = System.Text.RegularExpressions.Regex.Match(result.Output, "has no version for (?<entries>.+?), which app needs").Groups["entries"].Value;
-        await missing.Split(", ").Should().BeEquivalentTo([ConsoleAppFramework, $"{Hosting} (net10.0)"]);
-        await File.Exists(Path.Combine(project.Directory, FileName)).Should().BeFalse();
+        await story.Verify();
     }
 
     [Test]
@@ -93,14 +81,13 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
+        var story = new Story(project);
 
         // ContinuousIntegrationBuild set where restore can't see it (a package's props, say): restore writes the file.
-        await Succeeded(project, "restore", "app");
-        var result = await project.Dotnet("build --no-restore -p:ContinuousIntegrationBuild=true", "app");
+        await story.Dotnet("Restore does not know it is a continuous integration build", "restore", "app");
+        await story.Dotnet("The build does, and fails", "build --no-restore -p:ContinuousIntegrationBuild=true", "app", fails: true);
 
-        await result.ExitCode.Should().NotBeEqualTo(0);
-        await result.Output.Should().Contain("error DT0020");
-        await result.Output.Should().Contain("and restore added it on this continuous integration build");
+        await story.Verify();
     }
 
     [Test]
@@ -108,13 +95,13 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
-        await Succeeded(project, "restore", "app");
+        var story = new Story(project);
+        await story.Dotnet("The first restore", "restore", "app");
         SetVersion(project, ConsoleAppFramework, OlderConsoleAppFrameworkVersion);
 
-        await Succeeded(project, "restore", "app");
+        await story.Dotnet($"A restore after {ConsoleAppFramework} was set to {OlderConsoleAppFrameworkVersion}", "restore", "app", resolved: ["app"]);
 
-        await Entries(project).Should().BeEquivalentTo([Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0")]);
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(ConsoleAppFrameworkPin);
+        await story.Verify();
     }
 
     [Test]
@@ -122,14 +109,18 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
-        await Succeeded(project, "restore", "app");
+        var story = new Story(project);
+        await story.Dotnet("The first restore", "restore", "app");
         SetVersion(project, ConsoleAppFramework, OlderConsoleAppFrameworkVersion);
-        var committed = project.ReadFile(FileName);
 
-        await Succeeded(project, "restore -p:ContinuousIntegrationBuild=true", "app");
+        await story.Dotnet(
+            $"A continuous integration restore after {ConsoleAppFramework} was set to {OlderConsoleAppFrameworkVersion}",
+            "restore -p:ContinuousIntegrationBuild=true",
+            "app",
+            resolved: ["app"]
+        );
 
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(ConsoleAppFrameworkPin);
-        await project.ReadFile(FileName).Should().BeEqualTo(committed);
+        await story.Verify();
     }
 
     [Test]
@@ -138,19 +129,15 @@ public class CentralPackageVersionsTests
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
         AddSolution(project, "app");
-        await Succeeded(project, "restore repo.slnx");
+        var story = new Story(project);
+        await story.Dotnet("The first restore of the solution", "restore repo.slnx");
         project.AddFile("Directory.Packages.props", DirectoryPackagesProps($"""<PackageVersion Include="{ConsoleAppFramework}" Version="{OlderConsoleAppFrameworkVersion}" />"""));
 
         // A restore of one project only ever adds: the entry stays, but the repository's version is the one restored.
-        var single = await Succeeded(project, "restore", "app");
-        await single.Should().NotContain("NU1506");
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(OlderConsoleAppFrameworkVersion);
-        await Entries(project).Should().Contain(Entry(ConsoleAppFramework, ConsoleAppFrameworkPin));
+        await story.Dotnet("Directory.Packages.props pins the package: a restore of one project keeps the entry", "restore", "app", resolved: ["app"]);
+        await story.Dotnet("A restore of the solution removes it", "restore repo.slnx", resolved: ["app"]);
 
-        var solution = await Succeeded(project, "restore repo.slnx");
-        await solution.Should().NotContain("NU1506");
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(OlderConsoleAppFrameworkVersion);
-        await Entries(project).Should().BeEquivalentTo([Entry(Hosting, HostingNet10Pin, "net10.0")]);
+        await story.Verify();
     }
 
     [Test]
@@ -160,18 +147,17 @@ public class CentralPackageVersionsTests
         AddConsoleApp(project, "app", "net10.0");
         AddConsoleApp(project, "multi", "net10.0;net11.0");
         AddSolution(project, "app", "multi");
-        await Succeeded(project, "restore repo.slnx");
-        await Entries(project).Should().Contain(Entry(Hosting, HostingNet11Pin, "net11.0"));
+        var story = new Story(project);
+        await story.Dotnet("The first restore of the solution", "restore repo.slnx");
 
         // The only project on net11.0 leaves the repository.
         Directory.Delete(Path.Combine(project.Directory, "multi"), recursive: true);
         AddSolution(project, "app");
 
-        await Succeeded(project, "restore", "app");
-        await Entries(project).Should().Contain(Entry(Hosting, HostingNet11Pin, "net11.0"));
+        await story.Dotnet("The only project on net11.0 is gone: a restore of one project keeps its entry", "restore", "app");
+        await story.Dotnet("A restore of the solution removes it", "restore repo.slnx");
 
-        await Succeeded(project, "restore repo.slnx");
-        await Entries(project).Should().BeEquivalentTo([Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0")]);
+        await story.Verify();
     }
 
     [Test]
@@ -179,15 +165,21 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository(versionProperty: OlderConsoleAppFrameworkVersion);
         AddConsoleApp(project, "app", "net10.0", buildable: true);
+        var story = new Story(project);
 
         await project.BuildProject("app");
 
-        // The message ends with the path of the file, which MSBuild may report through a symbolic link (macOS's /var -> /private/var).
-        var warning = project.Warnings("app").Single(z => z.StartsWith("DT0021:", StringComparison.Ordinal));
-        await warning.Should().StartWith(
-            $"DT0021: Dovetail: DovetailConsoleAppFrameworkVersion is set to '{OlderConsoleAppFrameworkVersion}', but DovetailEnableCentralPackageVersions is on, so the version of {ConsoleAppFramework} comes from Dovetail.Packages.props and DovetailConsoleAppFrameworkVersion is ignored."
+        story.Add(
+            new
+            {
+                Step = $"A build with DovetailConsoleAppFrameworkVersion set to {OlderConsoleAppFrameworkVersion}",
+                Warnings = project.Warnings("app").Where(z => z.StartsWith("DT00", StringComparison.Ordinal)).Select(story.Scrub).Order(StringComparer.Ordinal).ToArray(),
+                File = story.File(),
+                Resolved = story.Resolved(["app"]),
+            }
         );
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(ConsoleAppFrameworkPin);
+
+        await story.Verify();
     }
 
     [Test]
@@ -197,9 +189,7 @@ public class CentralPackageVersionsTests
         AddConsoleApp(project, "app", "net10.0");
         AddSolution(project, "app");
 
-        var restore = await Succeeded(project, "restore repo.slnx");
-
-        await AssertUnchanged(project, restore);
+        await VerifyUnchanged(project);
     }
 
     [Test]
@@ -209,9 +199,7 @@ public class CentralPackageVersionsTests
         AddConsoleApp(project, "app", "net10.0");
         AddSolution(project, "app");
 
-        var restore = await Succeeded(project, "restore repo.slnx");
-
-        await AssertUnchanged(project, restore);
+        await VerifyUnchanged(project);
     }
 
     [Test]
@@ -228,11 +216,15 @@ public class CentralPackageVersionsTests
             throw new TUnitException($"dotnet restore failed:\n{restore.Output}");
         }
 
-        // Entries parses the file, so a torn write fails here; a lost update leaves one project's entry out.
-        await Entries(project).Should().BeEquivalentTo(
-            [Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0"), Entry(Hosting, HostingNet11Pin, "net11.0")]
+        // Whichever restore wrote first, the entries are the same (parsing the file fails on a torn write; a lost update leaves one
+        // project's entry out); the order of the groups, and what each restore logged, depend on which came first.
+        await Verify(
+            new
+            {
+                Entries = Entries(project).Select(ScrubNamedPins).Order(StringComparer.Ordinal).ToArray(),
+                TemporaryFiles = Directory.EnumerateFiles(project.Directory, "*.tmp").Select(Path.GetFileName).ToArray(),
+            }
         );
-        await Directory.EnumerateFiles(project.Directory, "*.tmp").Should().BeEmpty();
     }
 
     [Test]
@@ -242,12 +234,12 @@ public class CentralPackageVersionsTests
         AddConsoleApp(project, "app", "net10.0");
         // The Hosting entry is missing, so restore has to write the file, and goes over the ConsoleAppFramework entry while it does.
         WriteDovetailPackagesProps(project, Group(null, (ConsoleAppFramework, "99.0.0")));
+        var story = new Story(project);
 
         // No ConsoleAppFramework 99.0.0 exists (NU1102), but the file is written before NuGet looks for packages.
-        var restore = await project.Dotnet("restore", "app");
+        await story.Dotnet("A restore adds the missing entry and leaves the version above the pin", "restore", "app", fails: true);
 
-        await restore.Output.Should().Contain("NU1102");
-        await Entries(project).Should().BeEquivalentTo([Entry(ConsoleAppFramework, "99.0.0"), Entry(Hosting, HostingNet10Pin, "net10.0")]);
+        await story.Verify();
     }
 
     [Test]
@@ -259,14 +251,12 @@ public class CentralPackageVersionsTests
             "tests/tests.csproj",
             ProjectCreator.Templates.SdkCsproj(targetFramework: "net10.0").ItemInclude("ProjectReference", "../app/app.csproj")
         );
+        var story = new Story(project);
 
-        var continuousIntegration = await project.Dotnet("restore -p:ContinuousIntegrationBuild=true", "tests");
-        await continuousIntegration.ExitCode.Should().NotBeEqualTo(0);
-        await continuousIntegration.Output.Should().Contain("error DT0020");
-        await File.Exists(Path.Combine(project.Directory, FileName)).Should().BeFalse();
+        await story.Dotnet("A continuous integration restore of the referencing project fails", "restore -p:ContinuousIntegrationBuild=true", "tests", fails: true);
+        await story.Dotnet("A local restore of the referencing project adds the entries", "restore", "tests");
 
-        await Succeeded(project, "restore", "tests");
-        await Entries(project).Should().BeEquivalentTo([Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0")]);
+        await story.Verify();
     }
 
     [Test]
@@ -283,12 +273,11 @@ public class CentralPackageVersionsTests
             Group("net10.0", (Hosting, HostingNet10Pin)),
             Group("net11.0", (Hosting, HostingNet11Pin))
         );
+        var story = new Story(project);
 
-        await Succeeded(project, "restore repo.slnx");
+        await story.Dotnet("A restore of the solution removes only what no project on disk needs", "restore repo.slnx");
 
-        await Entries(project).Should().BeEquivalentTo(
-            [Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, HostingNet10Pin, "net10.0"), Entry(Hosting, HostingNet11Pin, "net11.0")]
-        );
+        await story.Verify();
     }
 
     [Test]
@@ -304,11 +293,11 @@ public class CentralPackageVersionsTests
             Group(null, (ConsoleAppFramework, ConsoleAppFrameworkPin), (ModularPipelines, ModularPipelinesPin)),
             Group("net10.0", (Hosting, HostingNet10Pin))
         );
+        var story = new Story(project);
 
-        var restore = await Succeeded(project, "restore repo.slnx");
+        await story.Dotnet("A restore of the solution succeeds and removes nothing", "restore repo.slnx");
 
-        await restore.Should().NotContain("MSB4025");
-        await Entries(project).Should().Contain(Entry(ModularPipelines, ModularPipelinesPin));
+        await story.Verify();
     }
 
     [Test]
@@ -316,7 +305,6 @@ public class CentralPackageVersionsTests
     {
         using var project = Repository();
         AddConsoleApp(project, "app", "net10.0");
-        const string RepositoryCondition = "'$(TargetFramework)' == 'net9.0'";
         WriteDovetailPackagesProps(
             project,
             """
@@ -329,31 +317,25 @@ public class CentralPackageVersionsTests
             """ + $"""
                 <PackageVersion Include="{ConsoleAppFramework}" Version="{ConsoleAppFrameworkPin}" />
               </ItemGroup>
-              <ItemGroup Condition="{RepositoryCondition}">
+              <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
                 <PackageVersion Include="{Hosting}" Version="9.0.0" />
               </ItemGroup>
             """
         );
+        var story = new Story(project);
 
-        await Succeeded(project, "restore", "app");
-
-        await Entries(project).Should().BeEquivalentTo(
-            [Entry(ConsoleAppFramework, ConsoleAppFrameworkPin), Entry(Hosting, "9.0.0", RepositoryCondition), Entry(Hosting, HostingNet10Pin, "net10.0")]
-        );
         // Edited in place: what the repository wrote stays.
-        var file = project.ReadFile(FileName);
-        await file.Should().Contain("<!-- the repository's notes -->");
-        await file.Should().Contain("<RepositoryNote>kept</RepositoryNote>");
-        await file.Should().Contain("<ItemGroup Label=\"Dovetail\">");
-        await file.Should().Contain("<!-- pinned for a reason -->");
-        // The committed file now has what the project needs.
-        await Succeeded(project, "restore -p:ContinuousIntegrationBuild=true", "app");
+        await story.Dotnet("A restore adds the entry the project's target framework needs", "restore", "app");
+        await story.Dotnet("The file now has what a continuous integration restore needs", "restore -p:ContinuousIntegrationBuild=true", "app");
+
+        await story.Verify();
     }
 
     /// <summary>
     /// The Microsoft SDK mirrors import Directory.Packages.props before they chain Joinery.Dovetail.Sdk, so each ships and registers its own
     /// copy of the file that imports Dovetail.Packages.props; Joinery.Dovetail.Sdk.ModularPipelines chains Joinery.Dovetail.Sdk. Either
     /// way the file comes first: a <c>PackageVersion Update</c> in Directory.Packages.props changes its entry, and that version is held.
+    /// Every SDK gives the one snapshot.
     /// </summary>
     [Test]
     [Arguments("Joinery.Dovetail.Sdk.Web", "net10.0")]
@@ -372,14 +354,11 @@ public class CentralPackageVersionsTests
             "app/app.csproj",
             ProjectCreator.Templates.SdkCsproj(sdk: sdk, targetFramework: targetFramework).ItemInclude("PackageReference", ConsoleAppFramework)
         );
+        var story = new Story(project);
 
-        var evaluation = await EvaluateWithoutRestore(project, "app");
+        await story.Evaluate("Directory.Packages.props updates the entry of the file", "app", ConsoleAppFramework);
 
-        await evaluation.GetProperty("Properties").GetProperty("_DovetailCentralPackageVersionsActive").GetString().Should().BeEqualTo("true");
-        var packageVersion = ItemOf(evaluation, "PackageVersion", ConsoleAppFramework);
-        await packageVersion["Version"].Should().BeEqualTo(OlderConsoleAppFrameworkVersion);
-        await packageVersion["DefiningProjectFullPath"].Should().EndWith(FileName);
-        await packageVersion.ContainsKey("_DovetailManaged").Should().BeFalse();
+        await story.Verify().IgnoreParametersForVerified();
     }
 
     [Test]
@@ -388,59 +367,199 @@ public class CentralPackageVersionsTests
         using var project = Repository();
         WriteDovetailPackagesProps(project, Group(null, (ModularPipelines, ModularPipelinesPin)));
         project.AddProject("build/build.csproj", ProjectCreator.Templates.SdkCsproj(sdk: "Joinery.Dovetail.Sdk.ModularPipelines", targetFramework: "net11.0"));
+        var story = new Story(project);
 
-        var evaluation = await EvaluateWithoutRestore(project, "build");
+        await story.Evaluate("The pipeline project takes ModularPipelines from the file", "build", ModularPipelines);
 
-        var packageVersion = ItemOf(evaluation, "PackageVersion", ModularPipelines);
-        await packageVersion["Version"].Should().BeEqualTo(ModularPipelinesPin);
-        await packageVersion["DefiningProjectFullPath"].Should().EndWith(FileName);
-        await packageVersion["_DovetailManaged"].Should().BeEqualTo("true");
-        var reference = ItemOf(evaluation, "PackageReference", ModularPipelines);
-        await reference.ContainsKey("IsImplicitlyDefined").Should().BeFalse();
+        await story.Verify();
     }
 
     // Another library (an MSBuild SDK, a package's build assets, or the repository itself) declares a package for the file.
     [Test]
     public async Task PackageContributedThroughDovetailCentralPackageVersion_IsAddedForAProjectThatReferencesItWithoutAVersion()
     {
-        const string serilog = "Serilog";
-        const string serilogPin = "4.2.0";
-        using var project = Repository(contributed: $"""<DovetailCentralPackageVersion Include="{serilog}" Version="{serilogPin}" />""");
+        using var project = Repository(contributed: $"""<DovetailCentralPackageVersion Include="{Serilog}" Version="4.2.0" />""");
         AddConsoleApp(project, "plain", "net10.0");
         project.AddProject(
             "app/app.csproj",
-            ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0").ItemInclude("PackageReference", serilog)
+            ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0").ItemInclude("PackageReference", Serilog)
         );
         AddSolution(project, "plain", "app");
+        var story = new Story(project);
 
-        await Succeeded(project, "restore repo.slnx");
-
-        // The restore that wrote the entry restored the contributor's pin.
-        await ResolvedVersion(project, "app", serilog).Should().BeEqualTo(serilogPin);
-        await Entries(project).Should().Contain(Entry(serilog, serilogPin));
+        await story.Dotnet("The restore that writes the entry restores the contributor's pin", "restore repo.slnx", resolved: ["app"]);
 
         // No project references it any more: a restore of the solution removes the entry.
         project.AddProject("app/app.csproj", ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0"));
-        await Succeeded(project, "restore repo.slnx");
+        await story.Dotnet("No project references it any more: a restore of the solution removes the entry", "restore repo.slnx");
 
-        await Entries(project).Should().NotContain(Entry(serilog, serilogPin));
-        await Entries(project).Should().Contain(Entry(ConsoleAppFramework, ConsoleAppFrameworkPin));
+        await story.Verify();
     }
 
     // With the feature off the SDK adds ConsoleAppFramework as it always has: an implicit reference at DovetailConsoleAppFrameworkVersion.
-    private static async Task AssertUnchanged(SdkTestProject project, string restoreOutput)
+    private static async Task VerifyUnchanged(SdkTestProject project)
     {
-        await File.Exists(Path.Combine(project.Directory, FileName)).Should().BeFalse();
-        // DT0020 to DT0023 are the feature's diagnostics.
-        await restoreOutput.Should().NotContain("DT002");
-        await restoreOutput.Should().NotContain(FileName);
-        await ResolvedVersion(project, "app", ConsoleAppFramework).Should().BeEqualTo(OlderConsoleAppFrameworkVersion);
+        var story = new Story(project);
 
-        var evaluation = await EvaluateWithoutRestore(project, "app");
-        await evaluation.GetProperty("Properties").GetProperty("_DovetailCentralPackageVersionsActive").GetString().Should().BeEmpty();
-        var reference = ItemOf(evaluation, "PackageReference", ConsoleAppFramework);
-        await reference["Version"].Should().BeEqualTo(OlderConsoleAppFrameworkVersion);
-        await reference["IsImplicitlyDefined"].Should().BeEqualTo("true");
+        await story.Dotnet("A restore of the solution", "restore repo.slnx", resolved: ["app"]);
+        await story.Evaluate("The SDK's implicit reference, at DovetailConsoleAppFrameworkVersion", "app", ConsoleAppFramework);
+
+        await story.Verify();
+    }
+
+    /// <summary>
+    /// What a test did to a repository, step by step, as one snapshot: after each <c>dotnet</c> command whether it succeeded, the
+    /// diagnostics and messages of the feature it printed, Dovetail.Packages.props as it left it and the versions it restored; after an
+    /// evaluation, the items of a package. The SDK's pins and the repository's path are placeholders.
+    /// </summary>
+    private sealed class Story(SdkTestProject project)
+    {
+        // DT0020 to DT0023 are the feature's own; the others are the ones a test expects (NU1102) or must never see.
+        private static readonly System.Text.RegularExpressions.Regex Diagnostic = new(
+            @"(?<severity>error|warning) (?<code>DT\d{4}|NU1102|NU1506|MSB4025)(?:: (?<text>.*?))?(?: \[[^\]]*\])?$",
+            System.Text.RegularExpressions.RegexOptions.CultureInvariant
+        );
+
+        // The entries a DT0020 lists come in no particular order.
+        private static readonly System.Text.RegularExpressions.Regex NoVersionFor = new(
+            "(?<=no version for )(?<entries>.+?)(?=, which )",
+            System.Text.RegularExpressions.RegexOptions.CultureInvariant
+        );
+
+        private readonly List<object> _steps = [];
+
+        public void Add(object step) => _steps.Add(step);
+
+        public SettingsTask Verify() => Verifier.Verify(_steps);
+
+        /// <summary>
+        /// Runs <c>dotnet</c> from <paramref name="relativePath"/>; it has to succeed unless it <paramref name="fails"/>, and then it has to fail.
+        /// </summary>
+        public async Task Dotnet(string step, string arguments, string relativePath = "", bool fails = false, string[]? resolved = null)
+        {
+            var result = await project.Dotnet(arguments, relativePath);
+            if (result.ExitCode == 0 == fails)
+            {
+                throw new TUnitException($"dotnet {arguments} {( fails ? "succeeded" : "failed" )} in '{relativePath}':\n{result.Output}");
+            }
+
+            var lines = result.Output.Split('\n').Select(z => z.Trim()).ToArray();
+            _steps.Add(
+                new
+                {
+                    Step = step,
+                    Command = relativePath.Length == 0 ? $"dotnet {arguments}" : $"dotnet {arguments} (in {relativePath})",
+                    Succeeded = result.ExitCode == 0,
+                    Diagnostics = lines.Select(z => Diagnostic.Match(z))
+                       .Where(z => z.Success)
+                       // Only the feature's own diagnostics have a text that is the same on every machine.
+                       .Select(z => z.Groups["code"].Value.StartsWith("DT", StringComparison.Ordinal)
+                            ? $"{z.Groups["severity"].Value} {z.Groups["code"].Value}: {Scrub(z.Groups["text"].Value)}"
+                            : $"{z.Groups["severity"].Value} {z.Groups["code"].Value}")
+                       .Distinct(StringComparer.Ordinal)
+                       .Order(StringComparer.Ordinal)
+                       .ToArray(),
+                    Messages = lines.Where(z => z.StartsWith("Dovetail: ", StringComparison.Ordinal))
+                       .Select(Scrub)
+                       .Distinct(StringComparer.Ordinal)
+                       .Order(StringComparer.Ordinal)
+                       .ToArray(),
+                    File = File(),
+                    Resolved = Resolved(resolved ?? []),
+                }
+            );
+        }
+
+        /// <summary>
+        /// The <c>PackageVersion</c> and the <c>PackageReference</c> of <paramref name="packageId"/> in the project at
+        /// <paramref name="relativePath"/>, evaluated without a restore (which would change Dovetail.Packages.props).
+        /// </summary>
+        public async Task Evaluate(string step, string relativePath, string packageId)
+        {
+            const string arguments = "msbuild -getProperty:_DovetailCentralPackageVersionsActive -getItem:PackageVersion -getItem:PackageReference";
+            var result = await project.Dotnet(arguments, relativePath);
+            if (result.ExitCode != 0)
+            {
+                throw new TUnitException($"dotnet {arguments} failed in '{relativePath}':\n{result.Output}");
+            }
+
+            // The JSON, and nothing after it: the dotnet CLI can print a line once MSBuild has written it ("MSBuild server unavailable: ...").
+            var reader = new Utf8JsonReader(
+                System.Text.Encoding.UTF8.GetBytes(result.Output[result.Output.IndexOf('{', StringComparison.Ordinal)..]),
+                new JsonReaderOptions { AllowMultipleValues = true, }
+            );
+            using var document = JsonDocument.ParseValue(ref reader);
+            var evaluation = document.RootElement;
+            _steps.Add(
+                new
+                {
+                    Step = step,
+                    Project = relativePath,
+                    Active = evaluation.GetProperty("Properties").GetProperty("_DovetailCentralPackageVersionsActive").GetString(),
+                    PackageVersion = Item(evaluation, "PackageVersion", packageId, "Version", "_DovetailManaged", "DefiningProjectFullPath"),
+                    PackageReference = Item(evaluation, "PackageReference", packageId, "Version", "IsImplicitlyDefined"),
+                }
+            );
+        }
+
+        /// <summary>Dovetail.Packages.props, with the SDK's pins as placeholders.</summary>
+        public string File() =>
+            System.IO.File.Exists(Path.Combine(project.Directory, FileName)) ? ScrubPins(project.ReadFile(FileName)) : "(no file)";
+
+        /// <summary>The versions the last restore of each project resolved for the packages the tests are about.</summary>
+        public SortedDictionary<string, SortedDictionary<string, string>> Resolved(string[] projects)
+        {
+            var resolved = new SortedDictionary<string, SortedDictionary<string, string>>(StringComparer.Ordinal);
+            foreach (var relativePath in projects)
+            {
+                using var assets = JsonDocument.Parse(project.ReadFile(Path.Combine(relativePath, "obj", "project.assets.json")));
+                resolved[relativePath] = new(
+                    assets.RootElement.GetProperty("libraries")
+                       .EnumerateObject()
+                       .Select(library => library.Name.Split('/'))
+                       .Where(library => Pins.Any(pin => string.Equals(pin.PackageId, library[0], StringComparison.OrdinalIgnoreCase)) || library[0] == Serilog)
+                       .ToDictionary(library => library[0], library => Placeholder(library[0], library[1])),
+                    StringComparer.Ordinal
+                );
+            }
+
+            return resolved;
+        }
+
+        /// <summary>A line of output without what differs between machines and runs: the repository's path, the SDK's pins, and the order of a list.</summary>
+        public string Scrub(string text) =>
+            NoVersionFor.Replace(
+                ScrubNamedPins(text.Replace("/private" + project.Directory, "{repository}", StringComparison.Ordinal).Replace(project.Directory, "{repository}", StringComparison.Ordinal)),
+                match => string.Join(", ", match.Groups["entries"].Value.Split(", ").Order(StringComparer.Ordinal))
+            );
+
+        private static SortedDictionary<string, string>? Item(JsonElement evaluation, string itemType, string identity, params string[] metadata)
+        {
+            var item = evaluation.GetProperty("Items").GetProperty(itemType)
+               .EnumerateArray()
+               .SingleOrDefault(item => item.GetProperty("Identity").GetString() == identity);
+            if (item.ValueKind == JsonValueKind.Undefined)
+            {
+                return null;
+            }
+
+            var values = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var name in metadata)
+            {
+                if (item.TryGetProperty(name, out var value))
+                {
+                    var text = value.GetString() ?? "";
+                    values[name] = name switch
+                    {
+                        "Version" => Placeholder(identity, text),
+                        "DefiningProjectFullPath" => Path.GetFileName(text),
+                        _ => text,
+                    };
+                }
+            }
+
+            return values;
+        }
     }
 
     /// <summary>
@@ -514,39 +633,6 @@ public class CentralPackageVersionsTests
             "<Solution>\n" + string.Concat(names.Select(name => $"  <Project Path=\"{name}/{name}.csproj\" />\n")) + "</Solution>\n"
         );
 
-    private static async Task<string> Succeeded(SdkTestProject project, string arguments, string relativePath = "")
-    {
-        var result = await project.Dotnet(arguments, relativePath);
-        return result.ExitCode == 0 ? result.Output : throw new TUnitException($"dotnet {arguments} failed in '{relativePath}':\n{result.Output}");
-    }
-
-    /// <summary>The project's properties and items, evaluated without a restore (which would change Dovetail.Packages.props).</summary>
-    private static async Task<JsonElement> EvaluateWithoutRestore(SdkTestProject project, string relativePath)
-    {
-        var output = await Succeeded(project, "msbuild -getProperty:_DovetailCentralPackageVersionsActive -getItem:PackageVersion -getItem:PackageReference", relativePath);
-        // The JSON, and nothing after it: the dotnet CLI can print a line once MSBuild has written it ("MSBuild server unavailable: ...").
-        var reader = new Utf8JsonReader(System.Text.Encoding.UTF8.GetBytes(output[output.IndexOf('{', StringComparison.Ordinal)..]), new JsonReaderOptions { AllowMultipleValues = true, });
-        using var document = JsonDocument.ParseValue(ref reader);
-        return document.RootElement.Clone();
-    }
-
-    private static IReadOnlyDictionary<string, string> ItemOf(JsonElement evaluation, string itemType, string identity) =>
-        evaluation.GetProperty("Items").GetProperty(itemType)
-           .EnumerateArray()
-           .Single(item => item.GetProperty("Identity").GetString() == identity)
-           .EnumerateObject()
-           .ToDictionary(metadata => metadata.Name, metadata => metadata.Value.GetString() ?? "");
-
-    /// <summary>The version of <paramref name="packageId"/> the last restore of the project at <paramref name="relativePath"/> resolved.</summary>
-    private static string ResolvedVersion(SdkTestProject project, string relativePath, string packageId)
-    {
-        using var assets = JsonDocument.Parse(project.ReadFile(Path.Combine(relativePath, "obj", "project.assets.json")));
-        return assets.RootElement.GetProperty("libraries")
-                     .EnumerateObject()
-                     .Select(library => library.Name.Split('/'))
-                     .Single(library => string.Equals(library[0], packageId, StringComparison.OrdinalIgnoreCase))[1];
-    }
-
     /// <summary>
     /// The entries of Dovetail.Packages.props, each as <see cref="Entry"/> writes it (the target framework of an entry Dovetail writes for
     /// one, or the repository's own condition). Parsing it fails on a malformed file.
@@ -598,11 +684,27 @@ public class CentralPackageVersionsTests
         document.Save(path);
     }
 
-    // The SDK's pins become placeholders, so a dependency update doesn't change the snapshot; a version that isn't the pin stays as it is.
+    // The SDK's pins, each with the placeholder a snapshot shows for it, so a dependency update doesn't change the snapshots; a version
+    // that isn't the pin stays as it is.
+    private static (string PackageId, string Version, string Placeholder)[] Pins =>
+    [
+        (ConsoleAppFramework, ConsoleAppFrameworkPin, "{consoleappframework-version}"),
+        (Hosting, HostingNet10Pin, "{net10.0-microsoft-extensions-hosting-version}"),
+        (Hosting, HostingNet11Pin, "{net11.0-microsoft-extensions-hosting-version}"),
+        (ModularPipelines, ModularPipelinesPin, "{modularpipelines-version}"),
+    ];
+
+    private static string Placeholder(string packageId, string version) =>
+        Pins.Where(pin => string.Equals(pin.PackageId, packageId, StringComparison.OrdinalIgnoreCase) && pin.Version == version)
+           .Select(pin => pin.Placeholder)
+           .FirstOrDefault(version);
+
     private static string ScrubPins(string text) =>
-        text.Replace(Attributes(ConsoleAppFramework, ConsoleAppFrameworkPin), Attributes(ConsoleAppFramework, "{consoleappframework-version}"), StringComparison.Ordinal)
-            .Replace(Attributes(Hosting, HostingNet10Pin), Attributes(Hosting, "{net10.0-microsoft-extensions-hosting-version}"), StringComparison.Ordinal)
-            .Replace(Attributes(Hosting, HostingNet11Pin), Attributes(Hosting, "{net11.0-microsoft-extensions-hosting-version}"), StringComparison.Ordinal);
+        Pins.Aggregate(text, (current, pin) => current.Replace(Attributes(pin.PackageId, pin.Version), Attributes(pin.PackageId, pin.Placeholder), StringComparison.Ordinal));
+
+    // The pins as a message (and Entry) writes them: the package, a space, the version.
+    private static string ScrubNamedPins(string text) =>
+        Pins.Aggregate(text, (current, pin) => current.Replace($"{pin.PackageId} {pin.Version}", $"{pin.PackageId} {pin.Placeholder}", StringComparison.Ordinal));
 
     private static string Attributes(string packageId, string version) => $"Include=\"{packageId}\" Version=\"{version}\"";
 }

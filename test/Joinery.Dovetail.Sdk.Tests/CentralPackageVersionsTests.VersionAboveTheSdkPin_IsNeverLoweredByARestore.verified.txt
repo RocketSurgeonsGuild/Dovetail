@@ -1,0 +1,23 @@
+﻿[
+  {
+    Step: A restore adds the missing entry and leaves the version above the pin,
+    Command: dotnet restore (in app),
+    Succeeded: false,
+    Diagnostics: [
+      error NU1102
+    ],
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (net10.0).
+    ],
+    File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="99.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]

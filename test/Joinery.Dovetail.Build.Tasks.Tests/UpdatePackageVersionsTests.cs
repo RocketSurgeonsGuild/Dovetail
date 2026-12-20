@@ -21,9 +21,7 @@ public sealed class UpdatePackageVersionsTests : IDisposable
     {
         var task = Run(["manageable|Some.Package", "required|Some.Package|false|net10.0|1.2.3||", "missing|Some.Package|net10.0"]);
 
-        await task.Failure.Should().BeEmpty();
-        await task.Added.Select(z => z.ItemSpec + " " + z.GetMetadata("Version")).Should().BeEquivalentTo(["Some.Package 1.2.3"]);
-        await File.ReadAllText(FilePath).Should().Contain("<PackageVersion Include=\"Some.Package\" Version=\"1.2.3\" />");
+        await Verify(Result(task));
     }
 
     [Test]
@@ -43,11 +41,7 @@ public sealed class UpdatePackageVersionsTests : IDisposable
 
         var task = Run(["required|Above|false|net10.0|2.0.0||", "required|Below|false|net10.0|2.0.0||", "below|Below|net10.0"]);
 
-        await task.Failure.Should().BeEmpty();
-        var text = File.ReadAllText(FilePath);
-        await text.Should().Contain("<PackageVersion Include=\"Above\" Version=\"9.0.0\" />");
-        await text.Should().Contain("<PackageVersion Include=\"Below\" Version=\"2.0.0\" />");
-        await text.Should().Contain("<!-- kept -->");
+        await Verify(Result(task));
     }
 
     [Test]
@@ -62,8 +56,7 @@ public sealed class UpdatePackageVersionsTests : IDisposable
             ]
         );
 
-        await task.Failure.Should().BeEmpty();
-        await task.Added.Select(z => z.GetMetadata("Bucket") + " " + z.GetMetadata("Version")).Should().BeEquivalentTo(["net10.0 10.0.1", "net11.0 11.0.1"]);
+        await Verify(Result(task));
     }
 
     [Test]
@@ -82,28 +75,25 @@ public sealed class UpdatePackageVersionsTests : IDisposable
 
         var task = Run(["manageable|Kept", "manageable|Unused", "keep|Kept|net10.0"], pruneCandidates: ["Kept|", "Unused|"]);
 
-        await task.Failure.Should().BeEmpty();
-        var text = File.ReadAllText(FilePath);
-        await text.Should().Contain("Include=\"Kept\"");
-        await text.Should().NotContain("Include=\"Unused\"");
+        await Verify(Result(task));
     }
 
     [Test]
     public async Task PruneCandidates_StayWhenTheCoverageOfTheOtherProjectsIsIncomplete()
     {
-        const string content = """
+        Write(
+            """
             <Project>
               <ItemGroup>
                 <PackageVersion Include="Unused" Version="1.0.0" />
               </ItemGroup>
             </Project>
-            """;
-        Write(content);
+            """
+        );
 
         var task = Run(["manageable|Unused"], pruneCandidates: ["Unused|"], coverageFile: Path.Combine(_directory, "missing-coverage.txt"));
 
-        await task.Failure.Should().BeEmpty();
-        await File.ReadAllText(FilePath).Should().BeEqualTo(content);
+        await Verify(Result(task));
     }
 
     [Test]
@@ -111,9 +101,19 @@ public sealed class UpdatePackageVersionsTests : IDisposable
     {
         var task = Run(["manageable|Some.Package", "required|Some.Package|false|net10.0|1.2.3||"]);
 
-        await task.Failure.Should().BeEmpty();
-        await File.Exists(FilePath).Should().BeFalse();
+        await Verify(Result(task));
     }
+
+    /// <summary>
+    ///     What a run left: the task's outputs and Dovetail.Packages.props as it now is.
+    /// </summary>
+    private object Result(UpdatePackageVersions task) =>
+        new
+        {
+            task.Failure,
+            Added = task.Added.Select(z => $"{z.ItemSpec} {z.GetMetadata("Version")} ({z.GetMetadata("Bucket")})").ToArray(),
+            File = File.Exists(FilePath) ? File.ReadAllText(FilePath) : "(no file)",
+        };
 
     private void Write(string content) => File.WriteAllText(FilePath, content);
 

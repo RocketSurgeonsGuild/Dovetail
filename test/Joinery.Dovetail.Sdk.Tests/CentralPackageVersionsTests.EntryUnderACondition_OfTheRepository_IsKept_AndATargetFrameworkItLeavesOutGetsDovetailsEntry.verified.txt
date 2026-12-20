@@ -1,0 +1,51 @@
+﻿[
+  {
+    Step: A restore adds the entry the project's target framework needs,
+    Command: dotnet restore (in app),
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (net10.0).
+    ],
+    File:
+<Project>
+  <!-- the repository's notes -->
+  <PropertyGroup>
+    <RepositoryNote>kept</RepositoryNote>
+  </PropertyGroup>
+  <ItemGroup Label="Dovetail">
+    <!-- pinned for a reason -->
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+  </ItemGroup>
+</Project>
+
+  },
+  {
+    Step: The file now has what a continuous integration restore needs,
+    Command: dotnet restore -p:ContinuousIntegrationBuild=true (in app),
+    Succeeded: true,
+    File:
+<Project>
+  <!-- the repository's notes -->
+  <PropertyGroup>
+    <RepositoryNote>kept</RepositoryNote>
+  </PropertyGroup>
+  <ItemGroup Label="Dovetail">
+    <!-- pinned for a reason -->
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+  </ItemGroup>
+</Project>
+
+  }
+]

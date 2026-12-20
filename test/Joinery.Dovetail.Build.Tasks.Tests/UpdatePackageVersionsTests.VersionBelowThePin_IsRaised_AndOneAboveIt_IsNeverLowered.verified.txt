@@ -1,0 +1,12 @@
+﻿{
+  Failure: ,
+  File:
+<Project>
+  <!-- kept -->
+  <ItemGroup>
+    <PackageVersion Include="Above" Version="9.0.0" />
+    <PackageVersion Include="Below" Version="2.0.0" />
+  </ItemGroup>
+</Project>
+
+}

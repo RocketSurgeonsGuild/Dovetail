@@ -1,0 +1,58 @@
+﻿[
+  {
+    Step: The restore that writes the entry restores the contributor's pin,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: added ConsoleAppFramework {consoleappframework-version}; added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (net10.0); added Serilog 4.2.0.
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+    <PackageVersion Include="Serilog" Version="4.2.0" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+,
+    Resolved: {
+      app: {
+        ConsoleAppFramework: {consoleappframework-version},
+        Microsoft.Extensions.Hosting: {net10.0-microsoft-extensions-hosting-version},
+        Serilog: 4.2.0
+      }
+    }
+  },
+  {
+    Step: No project references it any more: a restore of the solution removes the entry,
+    Command: dotnet restore repo.slnx,
+    Succeeded: true,
+    Messages: [
+      Dovetail: {repository}/Dovetail.Packages.props: removed Serilog 4.2.0.
+    ],
+    File:
+<Project>
+  <!--
+    Written by Joinery.Dovetail.Sdk (DovetailEnableCentralPackageVersions): the versions of the packages the Dovetail SDKs
+    add to the projects of this repository. Commit this file. Restore adds the packages a project needs, raises a version
+    below the one the SDK pins and, on a restore of a solution, removes the packages no project needs any more.
+    Change a version here (or let Renovate do it); pin a package in Directory.Packages.props to take it over.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppFramework" Version="{consoleappframework-version}" />
+  </ItemGroup>
+  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="{net10.0-microsoft-extensions-hosting-version}" />
+  </ItemGroup>
+</Project>
+
+  }
+]
