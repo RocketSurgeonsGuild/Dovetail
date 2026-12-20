@@ -2,10 +2,10 @@
 
 - Kind: `interface`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.9.2-beta.29`
+- Version: `0.9.2-beta.33`
 - Namespace: `Joinery.Dovetail.Joints`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.bba3f8ab49f0b540eef0d5956986cdab44d1d491/src/Joinery.Dovetail/obj/Release/net10.0/ILoggingAsyncJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.e8376b1bbd10818c2effba66ae0e81352c6e9491/src/Joinery.Dovetail/obj/Release/net10.0/ILoggingAsyncJoint.cs)
 - Implements: [IDovetailJoint](/Dovetail/api/joinery.dovetail/idovetailjoint.md)
 
 Async part interface for Logging. Implements the [IDovetailJoint](/Dovetail/api/joinery.dovetail/idovetailjoint.md)
