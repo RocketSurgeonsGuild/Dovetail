@@ -57,6 +57,16 @@
         <PackageReference Include="@(_DovetailImplicitUnpinned)" IsImplicitlyDefined="true" />
     </ItemGroup>
 
-    <!-- DovetailEnableCentralPackageVersions: which entries of Dovetail.Packages.props this project needs, and keeping the file up to date. -->
-    <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Items.targets" Condition="'$(_DovetailPackagesPropsPath)' != ''" />
+    <!--
+        DovetailEnableCentralPackageVersions: which entries of Dovetail.Packages.props this project needs, and keeping the file up to date
+        (Joinery.Dovetail.PackageVersions.Items.targets). It reads the project's PackageReferences, and Directory.Build.targets can add
+        some: Microsoft.Common.targets imports that file after this one (CustomAfterMicrosoftCommonTargets comes at the end of
+        Microsoft.Common.CurrentVersion.targets, Directory.Build.targets after that), so the file is registered in
+        CustomAfterDirectoryBuildTargets, which Microsoft.Common.targets imports right after Directory.Build.targets, whether or not
+        there is one. A project that turns ImportDirectoryBuildTargets off still gets it.
+    -->
+    <PropertyGroup Condition="'$(_DovetailPackagesPropsPath)' != '' and !$(CustomAfterDirectoryBuildTargets.Contains('Joinery.Dovetail.PackageVersions.Items.targets'))">
+        <CustomAfterDirectoryBuildTargets Condition="'$(CustomAfterDirectoryBuildTargets)' != ''">$(CustomAfterDirectoryBuildTargets);$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Items.targets</CustomAfterDirectoryBuildTargets>
+        <CustomAfterDirectoryBuildTargets Condition="'$(CustomAfterDirectoryBuildTargets)' == ''">$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Items.targets</CustomAfterDirectoryBuildTargets>
+    </PropertyGroup>
 </Project>

@@ -45,7 +45,7 @@ public sealed class ReadPackageVersionsJournal : Microsoft.Build.Utilities.Task
     public bool ReadOnly { get; set; }
 
     /// <summary>
-    ///     The entries a removal would take, as <c>Id|bucket</c>: the file's entries of the packages Dovetail manages that no project
+    ///     The entries a removal would take, as <c>Id|range</c>: the file's entries of the packages Dovetail manages that no project
     ///     of the restore relies on. Empty unless every project asked for removal (a restore of a solution).
     /// </summary>
     [Output]
@@ -80,7 +80,8 @@ public sealed class ReadPackageVersionsJournal : Microsoft.Build.Utilities.Task
             }
 
             var manageable = new HashSet<string>(Values(lines, "manageable|"), PackageVersionsFile.Ids);
-            var covered = new HashSet<string>(Values(lines, "cover|"), PackageVersionsFile.Ids);
+            // What each project of the restore needs: the package, and the project's target framework.
+            var needs = Values(lines, "required|").Concat(Values(lines, "keep|")).Select(z => z.Split('|')).Where(z => z.Length > 1).ToList();
             var root = XDocument.Load(File).Root;
             if (root == null)
             {
@@ -89,8 +90,8 @@ public sealed class ReadPackageVersionsJournal : Microsoft.Build.Utilities.Task
 
             var candidates = PackageVersionsFile.ReadEntries(root)
                 .Where(z => z.Bucket != null && manageable.Contains(z.Id))
+                .Where(z => !needs.Any(need => PackageVersionsFile.Ids.Equals(need[0], z.Id) && PackageVersionsFile.InRange(need[1], z.Bucket!)))
                 .Select(z => z.Id + "|" + z.Bucket)
-                .Where(z => !covered.Contains(z))
                 .Distinct(PackageVersionsFile.Ids)
                 .ToList();
             if (candidates.Count == 0)

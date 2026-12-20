@@ -409,15 +409,24 @@ item:
 ```xml
 <ItemGroup>
     <DovetailCentralPackageVersion Include="Some.Package" Version="1.2.3" />
-    <!-- A package with one version for net10.0 and earlier and another for net11.0 and later -->
-    <DovetailCentralPackageVersion Include="Other.Package" Net10Version="10.0.1" Net11Version="11.0.1" />
+    <!-- A package with a version per target framework: a base one, then one from each target framework on, lowest first -->
+    <DovetailCentralPackageVersion Include="Other.Package" Version="10.0.1" />
+    <DovetailCentralPackageVersion Include="Other.Package" Version="11.0.1" TargetFramework="net11.0" />
+    <DovetailCentralPackageVersion Include="Other.Package" Version="12.0.0" TargetFramework="net12.0" />
 </ItemGroup>
 ```
+
+A package with a version per target framework gets an entry for each range its pins cut out, each under its own condition (here:
+before `net11.0`, `net11.0` up to `net12.0`, and `net12.0` and later), and only for the ranges the repository's projects are in. No
+target framework is built in: a pin for a later one is one more item, and when a package gains one, restore moves its entries to the
+new ranges.
 
 `Version` is the contributor's pin, and the entry follows the same rules as Dovetail's own: restore writes it when a project needs
 the package, raises a version below the pin, and a restore of the solution removes it once no project needs it. A project needs the
 package when it gets it as a `DovetailSdkImplicitPackageReference`, or references it itself without a version
-(`<PackageReference Include="Some.Package" />`); until the file has the entry, the package restores at the pin. A package Dovetail
+(`<PackageReference Include="Some.Package" />`, in the project, a `Directory.Build.props` or a `Directory.Build.targets`); until the
+file has the entry, the package restores at the pin. A package that a `Directory.Build.props` or `Directory.Build.targets` anywhere
+in the repository references keeps its entry on a restore of the solution, even when no project of the solution gets that reference. A package Dovetail
 manages itself stays Dovetail's, and one the repository pins in `Directory.Packages.props` stays the repository's.
 
 Restore doesn't import the `build` assets of NuGet packages, so an item declared there is only seen by the build: the entry is then

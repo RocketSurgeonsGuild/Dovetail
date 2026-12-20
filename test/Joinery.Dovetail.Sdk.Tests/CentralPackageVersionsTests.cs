@@ -396,6 +396,80 @@ public class CentralPackageVersionsTests
         await story.Verify();
     }
 
+    // A contributor's pins name the target frameworks themselves: a base one, then one from each target framework on. Nothing knows
+    // net11.0 or net12.0 by name, and a range no project is in (net12.0 and later) gets no entry.
+    [Test]
+    public async Task PackageContributedWithAPinPerTargetFramework_GetsAnEntryForEachRangeAProjectIsIn()
+    {
+        using var project = Repository(
+            contributed: $"""
+                <DovetailCentralPackageVersion Include="{Serilog}" Version="4.2.0" />
+                <DovetailCentralPackageVersion Include="{Serilog}" Version="4.3.0" TargetFramework="net11.0" />
+                <DovetailCentralPackageVersion Include="{Serilog}" Version="99.0.0" TargetFramework="net12.0" />
+                """
+        );
+        foreach (var (name, targetFramework) in new[] { ("app10", "net10.0"), ("app11", "net11.0") })
+        {
+            project.AddProject(
+                $"{name}/{name}.csproj",
+                ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: targetFramework).ItemInclude("PackageReference", Serilog)
+            );
+        }
+
+        AddSolution(project, "app10", "app11");
+        var story = new Story(project);
+
+        await story.Dotnet("The restore that writes the entries restores each project's pin", "restore repo.slnx", resolved: ["app10", "app11"]);
+        await story.Dotnet("The next restore takes both from the file and changes nothing", "restore repo.slnx", resolved: ["app10", "app11"]);
+
+        // The only project on net11.0 stops referencing it.
+        project.AddProject("app11/app11.csproj", ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net11.0"));
+        await story.Dotnet("No project on net11.0 references it any more: a restore of the solution removes that entry alone", "restore repo.slnx");
+
+        await story.Verify();
+    }
+
+    // A Directory.Build.props or Directory.Build.targets that references a package keeps its entry, whether or not a project of the
+    // solution gets the reference: the file reaches projects no restore of the solution evaluates.
+    [Test]
+    [Arguments("Directory.Build.props")]
+    [Arguments("Directory.Build.targets")]
+    public async Task PackageReferencedFromADirectoryBuildFile_IsAdded_AndIsKeptWhileTheFileReferencesIt(string file)
+    {
+        const string reference = $"""<PackageReference Include="{Serilog}" Condition="'$(UsesSerilog)' == 'true'" />""";
+        const string contribution = $"""<DovetailCentralPackageVersion Include="{Serilog}" Version="4.2.0" />""";
+        var inProps = file == "Directory.Build.props";
+        using var project = Repository(contributed: inProps ? contribution + reference : contribution);
+        if (!inProps)
+        {
+            project.AddFile(file, $"<Project><ItemGroup>{reference}</ItemGroup></Project>");
+        }
+
+        AddConsoleApp(project, "plain", "net10.0");
+        project.AddProject("app/app.csproj", ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0").Property("UsesSerilog", "true"));
+        AddSolution(project, "plain", "app");
+        var story = new Story(project);
+
+        await story.Dotnet("A project that gets the reference from the file has the entry added", "restore repo.slnx", resolved: ["app"]);
+
+        project.AddProject("app/app.csproj", ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0"));
+        await story.Dotnet("No project gets the reference any more, but the file still has it: the entry stays", "restore repo.slnx");
+
+        if (inProps)
+        {
+            using var without = Repository(contributed: contribution);
+            project.AddFile(file, without.ReadFile(file));
+        }
+        else
+        {
+            project.AddFile(file, "<Project />");
+        }
+
+        await story.Dotnet("The file no longer references it: a restore of the solution removes the entry", "restore repo.slnx");
+
+        await story.Verify().IgnoreParametersForVerified();
+    }
+
     // With the feature off the SDK adds ConsoleAppFramework as it always has: an implicit reference at DovetailConsoleAppFrameworkVersion.
     private static async Task VerifyUnchanged(SdkTestProject project)
     {

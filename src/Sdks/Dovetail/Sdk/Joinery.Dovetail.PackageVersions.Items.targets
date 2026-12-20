@@ -1,7 +1,8 @@
 <Project>
   <!--
-      DovetailEnableCentralPackageVersions, the entries this project needs: imported at the end of ImplicitPackageReferences.targets, once
-      every DovetailSdkImplicitPackageReference has become a PackageReference (see Joinery.Dovetail.PackageVersions.targets for the rest).
+      DovetailEnableCentralPackageVersions, the entries this project needs: imported after Directory.Build.targets (ImplicitPackageReferences.targets
+      registers it in CustomAfterDirectoryBuildTargets), once every DovetailSdkImplicitPackageReference has become a PackageReference and
+      the repository's own files have added theirs (see Joinery.Dovetail.PackageVersions.targets for the rest).
 
         - required: a package the SDK adds to this project (an implicit reference), unless the repository pins it itself. Restore adds
           its entry to Dovetail.Packages.props when there is none, and raises a version below the SDK's pin.
@@ -56,21 +57,23 @@
   -->
   <Target Name="_DovetailCollectPackageVersionJournal" Returns="@(_DovetailJournalLine)" Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
     <ItemGroup>
-      <_DovetailJournalLine Include="@(_DovetailManageablePackage->'manageable|%(Identity)')" Kind="manageable" PackageId="%(Identity)" />
+      <!--
+          The lines that carry the pin (Version) come first: metadata read without the name of its item list is read from every
+          _DovetailJournalLine there is so far too, and the lines after them have no SdkVersion (a kept package is a PackageReference).
+          EntryName names the entry in messages: with the project's target framework only when the package has one entry per target framework.
+      -->
       <_DovetailJournalLine
-        Include="@(_DovetailRequiredPackageVersion->'required|%(Identity)|%(PerTargetFramework)|$(_DovetailPackageVersionsBucket)|%(SdkVersion)|%(Net10Version)|%(Net11Version)')"
+        Include="@(_DovetailRequiredPackageVersion->'required|%(Identity)|$(TargetFramework)|%(SdkVersion)')"
         Kind="required"
         PackageId="%(Identity)"
-        Bucket="$(_DovetailPackageVersionsBucket)"
         Version="%(SdkVersion)" />
-      <_DovetailJournalLine Include="@(_DovetailKeptPackageVersion->'keep|%(Identity)|$(_DovetailPackageVersionsBucket)')" Kind="keep" PackageId="%(Identity)" Bucket="$(_DovetailPackageVersionsBucket)" />
-      <!-- EntryName names the entry in messages: with its target framework only when the package has one entry per target framework. -->
-      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(_DovetailPackageVersionsBucket)')" Kind="missing" PackageId="%(Identity)" Bucket="$(_DovetailPackageVersionsBucket)" Version="%(SdkVersion)" EntryName="%(Identity) ($(_DovetailPackageVersionsBucket))" />
-      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithoutMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(_DovetailPackageVersionsBucket)')" Kind="missing" PackageId="%(Identity)" Bucket="$(_DovetailPackageVersionsBucket)" Version="%(SdkVersion)" EntryName="%(Identity)" />
-      <_DovetailJournalLine Include="@(_DovetailBelowPinPackageVersion->'below|%(Identity)|$(_DovetailPackageVersionsBucket)')" Kind="below" PackageId="%(Identity)" Bucket="$(_DovetailPackageVersionsBucket)" Version="%(SdkVersion)" />
-      <!-- The entries this project keeps in the file, as the restore's leader matches them against the file: Id| for an entry without a condition, Id|bucket for one per target framework. -->
-      <_DovetailJournalLine Include="@(_DovetailRequiredPackageVersion->'cover|%(Identity)|');@(_DovetailKeptPackageVersion->'cover|%(Identity)|')" Kind="cover" />
-      <_DovetailJournalLine Include="@(_DovetailRequiredPackageVersion->'cover|%(Identity)|$(_DovetailPackageVersionsBucket)');@(_DovetailKeptPackageVersion->'cover|%(Identity)|$(_DovetailPackageVersionsBucket)')" Kind="cover" />
+      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(TargetFramework)')" Kind="missing" PackageId="%(Identity)" Version="%(SdkVersion)" EntryName="%(Identity) ($(TargetFramework))" />
+      <_DovetailJournalLine Include="@(_DovetailMissingPackageVersion->WithoutMetadataValue('PerTargetFramework', 'true')->'missing|%(Identity)|$(TargetFramework)')" Kind="missing" PackageId="%(Identity)" Version="%(SdkVersion)" EntryName="%(Identity)" />
+      <_DovetailJournalLine Include="@(_DovetailBelowPinPackageVersion->'below|%(Identity)|$(TargetFramework)')" Kind="below" PackageId="%(Identity)" Version="%(SdkVersion)" />
+      <_DovetailJournalLine Include="@(_DovetailManageablePackage->'manageable|%(Identity)')" Kind="manageable" />
+      <_DovetailJournalLine Include="@(_DovetailKeptPackageVersion->'keep|%(Identity)|$(TargetFramework)')" Kind="keep" />
+      <!-- Every pin of every package, from which the restore's leader works out the ranges of target frameworks its entries are for. -->
+      <_DovetailJournalLine Include="@(_DovetailPin->'pin|%(Identity)|%(TargetFramework)|%(Version)')" Kind="pin" />
     </ItemGroup>
   </Target>
 

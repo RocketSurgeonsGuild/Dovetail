@@ -1,0 +1,11 @@
+﻿{
+  Failure: ,
+  File:
+<Project>
+  <ItemGroup>
+    <PackageVersion Include="In.Props" Version="1.0.0" />
+    <PackageVersion Include="In.Targets" Version="1.0.0" />
+  </ItemGroup>
+</Project>
+
+}

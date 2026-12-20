@@ -4,7 +4,7 @@
     Command: dotnet restore repo.slnx,
     Succeeded: true,
     Messages: [
-      Dovetail: {repository}/Dovetail.Packages.props: added ConsoleAppFramework {consoleappframework-version}; added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (net10.0).
+      Dovetail: {repository}/Dovetail.Packages.props: added ConsoleAppFramework {consoleappframework-version}; added Microsoft.Extensions.Hosting {net10.0-microsoft-extensions-hosting-version} (before net11.0).
     ],
     File:
 <Project>
