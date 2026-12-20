@@ -1,0 +1,31 @@
+# YamlConfigurationSource
+
+- Kind: `class`
+- Package: [Joinery.Dovetail.Configuration.Yaml](/Dovetail/pr-preview/pr-600/api/joinery.dovetail.configuration.yaml.md)
+- Version: `0.9.3-pr.6`
+- Namespace: `Joinery.Dovetail.Configuration.Yaml`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-600-merge.Sha.cd81b7ec1b49211fafec1b9247b08c9410113b5e/src/Joinery.Dovetail.Configuration.Yaml/YamlConfigurationSource.cs)
+- Inherits: `FileConfigurationSource`
+
+A YAML file based `Configuration.FileConfigurationSource`.
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Configuration.Yaml;
+
+public class YamlConfigurationSource
+    : Microsoft.Extensions.Configuration.FileConfigurationSource
+{
+    // ...
+}
+```
+
+## Constructors
+
+- [YamlConfigurationSource](/Dovetail/pr-preview/pr-600/api/joinery.dovetail.configuration.yaml/yamlconfigurationsource/constructors.md#constructor)
+
+## Methods
+
+- [Build(IConfigurationBuilder)](/Dovetail/pr-preview/pr-600/api/joinery.dovetail.configuration.yaml/yamlconfigurationsource/methods.md#build-iconfigurationbuilder) : `IConfigurationProvider` -- Builds the `Configuration.IConfigurationProvider` for this source.
