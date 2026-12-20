@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-      The MSBuild task that writes DovetailTemplate items (build/Joinery.Dovetail.Templates.targets). It ships inside the Dovetail
-      package (build/tasks/netstandard2.0, see Joinery.Dovetail.csproj) rather than as a package of its own, and needs nothing but MSBuild.
+      Dovetail's MSBuild tasks: ExpandTemplate writes DovetailTemplate items (build/Joinery.Dovetail.Templates.targets), and
+      ReadPackageVersionsJournal and UpdatePackageVersions keep Dovetail.Packages.props (Joinery.Dovetail.Sdk's
+      Sdk/Joinery.Dovetail.PackageVersions.*). It ships inside the Dovetail package (build/tasks/netstandard2.0, see Joinery.Dovetail.csproj)
+      and the Joinery.Dovetail.Sdk package (Sdk/tasks/netstandard2.0, see Joinery.Dovetail.Sdk.csproj) rather than as a package of its
+      own, and needs nothing but MSBuild.
   -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <IsPackable>false</IsPackable>
-    <RootNamespace>Joinery.Dovetail.Templates.Tasks</RootNamespace>
+    <RootNamespace>Joinery.Dovetail.Build.Tasks</RootNamespace>
   </PropertyGroup>
   <!-- Compile-only references: whatever MSBuild runs the task provides these assemblies, so none are copied or packed. -->
   <ItemGroup>

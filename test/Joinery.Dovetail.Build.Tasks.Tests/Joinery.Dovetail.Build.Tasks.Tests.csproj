@@ -7,7 +7,7 @@
         <TargetFramework>net11.0</TargetFramework>
     </PropertyGroup>
     <ItemGroup>
-        <ProjectReference Include="..\..\src\Joinery.Dovetail.Templates.Tasks\Joinery.Dovetail.Templates.Tasks.csproj" />
+        <ProjectReference Include="..\..\src\Joinery.Dovetail.Build.Tasks\Joinery.Dovetail.Build.Tasks.csproj" />
         <!-- What the Dovetail generator every test project runs needs. -->
         <ProjectReference Include="..\..\src\Joinery.Dovetail\Joinery.Dovetail.csproj" />
         <!-- The task project only compiles against MSBuild; running it here needs the assemblies MSBuild would provide. -->

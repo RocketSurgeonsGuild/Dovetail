@@ -1,0 +1,21 @@
+#nullable enable
+const Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Net10Condition = "!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" -> string!
+const Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Net11Condition = "$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" -> string!
+Joinery.Dovetail.Build.Tasks.PackageVersionEntry
+Joinery.Dovetail.Build.Tasks.PackageVersionEntry.Bucket.get -> string?
+Joinery.Dovetail.Build.Tasks.PackageVersionEntry.Element.get -> System.Xml.Linq.XElement!
+Joinery.Dovetail.Build.Tasks.PackageVersionEntry.Id.get -> string!
+Joinery.Dovetail.Build.Tasks.PackageVersionEntry.PackageVersionEntry(System.Xml.Linq.XElement! element, string! id, string? bucket) -> void
+Joinery.Dovetail.Build.Tasks.PackageVersionsFile
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.CanonicalBucket(string? condition) -> string?
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.CompareVersions(string! left, string! right) -> int
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Escape(string! value) -> string!
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.IsEntry(System.Xml.Linq.XElement! element) -> bool
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.IsItemGroup(System.Xml.Linq.XElement! element) -> bool
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.IsPlainVersion(string! version) -> bool
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Major(string! version) -> string!
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Max(string! left, string! right) -> string!
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.ReadEntries(System.Xml.Linq.XElement! root) -> System.Collections.Generic.List<Joinery.Dovetail.Build.Tasks.PackageVersionEntry!>!
+static Joinery.Dovetail.Build.Tasks.PackageVersionsFile.WalkDirectories(string! root) -> System.Collections.Generic.IEnumerable<string!>!
+static readonly Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Buckets -> string![]!
+static readonly Joinery.Dovetail.Build.Tasks.PackageVersionsFile.Ids -> System.StringComparer!

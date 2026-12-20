@@ -400,6 +400,30 @@ Add `OpenTelemetry.Extensions.Hosting`, with its own version boundary, if the SD
 version, and one entry. The `Directory.Packages.props` entries of a repository that already holds `Microsoft.Extensions.*` this way need no
 second rule: leave out `matchFileNames` and the one rule covers both files.
 
+### Packages from other libraries
+
+Dovetail's SDKs are not the only ones that add packages. Anything evaluated before the Dovetail SDK's targets (another MSBuild SDK's
+props or targets, a `Directory.Build.props`) can declare a package for `Dovetail.Packages.props` with a `DovetailCentralPackageVersion`
+item:
+
+```xml
+<ItemGroup>
+    <DovetailCentralPackageVersion Include="Some.Package" Version="1.2.3" />
+    <!-- A package with one version for net10.0 and earlier and another for net11.0 and later -->
+    <DovetailCentralPackageVersion Include="Other.Package" Net10Version="10.0.1" Net11Version="11.0.1" />
+</ItemGroup>
+```
+
+`Version` is the contributor's pin, and the entry follows the same rules as Dovetail's own: restore writes it when a project needs
+the package, raises a version below the pin, and a restore of the solution removes it once no project needs it. A project needs the
+package when it gets it as a `DovetailSdkImplicitPackageReference`, or references it itself without a version
+(`<PackageReference Include="Some.Package" />`); until the file has the entry, the package restores at the pin. A package Dovetail
+manages itself stays Dovetail's, and one the repository pins in `Directory.Packages.props` stays the repository's.
+
+Restore doesn't import the `build` assets of NuGet packages, so an item declared there is only seen by the build: the entry is then
+written by the first build instead of the first restore, and is never removed. Declare it from an MSBuild SDK or the repository's own
+files to have restore manage it. The items do nothing without `DovetailEnableCentralPackageVersions`.
+
 ### Diagnostics
 
 | Id       | Severity | Meaning                                                                                                                                                                  |

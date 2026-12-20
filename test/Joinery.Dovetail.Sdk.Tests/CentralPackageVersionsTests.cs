@@ -399,6 +399,34 @@ public class CentralPackageVersionsTests
         await reference.ContainsKey("IsImplicitlyDefined").Should().BeFalse();
     }
 
+    // Another library (an MSBuild SDK, a package's build assets, or the repository itself) declares a package for the file.
+    [Test]
+    public async Task PackageContributedThroughDovetailCentralPackageVersion_IsAddedForAProjectThatReferencesItWithoutAVersion()
+    {
+        const string serilog = "Serilog";
+        const string serilogPin = "4.2.0";
+        using var project = Repository(contributed: $"""<DovetailCentralPackageVersion Include="{serilog}" Version="{serilogPin}" />""");
+        AddConsoleApp(project, "plain", "net10.0");
+        project.AddProject(
+            "app/app.csproj",
+            ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0").ItemInclude("PackageReference", serilog)
+        );
+        AddSolution(project, "plain", "app");
+
+        await Succeeded(project, "restore repo.slnx");
+
+        // The restore that wrote the entry restored the contributor's pin.
+        await ResolvedVersion(project, "app", serilog).Should().BeEqualTo(serilogPin);
+        await Entries(project).Should().Contain(Entry(serilog, serilogPin));
+
+        // No project references it any more: a restore of the solution removes the entry.
+        project.AddProject("app/app.csproj", ProjectCreator.Templates.SdkCsproj(sdk: ConsoleSdk, targetFramework: "net10.0"));
+        await Succeeded(project, "restore repo.slnx");
+
+        await Entries(project).Should().NotContain(Entry(serilog, serilogPin));
+        await Entries(project).Should().Contain(Entry(ConsoleAppFramework, ConsoleAppFrameworkPin));
+    }
+
     // With the feature off the SDK adds ConsoleAppFramework as it always has: an implicit reference at DovetailConsoleAppFrameworkVersion.
     private static async Task AssertUnchanged(SdkTestProject project, string restoreOutput)
     {
@@ -420,7 +448,7 @@ public class CentralPackageVersionsTests
     /// <paramref name="centralPackageManagement"/> is off) and a <c>Directory.Build.props</c> that turns the flag on (unless
     /// <paramref name="enable"/> is off) and sets <c>DovetailConsoleAppFrameworkVersion</c> to <paramref name="versionProperty"/>.
     /// </summary>
-    private static SdkTestProject Repository(bool enable = true, bool centralPackageManagement = true, string? versionProperty = null)
+    private static SdkTestProject Repository(bool enable = true, bool centralPackageManagement = true, string? versionProperty = null, string contributed = "")
     {
         var project = new SdkTestProject();
         project.AddFile(".git/HEAD", "ref: refs/heads/main\n");
@@ -437,6 +465,9 @@ public class CentralPackageVersionsTests
                 {( enable ? "<DovetailEnableCentralPackageVersions>true</DovetailEnableCentralPackageVersions>" : "" )}
                 {( versionProperty is null ? "" : $"<DovetailConsoleAppFrameworkVersion>{versionProperty}</DovetailConsoleAppFrameworkVersion>" )}
               </PropertyGroup>
+              <ItemGroup>
+                {contributed}
+              </ItemGroup>
             </Project>
             """
         );

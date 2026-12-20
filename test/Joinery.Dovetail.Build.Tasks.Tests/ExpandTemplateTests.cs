@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Text;
-using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using Task = System.Threading.Tasks.Task;
 
-namespace Joinery.Dovetail.Templates.Tasks.Tests;
+namespace Joinery.Dovetail.Build.Tasks.Tests;
 
 /// <summary>
 ///     <see cref="ExpandTemplate" /> run the way Joinery.Dovetail.Templates.targets runs it: one DovetailEmittedTemplate item, its
@@ -104,7 +102,7 @@ public sealed class ExpandTemplateTests : IDisposable
         File.WriteAllText(templateFile, template);
         metadata["File"] = templateFile;
 
-        var engine = new BuildEngine();
+        var engine = new TestBuildEngine();
         var task = new ExpandTemplate
         {
             BuildEngine = engine,
@@ -116,28 +114,5 @@ public sealed class ExpandTemplateTests : IDisposable
         };
 
         return new(task.Execute(), task.OutputFile, engine.Errors);
-    }
-
-    private sealed class BuildEngine : IBuildEngine
-    {
-        public List<string> Errors { get; } = [];
-
-        public bool ContinueOnError => false;
-
-        public int LineNumberOfTaskNode => 0;
-
-        public int ColumnNumberOfTaskNode => 0;
-
-        public string ProjectFileOfTaskNode => "";
-
-        public void LogErrorEvent(BuildErrorEventArgs e) => Errors.Add(e.Message ?? "");
-
-        public void LogWarningEvent(BuildWarningEventArgs e) { }
-
-        public void LogMessageEvent(BuildMessageEventArgs e) { }
-
-        public void LogCustomEvent(CustomBuildEventArgs e) { }
-
-        public bool BuildProjectFile(string projectFileName, string[] targetNames, IDictionary globalProperties, IDictionary targetOutputs) => false;
     }
 }

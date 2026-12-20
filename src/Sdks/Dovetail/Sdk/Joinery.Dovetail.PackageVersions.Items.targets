@@ -12,8 +12,15 @@
           package another SDK references implicitly can't have one: NU1009).
   -->
   <ItemGroup Condition="'$(_DovetailCentralPackageVersionsActive)' == 'true'">
+    <!-- A contributed package (DovetailCentralPackageVersion) the project references without a version is required too. -->
+    <_DovetailUnreferencedContributedPackage Include="@(_DovetailContributedPackage)" />
+    <_DovetailUnreferencedContributedPackage Remove="@(PackageReference->WithMetadataValue('Version', '')->WithMetadataValue('VersionOverride', ''))" />
+    <_DovetailReferencedContributedPackage Include="@(_DovetailContributedPackage)" />
+    <_DovetailReferencedContributedPackage Remove="@(_DovetailUnreferencedContributedPackage)" />
+
     <_DovetailNotImplicitPackage Include="@(_DovetailCentralPackage)" />
     <_DovetailNotImplicitPackage Remove="@(_DovetailImplicitPackage)" />
+    <_DovetailNotImplicitPackage Remove="@(_DovetailReferencedContributedPackage)" />
     <_DovetailRequiredPackageVersion Include="@(_DovetailCentralPackage)" />
     <_DovetailRequiredPackageVersion Remove="@(_DovetailNotImplicitPackage)" />
     <_DovetailRequiredPackageVersion Remove="@(PackageVersion->WithoutMetadataValue('_DovetailManaged', 'true'))" />
@@ -36,6 +43,11 @@
     <_DovetailUnusedPackageVersion Remove="@(_DovetailRequiredPackageVersion)" />
     <_DovetailUnusedPackageVersion Remove="@(_DovetailKeptPackageVersion)" />
     <PackageVersion Remove="@(_DovetailUnusedPackageVersion)" MatchOnMetadata="_DovetailKey" />
+
+    <!-- Until the file has its entry (the first restore writes it), a contributed package the project references is at its pin. -->
+    <_DovetailUnversionedContributedPackage Include="@(_DovetailReferencedContributedPackage)" />
+    <_DovetailUnversionedContributedPackage Remove="@(PackageVersion)" />
+    <PackageVersion Include="@(_DovetailUnversionedContributedPackage)" Version="%(SdkVersion)" />
   </ItemGroup>
 
   <!--
@@ -63,7 +75,11 @@
   </Target>
 
   <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Restore.targets" />
-  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Tasks.targets" />
+  <!--
+      The task assembly (src/Joinery.Dovetail.Build.Tasks) ships in this SDK package (tasks/netstandard2.0, see Joinery.Dovetail.Sdk.csproj):
+      the Joinery.Dovetail package's copy is not there during the first restore.
+  -->
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.UpdatePackageVersions" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
 
   <!--
       The build's check, for what restore didn't do: a restore that runs no targets (Visual Studio's and Rider's, a static graph restore),
@@ -91,7 +107,7 @@
       Condition="'$(ContinuousIntegrationBuild)' == 'true' and '@(_DovetailMissingPackageVersion)' != ''"
       Text="Dovetail: Dovetail.Packages.props ($(_DovetailPackagesPropsPath)) has no version for @(_DovetailJournalLine->WithMetadataValue('Kind', 'missing')->'%(EntryName)'->Distinct(), ', '), which $(MSBuildProjectName) needs. On a continuous integration build (ContinuousIntegrationBuild=true) Dovetail does not write the file: run 'dotnet restore' locally and commit Dovetail.Packages.props." />
 
-    <DovetailUpdatePackageVersions
+    <Joinery.Dovetail.Build.Tasks.UpdatePackageVersions
       Condition="'$(ContinuousIntegrationBuild)' != 'true' and ('@(_DovetailMissingPackageVersion)' != '' or '@(_DovetailBelowPinPackageVersion)' != '')"
       File="$(_DovetailPackagesPropsPath)"
       LockDirectory="$(_DovetailPackageVersionsStateDirectory)"
@@ -99,7 +115,7 @@
       ContinueOnError="true">
       <Output TaskParameter="Added" ItemName="_DovetailAddedByBuild" />
       <Output TaskParameter="Failure" PropertyName="_DovetailPackageVersionsFailure" />
-    </DovetailUpdatePackageVersions>
+    </Joinery.Dovetail.Build.Tasks.UpdatePackageVersions>
     <Warning
       Code="DT0023"
       Condition="'$(_DovetailPackageVersionsFailure)' != ''"

@@ -84,6 +84,26 @@
       Net11Version="$(_DovetailSdkNet11OpenTelemetryExtensionsHostingVersion)"
       PerTargetFramework="$(_DovetailOpenTelemetryExtensionsHostingPerTargetFramework)"
       VersionProperty="DovetailOpenTelemetryExtensionsHostingVersion" />
+    <!--
+        The packages anything else contributes: another MSBuild SDK, a package's build assets or the repository itself declares
+
+            <DovetailCentralPackageVersion Include="Some.Package" Version="1.2.3" />
+
+        (with Net10Version and Net11Version when the package has a version for net10.0 and earlier and one for net11.0 and later), before
+        the Dovetail SDK's targets. Version is the contributor's pin, as SdkVersion is Dovetail's. A package Dovetail manages itself is
+        Dovetail's. The entry is written when a project gets the package through a DovetailSdkImplicitPackageReference, or references
+        it without a version (Joinery.Dovetail.PackageVersions.Items.targets).
+    -->
+    <_DovetailContributedPackage Include="@(DovetailCentralPackageVersion)" />
+    <_DovetailContributedPackage Remove="@(_DovetailManageablePackage)" />
+    <_DovetailContributedPackage Update="@(_DovetailContributedPackage)">
+      <PerTargetFramework>false</PerTargetFramework>
+      <PerTargetFramework Condition="'%(Net10Version)' != '' and '%(Net11Version)' != '' and '%(Net10Version)' != '%(Net11Version)'">true</PerTargetFramework>
+      <SdkVersion>%(Version)</SdkVersion>
+      <SdkVersion Condition="'$(_DovetailPackageVersionsBucket)' == 'net10.0' and '%(Net10Version)' != ''">%(Net10Version)</SdkVersion>
+      <SdkVersion Condition="'$(_DovetailPackageVersionsBucket)' == 'net11.0' and '%(Net11Version)' != ''">%(Net11Version)</SdkVersion>
+    </_DovetailContributedPackage>
+    <_DovetailManageablePackage Include="@(_DovetailContributedPackage)" />
     <_DovetailCentralPackage Include="@(_DovetailManageablePackage->WithoutMetadataValue('SdkVersion', ''))" />
   </ItemGroup>
 

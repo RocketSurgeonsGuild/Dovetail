@@ -1,7 +1,7 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
   <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail/build/Joinery.Dovetail.targets" />
-  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.Templates.Tasks/Joinery.Dovetail.Templates.Tasks.InRepo.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.Build.Tasks/Joinery.Dovetail.Build.Tasks.InRepo.targets" />
   <!--
     Analyzer release tracking (RS2000-RS2008) for every analyzer/generator project:
     https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md
@@ -31,7 +31,7 @@
       PrivateAssets="contentfiles;build;buildMultitargeting;buildTransitive"
       OutputItemType="Analyzer"
       ReferenceOutputAssembly="false"
-      Condition="'$(MSBuildProjectName)' != 'Joinery.Dovetail' and '$(DovetailSdkPackage)' != 'true' and '$(MSBuildProjectName)' != 'Joinery.Dovetail.Templates.Tasks' and !$(MSBuildProjectName.StartsWith('Joinery.Dovetail.Analyzers'))"
+      Condition="'$(MSBuildProjectName)' != 'Joinery.Dovetail' and '$(DovetailSdkPackage)' != 'true' and '$(MSBuildProjectName)' != 'Joinery.Dovetail.Build.Tasks' and !$(MSBuildProjectName.StartsWith('Joinery.Dovetail.Analyzers'))"
     />
     <!--
       NuGet's default PrivateAssets (contentfiles;analyzers;build) would pack every integration package's dependency on

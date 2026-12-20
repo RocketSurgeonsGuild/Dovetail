@@ -8,92 +8,45 @@
         DovetailStateDirectory       this user's folder for the file: the lock, and the journal of each restore (sessions/)
         DovetailRestoreSession       this restore (MSBuildRestoreSessionId)
 
-      It decides in MSBuild whether the file has to change, so the task (compiled by MSBuild when it first runs) only runs when it does.
       It never fails the restore: a project that needs an entry on a continuous integration build reports DT0020 itself.
   -->
-  <Import Project="$(MSBuildThisFileDirectory)Joinery.Dovetail.PackageVersions.Tasks.targets" />
+  <!--
+      The task assembly (src/Joinery.Dovetail.Build.Tasks) ships in this SDK package (tasks/netstandard2.0, see Joinery.Dovetail.Sdk.csproj):
+      the Joinery.Dovetail package's copy is not there during the first restore.
+  -->
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
+  <UsingTask TaskName="Joinery.Dovetail.Build.Tasks.UpdatePackageVersions" AssemblyFile="$(MSBuildThisFileDirectory)tasks/netstandard2.0/Joinery.Dovetail.Build.Tasks.dll" />
 
   <PropertyGroup>
-    <_DovetailSessionsDirectory>$(DovetailStateDirectory)sessions/</_DovetailSessionsDirectory>
-    <_DovetailSessionDirectory>$(_DovetailSessionsDirectory)$(DovetailRestoreSession)/</_DovetailSessionDirectory>
+    <_DovetailSessionDirectory>$(DovetailStateDirectory)sessions/$(DovetailRestoreSession)/</_DovetailSessionDirectory>
     <_DovetailPackagesPropsDirectory>$([System.IO.Path]::GetDirectoryName('$(DovetailPackagesPropsFile)'))/</_DovetailPackagesPropsDirectory>
-    <!-- Dovetail.Packages.props reduced to what the gate needs: the Include of each entry without a condition, or with one Dovetail writes. -->
-    <_DovetailNet11Condition>%24([MSBuild]::IsTargetFrameworkCompatible('%24(TargetFramework)','net11.0'))</_DovetailNet11Condition>
-    <_DovetailUnconditionedQuery>/Project/ItemGroup[not(@Condition)]/PackageVersion[not(@Condition)]/@Include</_DovetailUnconditionedQuery>
-    <_DovetailNet10Query>/Project/ItemGroup[translate(@Condition,' ','')=&quot;!$(_DovetailNet11Condition)&quot;]/PackageVersion[not(@Condition)]/@Include</_DovetailNet10Query>
-    <_DovetailNet11Query>/Project/ItemGroup[translate(@Condition,' ','')=&quot;$(_DovetailNet11Condition)&quot;]/PackageVersion[not(@Condition)]/@Include</_DovetailNet11Query>
   </PropertyGroup>
 
   <Target Name="Maintain" Returns="@(_DovetailAdded)">
-    <!-- The journals of restores more than an hour old (this one's stays: another leader, of another SDK version, may still read it). -->
-    <ItemGroup>
-      <_DovetailSession Include="$([System.IO.Directory]::GetDirectories('$(_DovetailSessionsDirectory)'))" Condition="Exists('$(_DovetailSessionsDirectory)')" />
-      <_DovetailStaleSession
-        Include="@(_DovetailSession)"
-        Condition="'%(Identity)' != '' and $([System.IO.Directory]::GetLastWriteTime('%(Identity)').Ticks) &lt; $([System.DateTime]::Now.AddHours(-1).Ticks) and !$([MSBuild]::EnsureTrailingSlash('%(Identity)').Equals('$(_DovetailSessionDirectory)'))" />
-    </ItemGroup>
-    <RemoveDir Directories="@(_DovetailStaleSession)" ContinueOnError="true" />
-
-    <ItemGroup>
-      <_DovetailJournal Include="$(_DovetailSessionDirectory)*.txt" />
-    </ItemGroup>
-    <ReadLinesFromFile File="%(_DovetailJournal.FullPath)" Condition="'@(_DovetailJournal)' != ''">
+    <!--
+        The journal, and the entries a removal would take: the file's entries of manageable packages that no project of the restore
+        relies on, when every project asked for removal (a restore of a solution). Read-only when any project is on a continuous
+        integration build.
+    -->
+    <Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal File="$(DovetailPackagesPropsFile)" StateDirectory="$(DovetailStateDirectory)" Session="$(DovetailRestoreSession)">
       <Output TaskParameter="Lines" ItemName="_DovetailJournalLine" />
-    </ReadLinesFromFile>
-
-    <!-- Read-only when any project is on a continuous integration build; removal only when every project asks for it (a restore of a solution). -->
-    <PropertyGroup>
-      <_DovetailReadOnly>@(_DovetailJournalLine->AnyHaveMetadataValue('Identity', 'readonly|true'))</_DovetailReadOnly>
-      <_DovetailPrune>false</_DovetailPrune>
-      <_DovetailPrune Condition="'@(_DovetailJournalLine->AnyHaveMetadataValue('Identity', 'prune|true'))' == 'true' and '@(_DovetailJournalLine->AnyHaveMetadataValue('Identity', 'prune|false'))' != 'true'">true</_DovetailPrune>
-    </PropertyGroup>
-
-    <ItemGroup Condition="'$(_DovetailReadOnly)' != 'true'">
-      <_DovetailWork Include="@(_DovetailJournalLine)" Condition="$([System.String]::Copy('%(Identity)').StartsWith('missing|')) or $([System.String]::Copy('%(Identity)').StartsWith('below|'))" />
-    </ItemGroup>
-
-    <!-- The entries a removal would take: the file's entries of manageable packages that no project's cover| line names. -->
-    <XmlPeek XmlInputPath="$(DovetailPackagesPropsFile)" Query="$(_DovetailUnconditionedQuery)" Condition="'$(_DovetailReadOnly)' != 'true' and '$(_DovetailPrune)' == 'true' and Exists('$(DovetailPackagesPropsFile)')">
-      <Output TaskParameter="Result" ItemName="_DovetailUnconditionedEntry" />
-    </XmlPeek>
-    <XmlPeek XmlInputPath="$(DovetailPackagesPropsFile)" Query="$(_DovetailNet10Query)" Condition="'$(_DovetailReadOnly)' != 'true' and '$(_DovetailPrune)' == 'true' and Exists('$(DovetailPackagesPropsFile)')">
-      <Output TaskParameter="Result" ItemName="_DovetailNet10Entry" />
-    </XmlPeek>
-    <XmlPeek XmlInputPath="$(DovetailPackagesPropsFile)" Query="$(_DovetailNet11Query)" Condition="'$(_DovetailReadOnly)' != 'true' and '$(_DovetailPrune)' == 'true' and Exists('$(DovetailPackagesPropsFile)')">
-      <Output TaskParameter="Result" ItemName="_DovetailNet11Entry" />
-    </XmlPeek>
-    <ItemGroup Condition="'$(_DovetailReadOnly)' != 'true' and '$(_DovetailPrune)' == 'true'">
-      <_DovetailManageable Include="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').Substring(11))" Condition="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').StartsWith('manageable|'))" />
-      <_DovetailParticipant Include="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').Substring(8))" Condition="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').StartsWith('project|'))" />
-      <_DovetailCover Include="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').Substring(6))" Condition="$([System.String]::Copy('%(_DovetailJournalLine.Identity)').StartsWith('cover|'))" />
-      <_DovetailUnmanageable Include="@(_DovetailUnconditionedEntry);@(_DovetailNet10Entry);@(_DovetailNet11Entry)" />
-      <_DovetailUnmanageable Remove="@(_DovetailManageable)" />
-      <_DovetailUnconditionedEntry Remove="@(_DovetailUnmanageable)" />
-      <_DovetailNet10Entry Remove="@(_DovetailUnmanageable)" />
-      <_DovetailNet11Entry Remove="@(_DovetailUnmanageable)" />
-      <_DovetailPruneCandidate Include="@(_DovetailUnconditionedEntry->'%(Identity)|');@(_DovetailNet10Entry->'%(Identity)|net10.0');@(_DovetailNet11Entry->'%(Identity)|net11.0')" />
-      <_DovetailPruneCandidate Remove="@(_DovetailCover)" />
-    </ItemGroup>
+      <Output TaskParameter="ReadOnly" PropertyName="_DovetailReadOnly" />
+      <Output TaskParameter="PruneCandidates" ItemName="_DovetailPruneCandidate" />
+      <Output TaskParameter="RepositoryProjects" ItemName="_DovetailRepositoryProject" />
+    </Joinery.Dovetail.Build.Tasks.ReadPackageVersionsJournal>
 
     <!--
         A removal needs every project under the repository: the ones the restore left out (not in the solution, or filtered out of it)
         are evaluated for what they need, which only keeps entries. They are evaluated by a dotnet msbuild of their own (Cover, below):
         a project this restore never asked for must not be able to fail it, and MSBuild counts an error logged while evaluating a child
         project (an SDK that can't be resolved, a malformed project file) against the whole build, whatever ContinueOnError says. If
-        that build fails for any reason, nothing is removed.
+        that build fails for any reason it never writes its last line, and nothing is removed.
     -->
-    <ItemGroup Condition="'@(_DovetailPruneCandidate)' != ''">
-      <_DovetailRepositoryProject
-        Include="$(_DovetailPackagesPropsDirectory)**/*.csproj;$(_DovetailPackagesPropsDirectory)**/*.fsproj;$(_DovetailPackagesPropsDirectory)**/*.vbproj"
-        Exclude="$(_DovetailPackagesPropsDirectory)**/bin/**;$(_DovetailPackagesPropsDirectory)**/obj/**;$(_DovetailPackagesPropsDirectory)**/node_modules/**;$(_DovetailPackagesPropsDirectory)**/.*/**" />
-      <_DovetailRepositoryProject Remove="@(_DovetailParticipant)" />
-    </ItemGroup>
     <PropertyGroup Condition="'@(_DovetailRepositoryProject)' != ''">
       <_DovetailCoverageProjects>$(_DovetailSessionDirectory)coverage/projects.txt</_DovetailCoverageProjects>
       <_DovetailCoverageResult>$(_DovetailSessionDirectory)coverage/lines.txt</_DovetailCoverageResult>
       <_DovetailDotnet>$(DOTNET_HOST_PATH)</_DovetailDotnet>
       <_DovetailDotnet Condition="'$(_DovetailDotnet)' == ''">dotnet</_DovetailDotnet>
-      <_DovetailCoverageExitCode>-1</_DovetailCoverageExitCode>
     </PropertyGroup>
     <WriteLinesToFile Condition="'@(_DovetailRepositoryProject)' != ''" File="$(_DovetailCoverageProjects)" Lines="@(_DovetailRepositoryProject->'%(FullPath)')" Overwrite="true" ContinueOnError="true" />
     <Delete Condition="'@(_DovetailRepositoryProject)' != ''" Files="$(_DovetailCoverageResult)" ContinueOnError="true" />
@@ -106,39 +59,21 @@
       IgnoreStandardErrorWarningFormat="true"
       StandardOutputImportance="low"
       StandardErrorImportance="low"
-      ContinueOnError="true">
-      <Output TaskParameter="ExitCode" PropertyName="_DovetailCoverageExitCode" />
-    </Exec>
-    <ReadLinesFromFile Condition="'@(_DovetailRepositoryProject)' != '' and '$(_DovetailCoverageExitCode)' == '0' and Exists('$(_DovetailCoverageResult)')" File="$(_DovetailCoverageResult)" ContinueOnError="true">
-      <Output TaskParameter="Lines" ItemName="_DovetailCoverageLine" />
-    </ReadLinesFromFile>
-    <PropertyGroup Condition="'@(_DovetailPruneCandidate)' != ''">
-      <_DovetailCoverageComplete>true</_DovetailCoverageComplete>
-      <!-- Cover's last line says it got to the end. -->
-      <_DovetailCoverageComplete Condition="'@(_DovetailRepositoryProject)' != '' and '@(_DovetailCoverageLine->AnyHaveMetadataValue('Identity', 'complete|true'))' != 'true'">false</_DovetailCoverageComplete>
-    </PropertyGroup>
-    <ItemGroup Condition="'@(_DovetailPruneCandidate)' != '' and '$(_DovetailCoverageComplete)' == 'true'">
-      <_DovetailCoverageCover Include="$([System.String]::Copy('%(_DovetailCoverageLine.Identity)').Substring(6))" Condition="$([System.String]::Copy('%(_DovetailCoverageLine.Identity)').StartsWith('cover|'))" />
-      <_DovetailPruneCandidate Remove="@(_DovetailCoverageCover)" />
-    </ItemGroup>
-    <Message Importance="normal" Condition="'@(_DovetailPruneCandidate)' != '' and '$(_DovetailCoverageComplete)' != 'true'" Text="Dovetail: not removing @(_DovetailPruneCandidate, ', ') from Dovetail.Packages.props: a project under $(_DovetailPackagesPropsDirectory) could not be evaluated." />
+      ContinueOnError="true" />
 
-    <PropertyGroup>
-      <_DovetailPruneNow>false</_DovetailPruneNow>
-      <_DovetailPruneNow Condition="'@(_DovetailPruneCandidate)' != '' and '$(_DovetailCoverageComplete)' == 'true'">true</_DovetailPruneNow>
-    </PropertyGroup>
-    <DovetailUpdatePackageVersions
-      Condition="'@(_DovetailWork)' != '' or '$(_DovetailPruneNow)' == 'true'"
+    <!-- Adds, raises and removes; it does nothing when the journal asks for none of them. -->
+    <Joinery.Dovetail.Build.Tasks.UpdatePackageVersions
+      Condition="'$(_DovetailReadOnly)' != 'true'"
       File="$(DovetailPackagesPropsFile)"
       LockDirectory="$(DovetailStateDirectory)"
       Lines="@(_DovetailJournalLine)"
-      CoverageLines="@(_DovetailCoverageLine)"
-      Prune="$(_DovetailPruneNow)"
+      PruneCandidates="@(_DovetailPruneCandidate)"
+      CoverageFile="$(_DovetailCoverageResult)"
       ScanDirectory="$(_DovetailPackagesPropsDirectory)"
       ContinueOnError="true">
       <Output TaskParameter="Added" ItemName="_DovetailAdded" />
       <Output TaskParameter="Failure" PropertyName="_DovetailFailure" />
-    </DovetailUpdatePackageVersions>
+    </Joinery.Dovetail.Build.Tasks.UpdatePackageVersions>
     <Warning
       Code="DT0023"
       Condition="'$(_DovetailFailure)' != ''"
