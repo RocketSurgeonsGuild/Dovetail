@@ -36,7 +36,7 @@
     <!-- The isolated worker: FunctionsApplicationBuilder, the host Joinery.Dovetail.Hosting configures (Joinery.Dovetail.Hosting.AzureFunctions.Tests). -->
     <PackageVersion Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
     <!-- Joinery.Dovetail.ModularPipelines; ModularPipelines 4 targets net11.0 only. -->
-    <PackageVersion Include="ModularPipelines" Version="4.2.0" />
+    <PackageVersion Include="ModularPipelines" Version="4.2.1" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="Polyfill" Version="12.0.0" />
     <PackageVersion Include="Autofac.Extensions.DependencyInjection" Version="11.0.3" />
