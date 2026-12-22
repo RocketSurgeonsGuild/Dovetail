@@ -14,7 +14,7 @@ A joint that registers logging services into the context. This joint is automati
 
 - Name: `Register(IDovetailContext, IServiceCollection, CancellationToken)`
 - Returns: `ValueTask`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.c309e0c4233eaa7e4702284a500ae838320f01fa/src/Joinery.Dovetail/Infrastructure/LoggingJoint.cs#L15)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.8605c51041efa57652f6ab9085d85ed3421b17fe/src/Joinery.Dovetail/Infrastructure/LoggingJoint.cs#L15)
 
 Register the Service part asynchronously.
 

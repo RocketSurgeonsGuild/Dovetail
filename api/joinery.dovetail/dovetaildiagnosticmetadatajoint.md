@@ -2,10 +2,10 @@
 
 - Kind: `record`
 - Package: [Joinery.Dovetail](/Dovetail/api/joinery.dovetail.md)
-- Version: `0.10.1-beta.2`
+- Version: `0.10.1-beta.4`
 - Namespace: `Joinery.Dovetail.Diagnostics`
 - Target framework: `net10.0`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.c309e0c4233eaa7e4702284a500ae838320f01fa/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.8605c51041efa57652f6ab9085d85ed3421b17fe/src/Joinery.Dovetail/Diagnostics/DovetailDiagnosticMetadataJoint.cs)
 - Implements: `IEquatable<DovetailDiagnosticMetadataJoint>`
 
 Represents a metadata item for a Dovetail joint, including its name, host type, category, and dependencies.
