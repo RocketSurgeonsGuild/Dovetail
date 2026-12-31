@@ -14,7 +14,7 @@ Options for building the Stashbox Container
 - Name: `ConfigureContainer`
 - Modifiers: `nullable` `get; set`
 - Returns: `Action<ContainerConfigurator>`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.c0671e796136c22f5b5c8f7ab9a6ba71312d672b/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.d1c5b7f6bd4463234ce29b9fc22676a57d78d2bd/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Configures the container (registration behavior, disposable transient tracking, etc.). Applied when the container is created and again once the service collection has been registered, so these settings win over the defaults set by the Microsoft.Extensions.DependencyInjection adapter.
 
@@ -29,7 +29,7 @@ public Action<ContainerConfigurator>? ConfigureContainer { get; set; }
 - Name: `ValidateLifetimesInDevelopment`
 - Modifiers: `get; set`
 - Returns: `bool`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.c0671e796136c22f5b5c8f7ab9a6ba71312d672b/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.d1c5b7f6bd4463234ce29b9fc22676a57d78d2bd/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Enables lifetime validation when the environment is Development (defaults to true)
 
@@ -44,7 +44,7 @@ public bool ValidateLifetimesInDevelopment { get; set; }
 - Name: `ValidateOnBuild`
 - Modifiers: `get; set`
 - Returns: `bool`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.c0671e796136c22f5b5c8f7ab9a6ba71312d672b/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-613-merge.Sha.d1c5b7f6bd4463234ce29b9fc22676a57d78d2bd/src/Joinery.Dovetail.Stashbox/StashboxOptions.cs)
 
 Validates the whole container once the service provider has been built (defaults to false)
 
