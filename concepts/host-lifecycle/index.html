@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Host Lifecycle | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/host-lifecycle/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Host Lifecycle"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/host-lifecycle/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Run code when the host is starting, started, stopping and stopped, without writing a hosted service, from an application builder or a service collection."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Run code when the host is starting, started, stopping and stopped, without writing a hosted service, from an application builder or a service collection."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Host Lifecycle | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/host-lifecycle/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Host Lifecycle"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/host-lifecycle/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Run code when the host is starting, started, stopping and stopped, without writing a hosted service, from an application builder or a service collection."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Run code when the host is starting, started, stopping and stopped, without writing a hosted service, from an application builder or a service collection."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -70,59 +70,59 @@ ceremony. <code dir="auto">Joinery.Dovetail.Hosting</code> lets you register the
 <p>An <code dir="auto">ASP.NET Core</code> application does the same on its <code dir="auto">WebApplicationBuilder</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-methods">The methods</h2><a class="sl-anchor-link" href="#the-methods"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The methods”</span></a></div>
 <p>There are four, one per moment, and each comes in three forms:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Method</th><th>Runs</th><th><code dir="auto">IHostedLifecycleService</code> method</th></tr></thead><tbody><tr><td><code dir="auto">OnHostStarting</code></td><td>before the host starts its hosted services</td><td><code dir="auto">StartingAsync</code></td></tr><tr><td><code dir="auto">OnHostStarted</code></td><td>after the host has started its hosted services</td><td><code dir="auto">StartedAsync</code></td></tr><tr><td><code dir="auto">OnHostStopping</code></td><td>before the host stops its hosted services</td><td><code dir="auto">StoppingAsync</code></td></tr><tr><td><code dir="auto">OnHostStopped</code></td><td>after the host has stopped its hosted services</td><td><code dir="auto">StoppedAsync</code></td></tr></tbody></table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Form</th><th>Handler</th></tr></thead><tbody><tr><td>synchronous</td><td><code dir="auto">Action&#x3C;IServiceProvider></code></td></tr><tr><td>asynchronous</td><td><code dir="auto">Func&#x3C;IServiceProvider, Task></code></td></tr><tr><td>cancellable</td><td><code dir="auto">Func&#x3C;IServiceProvider, CancellationToken, Task></code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Runs</th>
+<th><code dir="auto">IHostedLifecycleService</code> method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">OnHostStarting</code></td>
+<td>before the host starts its hosted services</td>
+<td><code dir="auto">StartingAsync</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OnHostStarted</code></td>
+<td>after the host has started its hosted services</td>
+<td><code dir="auto">StartedAsync</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OnHostStopping</code></td>
+<td>before the host stops its hosted services</td>
+<td><code dir="auto">StoppingAsync</code></td>
+</tr>
+<tr>
+<td><code dir="auto">OnHostStopped</code></td>
+<td>after the host has stopped its hosted services</td>
+<td><code dir="auto">StoppedAsync</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>synchronous</td>
+<td><code dir="auto">Action&#x3C;IServiceProvider></code></td>
+</tr>
+<tr>
+<td>asynchronous</td>
+<td><code dir="auto">Func&#x3C;IServiceProvider, Task></code></td>
+</tr>
+<tr>
+<td>cancellable</td>
+<td><code dir="auto">Func&#x3C;IServiceProvider, CancellationToken, Task></code></td>
+</tr>
+</tbody>
+</table>
 <p>The handler gets the host’s service provider. The cancellable form also gets the cancellation token the host passes to the
 lifecycle method, which follows the token given to <code dir="auto">StartAsync</code> or <code dir="auto">StopAsync</code>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="from-an-application-builder-or-a-service-collection">From an application builder or a service collection</h2><a class="sl-anchor-link" href="#from-an-application-builder-or-a-service-collection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “From an application builder or a service collection”</span></a></div>
@@ -156,36 +156,36 @@ application’s, not alongside them.</li>
 <p>The methods are emitted by <code dir="auto">Joinery.Dovetail.Hosting</code> into the projects that reference the generic host
 (<code dir="auto">Microsoft.Extensions.Hosting</code>), the same way it emits its other helpers, and nothing is emitted where the host doesn’t run
 <code dir="auto">IHostedLifecycleService</code>:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Host</th><th>Methods</th></tr></thead><tbody><tr><td>Generic host: workers</td><td>yes</td></tr><tr><td>ASP.NET Core</td><td>yes</td></tr><tr><td>Uno Platform (<code dir="auto">Uno.Extensions.Hosting</code>)</td><td>yes: its host is a generic host, so handlers run once the host is started (<code dir="auto">NavigateAsync&#x3C;TShell>()</code> starts it, <code dir="auto">ConfigureDovetail()</code> doesn’t)</td></tr><tr><td>.NET MAUI</td><td>no</td></tr><tr><td>Blazor WebAssembly</td><td>no</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic host: workers</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ASP.NET Core</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Uno Platform (<code dir="auto">Uno.Extensions.Hosting</code>)</td>
+<td>yes: its host is a generic host, so handlers run once the host is started (<code dir="auto">NavigateAsync&#x3C;TShell>()</code> starts it, <code dir="auto">ConfigureDovetail()</code> doesn’t)</td>
+</tr>
+<tr>
+<td>.NET MAUI</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Blazor WebAssembly</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
 <p>A .NET MAUI or Blazor WebAssembly project gets none even when <code dir="auto">Microsoft.Extensions.Hosting</code> ends up among its references
 (another package brought it along, say): methods that compile but never run their handlers would be worse than methods that
 don’t exist, so calling one is a compile error.</p>

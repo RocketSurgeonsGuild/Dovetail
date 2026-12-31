@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ZeroAlloc | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/zeroalloc/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="ZeroAlloc"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/zeroalloc/"/><meta property="og:locale" content="en"/><meta property="og:description" content="ZeroAlloc.Mediator and ZeroAlloc.Validation register themselves through joints Dovetail writes into every project that runs their source generators, and [Validate] configuration types are validated with ZeroAlloc.Validation.Options. Trimming and Native AOT safe."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="ZeroAlloc.Mediator and ZeroAlloc.Validation register themselves through joints Dovetail writes into every project that runs their source generators, and [Validate] configuration types are validated with ZeroAlloc.Validation.Options. Trimming and Native AOT safe."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>ZeroAlloc | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/zeroalloc/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="ZeroAlloc"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/zeroalloc/"/><meta property="og:locale" content="en"/><meta property="og:description" content="ZeroAlloc.Mediator and ZeroAlloc.Validation register themselves through joints Dovetail writes into every project that runs their source generators, and [Validate] configuration types are validated with ZeroAlloc.Validation.Options. Trimming and Native AOT safe."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="ZeroAlloc.Mediator and ZeroAlloc.Validation register themselves through joints Dovetail writes into every project that runs their source generators, and [Validate] configuration types are validated with ZeroAlloc.Validation.Options. Trimming and Native AOT safe."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -68,32 +68,32 @@ handlers and validators. A package can’t call a method that only exists in the
 <div class="sl-heading-wrapper level-h2"><h2 id="turning-it-on">Turning it on</h2><a class="sl-anchor-link" href="#turning-it-on"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Turning it on”</span></a></div>
 <p>Reference the ZeroAlloc packages as their documentation says. There is nothing to call and no Dovetail package to add:
 <code dir="auto">Joinery.Dovetail</code> sees which ZeroAlloc generators the project runs and writes the matching joints when it builds.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>The project runs</th><th>Joint</th><th>It calls</th></tr></thead><tbody><tr><td><code dir="auto">ZeroAlloc.Mediator.Generator</code></td><td><code dir="auto">DovetailZeroAllocMediatorJoint</code></td><td><code dir="auto">services.AddMediator()</code> and the bridges</td></tr><tr><td><code dir="auto">ZeroAlloc.Validation.Inject</code></td><td><code dir="auto">DovetailZeroAllocValidatorsJoint</code></td><td><code dir="auto">services.AddZeroAllocValidators()</code></td></tr><tr><td><code dir="auto">ZeroAlloc.Validation.AspNetCore</code>’s generator, with a direct reference to that package</td><td><code dir="auto">DovetailZeroAllocAspNetCoreValidationJoint</code></td><td><code dir="auto">services.AddZeroAllocAspNetCoreValidation()</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>The project runs</th>
+<th>Joint</th>
+<th>It calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ZeroAlloc.Mediator.Generator</code></td>
+<td><code dir="auto">DovetailZeroAllocMediatorJoint</code></td>
+<td><code dir="auto">services.AddMediator()</code> and the bridges</td>
+</tr>
+<tr>
+<td><code dir="auto">ZeroAlloc.Validation.Inject</code></td>
+<td><code dir="auto">DovetailZeroAllocValidatorsJoint</code></td>
+<td><code dir="auto">services.AddZeroAllocValidators()</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ZeroAlloc.Validation.AspNetCore</code>’s generator, with a direct reference to that package</td>
+<td><code dir="auto">DovetailZeroAllocAspNetCoreValidationJoint</code></td>
+<td><code dir="auto">services.AddZeroAllocAspNetCoreValidation()</code></td>
+</tr>
+</tbody>
+</table>
 <p>The generator is what turns a joint on, not the runtime package: <code dir="auto">ZeroAlloc.Mediator</code> on its own has no <code dir="auto">AddMediator()</code>.</p>
 <p>Every project that runs a generator gets its joint, libraries included. ZeroAlloc registers handlers and validators one
 assembly at a time, so a library’s joint registers the library’s own, and it is exported to the applications that reference
@@ -101,32 +101,32 @@ the library like any other joint. The application only calls <code dir="auto">Co
 <div class="sl-heading-wrapper level-h3"><h3 id="mediator-bridges">Mediator bridges</h3><a class="sl-anchor-link" href="#mediator-bridges"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Mediator bridges”</span></a></div>
 <p>The mediator joint turns on each ZeroAlloc.Mediator bridge package the project references, by calling its <code dir="auto">With...()</code> method
 on the builder <code dir="auto">AddMediator()</code> returns:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Package</th><th>Call</th></tr></thead><tbody><tr><td><code dir="auto">ZeroAlloc.Mediator.Validation</code></td><td><code dir="auto">WithValidation()</code></td></tr><tr><td><code dir="auto">ZeroAlloc.Mediator.Cache</code></td><td><code dir="auto">WithCache()</code></td></tr><tr><td><code dir="auto">ZeroAlloc.Mediator.Resilience</code></td><td><code dir="auto">WithResilience()</code></td></tr><tr><td><code dir="auto">ZeroAlloc.Mediator.Telemetry</code></td><td><code dir="auto">WithTelemetry()</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ZeroAlloc.Mediator.Validation</code></td>
+<td><code dir="auto">WithValidation()</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ZeroAlloc.Mediator.Cache</code></td>
+<td><code dir="auto">WithCache()</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ZeroAlloc.Mediator.Resilience</code></td>
+<td><code dir="auto">WithResilience()</code></td>
+</tr>
+<tr>
+<td><code dir="auto">ZeroAlloc.Mediator.Telemetry</code></td>
+<td><code dir="auto">WithTelemetry()</code></td>
+</tr>
+</tbody>
+</table>
 <p><code dir="auto">ZeroAlloc.Mediator.Authorization</code> is left out: <code dir="auto">WithAuthorization(...)</code> takes the application’s policies, so call it from a
 joint of your own.</p>
 <p>With <code dir="auto">ZeroAlloc.Mediator.Validation</code> and <code dir="auto">ZeroAlloc.Validation.Inject</code> in the project that has the handlers, a request is

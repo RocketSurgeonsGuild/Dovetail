@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Configuration Files | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/configuration-files/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Configuration Files"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/configuration-files/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How the Dovetail SDK renames, packs, copies, embeds and loads a library's appsettings files in JSON, YAML or TOML."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How the Dovetail SDK renames, packs, copies, embeds and loads a library's appsettings files in JSON, YAML or TOML."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Configuration Files | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/configuration-files/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Configuration Files"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/configuration-files/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How the Dovetail SDK renames, packs, copies, embeds and loads a library's appsettings files in JSON, YAML or TOML."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How the Dovetail SDK renames, packs, copies, embeds and loads a library's appsettings files in JSON, YAML or TOML."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -108,32 +108,32 @@ them: a MAUI app always reads its embedded copies, and a browser (WebAssembly) h
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="naming-the-source-files">Naming the source files</h3><a class="sl-anchor-link" href="#naming-the-source-files"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Naming the source files”</span></a></div>
 <p>A library’s configuration files can be written under either of two names, and both end up in the same place:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Source file</th><th>Copied, packed and embedded as</th><th>Included when</th></tr></thead><tbody><tr><td><code dir="auto">appsettings.{ext}</code>, <code dir="auto">appsettings.{Environment}.{ext}</code></td><td><code dir="auto">MyLibrary.{ext}</code>, <code dir="auto">MyLibrary.{Environment}.{ext}</code></td><td><code dir="auto">appsettings.{ext}</code> exists</td></tr><tr><td><code dir="auto">MyLibrary.{ext}</code>, <code dir="auto">MyLibrary.{Environment}.{ext}</code></td><td>the same name</td><td><code dir="auto">MyLibrary.{ext}</code> exists</td></tr><tr><td><code dir="auto">appsettings.local.{ext}</code> or <code dir="auto">MyLibrary.local.{ext}</code></td><td><code dir="auto">MyLibrary.local.{ext}</code>, never packed</td><td>as above</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Source file</th>
+<th>Copied, packed and embedded as</th>
+<th>Included when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">appsettings.{ext}</code>, <code dir="auto">appsettings.{Environment}.{ext}</code></td>
+<td><code dir="auto">MyLibrary.{ext}</code>, <code dir="auto">MyLibrary.{Environment}.{ext}</code></td>
+<td><code dir="auto">appsettings.{ext}</code> exists</td>
+</tr>
+<tr>
+<td><code dir="auto">MyLibrary.{ext}</code>, <code dir="auto">MyLibrary.{Environment}.{ext}</code></td>
+<td>the same name</td>
+<td><code dir="auto">MyLibrary.{ext}</code> exists</td>
+</tr>
+<tr>
+<td><code dir="auto">appsettings.local.{ext}</code> or <code dir="auto">MyLibrary.local.{ext}</code></td>
+<td><code dir="auto">MyLibrary.local.{ext}</code>, never packed</td>
+<td>as above</td>
+</tr>
+</tbody>
+</table>
 <p><code dir="auto">MyLibrary</code> is the assembly name, as above: in a <code dir="auto">lib.csproj</code> whose <code dir="auto">AssemblyName</code> is <code dir="auto">Contoso.Library</code>, <code dir="auto">Contoso.Library.yaml</code>
 is configuration and <code dir="auto">lib.yaml</code> is an ordinary file, because nothing would load a <code dir="auto">lib.yaml</code>. A file-based app’s <code dir="auto">Build.yaml</code>, next
 to <code dir="auto">Build.cs</code>, is included the same way. Files named after the assembly are treated exactly like the <code dir="auto">appsettings</code> ones: copied
@@ -151,56 +151,56 @@ coexist, as do <code dir="auto">appsettings.yaml</code> and <code dir="auto">MyL
 <code dir="auto">DovetailEnableJsonConfiguration</code> or <code dir="auto">DovetailEnableTomlConfiguration</code> chooses another. Hosts with no file system
 (MAUI, Uno) read copies embedded in the assembly: <code dir="auto">DovetailEmbedConfiguration</code>.</li>
 </ul>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Property</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code dir="auto">DovetailEnableConfiguration</code></td><td><code dir="auto">false</code></td><td>Turns the pipeline on. Existing consumers see no change until it or a format flag is set.</td></tr><tr><td><code dir="auto">DovetailEnableYamlConfiguration</code></td><td><code dir="auto">true</code> when no other format is set</td><td>Adds the YAML provider. Setting it to <code dir="auto">true</code> also enables the pipeline.</td></tr><tr><td><code dir="auto">DovetailEnableJsonConfiguration</code></td><td><code dir="auto">false</code></td><td>Adds the JSON provider. Setting it to <code dir="auto">true</code> also enables the pipeline, replacing the YAML default.</td></tr><tr><td><code dir="auto">DovetailEnableTomlConfiguration</code></td><td><code dir="auto">false</code></td><td>Adds the TOML provider. Setting it to <code dir="auto">true</code> also enables the pipeline, replacing the YAML default.</td></tr><tr><td><code dir="auto">DovetailPackConfiguration</code></td><td><code dir="auto">true</code>, <code dir="auto">false</code> if not packable</td><td>Packs the library’s configuration files into the package.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">DovetailEnableConfiguration</code></td>
+<td><code dir="auto">false</code></td>
+<td>Turns the pipeline on. Existing consumers see no change until it or a format flag is set.</td>
+</tr>
+<tr>
+<td><code dir="auto">DovetailEnableYamlConfiguration</code></td>
+<td><code dir="auto">true</code> when no other format is set</td>
+<td>Adds the YAML provider. Setting it to <code dir="auto">true</code> also enables the pipeline.</td>
+</tr>
+<tr>
+<td><code dir="auto">DovetailEnableJsonConfiguration</code></td>
+<td><code dir="auto">false</code></td>
+<td>Adds the JSON provider. Setting it to <code dir="auto">true</code> also enables the pipeline, replacing the YAML default.</td>
+</tr>
+<tr>
+<td><code dir="auto">DovetailEnableTomlConfiguration</code></td>
+<td><code dir="auto">false</code></td>
+<td>Adds the TOML provider. Setting it to <code dir="auto">true</code> also enables the pipeline, replacing the YAML default.</td>
+</tr>
+<tr>
+<td><code dir="auto">DovetailPackConfiguration</code></td>
+<td><code dir="auto">true</code>, <code dir="auto">false</code> if not packable</td>
+<td>Packs the library’s configuration files into the package.</td>
+</tr>
+</tbody>
+</table>
 <div class="sl-heading-wrapper level-h2"><h2 id="diagnostics">Diagnostics</h2><a class="sl-anchor-link" href="#diagnostics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Diagnostics”</span></a></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Id</th><th>Severity</th><th>Meaning</th></tr></thead><tbody><tr><td><code dir="auto">DT0019</code></td><td>Error</td><td>A project has both <code dir="auto">appsettings{suffix}.{ext}</code> and <code dir="auto">{AssemblyName}{suffix}.{ext}</code>, which land on the same file. Reported by the build; keep one.</td></tr></tbody></table></div><footer class="sl-flex" data-astro-cid-3xw26dxv><div class="meta sl-flex" data-astro-cid-3xw26dxv></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-5rmeaiz3><a href="/Dovetail/concepts/" rel="prev" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-5rmeaiz3>Previous<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>Concepts</span></span></a><a href="/Dovetail/concepts/configuration-with-optionary/" rel="next" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-5rmeaiz3>Next<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>Configuration with Optionary</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Severity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">DT0019</code></td>
+<td>Error</td>
+<td>A project has both <code dir="auto">appsettings{suffix}.{ext}</code> and <code dir="auto">{AssemblyName}{suffix}.{ext}</code>, which land on the same file. Reported by the build; keep one.</td>
+</tr>
+</tbody>
+</table></div><footer class="sl-flex" data-astro-cid-3xw26dxv><div class="meta sl-flex" data-astro-cid-3xw26dxv></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-5rmeaiz3><a href="/Dovetail/concepts/" rel="prev" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-5rmeaiz3>Previous<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>Concepts</span></span></a><a href="/Dovetail/concepts/configuration-with-optionary/" rel="next" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-5rmeaiz3>Next<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>Configuration with Optionary</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Shipping Templates | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/guides/shipping-templates/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Shipping Templates"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/guides/shipping-templates/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Ship C# source from your package as templates that Dovetail writes into only the projects that should get it, by host model, referenced assemblies and direct reference."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Ship C# source from your package as templates that Dovetail writes into only the projects that should get it, by host model, referenced assemblies and direct reference."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Shipping Templates | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/guides/shipping-templates/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Shipping Templates"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/guides/shipping-templates/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Ship C# source from your package as templates that Dovetail writes into only the projects that should get it, by host model, referenced assemblies and direct reference."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Ship C# source from your package as templates that Dovetail writes into only the projects that should get it, by host model, referenced assemblies and direct reference."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -73,48 +73,48 @@ themselves.</p>
 <p>Pack both files, under <code dir="auto">build/</code> (imported by NuGet into projects that reference the package directly) or <code dir="auto">buildTransitive/</code>
 (imported into every project that gets it, which is what a package reached through other packages needs):
 <code dir="auto">&#x3C;None Include="build/*.*" Pack="true" PackagePath="buildTransitive" /></code>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Metadata</th><th>Meaning</th></tr></thead><tbody><tr><td><code dir="auto">Include</code></td><td>The template’s name. It must be unique across packages, and names the generated file, <code dir="auto">DovetailTemplate.&#x3C;name>.g.cs</code> in <code dir="auto">obj/</code>.</td></tr><tr><td><code dir="auto">File</code></td><td>Required. The full path of the template.</td></tr><tr><td><code dir="auto">Package</code></td><td>The id of the package that ships the template. It is only emitted into a project that references it: the package’s assembly (named after the package) is among the resolved references.</td></tr><tr><td><code dir="auto">DirectReferenceOnly</code></td><td><code dir="auto">true</code> limits the template to projects with a direct reference to <code dir="auto">Package</code>. Requires <code dir="auto">Package</code>.</td></tr><tr><td><code dir="auto">References</code></td><td>Semicolon-separated assembly names (file names without extension). Every one must be among the project’s resolved references.</td></tr><tr><td><code dir="auto">Hosts</code></td><td>Semicolon-separated host names. At least one must be declared by the project: the host model that <code dir="auto">Joinery.Dovetail.Sdk</code> detects (<code dir="auto">HostApplication</code>, <code dir="auto">WebApplication</code>, <code dir="auto">WebAssembly</code>, <code dir="auto">Maui</code> or <code dir="auto">Uno</code>).</td></tr><tr><td><code dir="auto">HostName</code>, <code dir="auto">HostType</code></td><td>When <code dir="auto">HostType</code> is set, they replace their tokens like any other metadata, so one template can be declared once per host model under different names. <code dir="auto">HostName</code> alone replaces nothing.</td></tr><tr><td><code dir="auto">OutputPrefix</code></td><td>The generated file is <code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code>; the default prefix is <code dir="auto">DovetailTemplate</code>.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Metadata</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Include</code></td>
+<td>The template’s name. It must be unique across packages, and names the generated file, <code dir="auto">DovetailTemplate.&#x3C;name>.g.cs</code> in <code dir="auto">obj/</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">File</code></td>
+<td>Required. The full path of the template.</td>
+</tr>
+<tr>
+<td><code dir="auto">Package</code></td>
+<td>The id of the package that ships the template. It is only emitted into a project that references it: the package’s assembly (named after the package) is among the resolved references.</td>
+</tr>
+<tr>
+<td><code dir="auto">DirectReferenceOnly</code></td>
+<td><code dir="auto">true</code> limits the template to projects with a direct reference to <code dir="auto">Package</code>. Requires <code dir="auto">Package</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">References</code></td>
+<td>Semicolon-separated assembly names (file names without extension). Every one must be among the project’s resolved references.</td>
+</tr>
+<tr>
+<td><code dir="auto">Hosts</code></td>
+<td>Semicolon-separated host names. At least one must be declared by the project: the host model that <code dir="auto">Joinery.Dovetail.Sdk</code> detects (<code dir="auto">HostApplication</code>, <code dir="auto">WebApplication</code>, <code dir="auto">WebAssembly</code>, <code dir="auto">Maui</code> or <code dir="auto">Uno</code>).</td>
+</tr>
+<tr>
+<td><code dir="auto">HostName</code>, <code dir="auto">HostType</code></td>
+<td>When <code dir="auto">HostType</code> is set, they replace their tokens like any other metadata, so one template can be declared once per host model under different names. <code dir="auto">HostName</code> alone replaces nothing.</td>
+</tr>
+<tr>
+<td><code dir="auto">OutputPrefix</code></td>
+<td>The generated file is <code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code>; the default prefix is <code dir="auto">DovetailTemplate</code>.</td>
+</tr>
+</tbody>
+</table>
 <p>Every gate you set has to pass. A project that doesn’t run the Dovetail source generator gets no templates. The
 <a href="../../reference/dovetail-template/"><code dir="auto">DovetailTemplate</code> reference</a> lists the defaults, the errors and the generated file names.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="direct-references-only">Direct references only</h2><a class="sl-anchor-link" href="#direct-references-only"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Direct references only”</span></a></div>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Defining Dovetails | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/defining-joints/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Defining Dovetails"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/defining-joints/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How to create and register your own joints, including ordering and host type filtering."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How to create and register your own joints, including ordering and host type filtering."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Defining Dovetails | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/defining-joints/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Defining Dovetails"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/defining-joints/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How to create and register your own joints, including ordering and host type filtering."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How to create and register your own joints, including ordering and host type filtering."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -73,42 +73,42 @@ generates the interface, the delegates and the <code dir="auto">Apply</code> and
 <div class="sl-heading-wrapper level-h3"><h3 id="what-register-takes">What <code dir="auto">Register</code> takes</h3><a class="sl-anchor-link" href="#what-register-takes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What Register takes”</span></a></div>
 <p>The build generates each joint interface from its <a href="../../reference/dovetail-joint/"><code dir="auto">&#x3C;DovetailJoint></code></a> declaration, so what <code dir="auto">Register</code> takes
 depends on the kind: the context first, then whatever the kind hands over.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Kind</th><th>Interface</th><th><code dir="auto">Register</code></th></tr></thead><tbody><tr><td>Setup</td><td><code dir="auto">ISetupJoint</code></td><td><code dir="auto">Register(IDovetailContext context)</code></td></tr><tr><td>Service</td><td><code dir="auto">IServiceJoint</code></td><td><code dir="auto">Register(IDovetailContext context, IServiceCollection services)</code></td></tr><tr><td>Configuration</td><td><code dir="auto">IConfigurationJoint</code></td><td><code dir="auto">Register(IDovetailContext context, IConfigurationBuilder builder)</code></td></tr><tr><td>Logging</td><td><code dir="auto">ILoggingJoint</code></td><td><code dir="auto">Register(IDovetailContext context, ILoggingBuilder builder)</code></td></tr><tr><td>Host created</td><td><code dir="auto">IHostCreatedJoint&#x3C;THost></code></td><td><code dir="auto">Register(IDovetailContext context, THost host)</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Interface</th>
+<th><code dir="auto">Register</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td><code dir="auto">ISetupJoint</code></td>
+<td><code dir="auto">Register(IDovetailContext context)</code></td>
+</tr>
+<tr>
+<td>Service</td>
+<td><code dir="auto">IServiceJoint</code></td>
+<td><code dir="auto">Register(IDovetailContext context, IServiceCollection services)</code></td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td><code dir="auto">IConfigurationJoint</code></td>
+<td><code dir="auto">Register(IDovetailContext context, IConfigurationBuilder builder)</code></td>
+</tr>
+<tr>
+<td>Logging</td>
+<td><code dir="auto">ILoggingJoint</code></td>
+<td><code dir="auto">Register(IDovetailContext context, ILoggingBuilder builder)</code></td>
+</tr>
+<tr>
+<td>Host created</td>
+<td><code dir="auto">IHostCreatedJoint&#x3C;THost></code></td>
+<td><code dir="auto">Register(IDovetailContext context, THost host)</code></td>
+</tr>
+</tbody>
+</table>
 <p>Every kind has an async twin, such as <code dir="auto">IServiceAsyncJoint</code>, whose <code dir="auto">Register</code> returns a <code dir="auto">ValueTask</code> and takes a trailing
 <code dir="auto">CancellationToken cancellationToken = default</code>.</p>
 <p>None of Dovetail’s own kinds hands over an <code dir="auto">IConfiguration</code>. A joint that needs the configuration reads <code dir="auto">context.Configuration</code>. A kind that
@@ -163,27 +163,27 @@ with a predefined starting date and time.</p>
 <code dir="auto">[DovetailHostType(DovetailHostType.Live)]</code>. It is also the only way to declare <code dir="auto">Undefined</code> explicitly.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="which-attributes-are-honoured-where">Which attributes are honoured where</h3><a class="sl-anchor-link" href="#which-attributes-are-honoured-where"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Which attributes are honoured where”</span></a></div>
 <p>A joint reaches a context by one of two paths, and both honour all three attributes the same way:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Path</th><th><code dir="auto">[LiveJoint]</code> / <code dir="auto">[UnitTestJoint]</code></th><th><code dir="auto">[DovetailHostType]</code></th></tr></thead><tbody><tr><td>Runtime reflection: <code dir="auto">DovetailContextBuilder.AppendJoint(...)</code> / <code dir="auto">PrependJoint(...)</code> with a joint instance or <code dir="auto">AppendJoint&#x3C;T>()</code></td><td>Honoured</td><td>Honoured</td></tr><tr><td>Generated metadata: the joints marked <code dir="auto">[DovetailExport]</code>, which the source generator lists in the generated <code dir="auto">Exports</code> class at build</td><td>Honoured</td><td>Honoured</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th><code dir="auto">[LiveJoint]</code> / <code dir="auto">[UnitTestJoint]</code></th>
+<th><code dir="auto">[DovetailHostType]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime reflection: <code dir="auto">DovetailContextBuilder.AppendJoint(...)</code> / <code dir="auto">PrependJoint(...)</code> with a joint instance or <code dir="auto">AppendJoint&#x3C;T>()</code></td>
+<td>Honoured</td>
+<td>Honoured</td>
+</tr>
+<tr>
+<td>Generated metadata: the joints marked <code dir="auto">[DovetailExport]</code>, which the source generator lists in the generated <code dir="auto">Exports</code> class at build</td>
+<td>Honoured</td>
+<td>Honoured</td>
+</tr>
+</tbody>
+</table>
 <p>On both paths:</p>
 <ul>
 <li><code dir="auto">[LiveJoint]</code> and <code dir="auto">[UnitTestJoint]</code> are read before <code dir="auto">[DovetailHostType]</code>, so <code dir="auto">[LiveJoint]</code> wins over a <code dir="auto">[DovetailHostType]</code> on the same joint.

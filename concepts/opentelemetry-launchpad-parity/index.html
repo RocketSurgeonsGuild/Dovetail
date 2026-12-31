@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>OpenTelemetry parity with LaunchPad.Telemetry | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/opentelemetry-launchpad-parity/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="OpenTelemetry parity with LaunchPad.Telemetry"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/opentelemetry-launchpad-parity/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Which Dovetail OpenTelemetry joint replaces each LaunchPad.Telemetry convention, how logs reach the logging provider, what the SDK's default resource already contains, and the evidence for each."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Which Dovetail OpenTelemetry joint replaces each LaunchPad.Telemetry convention, how logs reach the logging provider, what the SDK's default resource already contains, and the evidence for each."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>OpenTelemetry parity with LaunchPad.Telemetry | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/concepts/opentelemetry-launchpad-parity/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="OpenTelemetry parity with LaunchPad.Telemetry"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/concepts/opentelemetry-launchpad-parity/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Which Dovetail OpenTelemetry joint replaces each LaunchPad.Telemetry convention, how logs reach the logging provider, what the SDK's default resource already contains, and the evidence for each."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Which Dovetail OpenTelemetry joint replaces each LaunchPad.Telemetry convention, how logs reach the logging provider, what the SDK's default resource already contains, and the evidence for each."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -69,66 +69,66 @@ client, runtime and process metrics). Dovetail’s package ships no instrumentat
 own in <code dir="auto">LaunchPad.Hosting</code>
 (<a href="https://github.com/RocketSurgeonsGuild/LaunchPad/issues/3061">LaunchPad#3061</a>).</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="the-six-abstractions">The six abstractions</h2><a class="sl-anchor-link" href="#the-six-abstractions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The six abstractions”</span></a></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>LaunchPad.Telemetry</th><th>Dovetail</th><th>Registered with</th><th>Shown by</th></tr></thead><tbody><tr><td><code dir="auto">IOpenTelemetryConvention</code>, <code dir="auto">OpenTelemetryConvention</code></td><td><code dir="auto">IOpenTelemetryJoint</code>, <code dir="auto">OpenTelemetryJointDelegate</code> (<code dir="auto">IOpenTelemetryBuilder</code>)</td><td><code dir="auto">ConfigureOpenTelemetry</code></td><td><code dir="auto">Base_Joint_Configures_Services_And_Every_Signal</code></td></tr><tr><td><code dir="auto">IOpenTelemetryAsyncConvention</code>, <code dir="auto">OpenTelemetryAsyncConvention</code></td><td><code dir="auto">IOpenTelemetryAsyncJoint</code>, <code dir="auto">OpenTelemetryAsyncJointDelegate</code> (generated)</td><td><code dir="auto">ConfigureOpenTelemetry</code> with an async delegate</td><td><code dir="auto">Async_Delegate_Is_Awaited_With_The_Cancellation_Token_Given_To_ConfigureDovetail</code>, <code dir="auto">Exported_Async_Joint_Is_Discovered_And_Awaited</code></td></tr><tr><td><code dir="auto">IOpenTelemetryLoggingConvention</code>, <code dir="auto">OpenTelemetryLoggingConvention</code></td><td><code dir="auto">ILoggerProviderBuilderJoint</code>, <code dir="auto">LoggerProviderJointDelegate</code> (<code dir="auto">LoggerProviderBuilder</code>)</td><td><code dir="auto">ConfigureLoggerProvider</code></td><td><code dir="auto">Exported_Logger_Joint_Is_Discovered_And_Applied</code>, <code dir="auto">Logs_Are_Exported_Through_The_Logging_Provider</code></td></tr><tr><td><code dir="auto">IOpenTelemetryMetricsConvention</code>, <code dir="auto">OpenTelemetryMetricsConvention</code></td><td><code dir="auto">IMeterProviderBuilderJoint</code>, <code dir="auto">MeterProviderJointDelegate</code> (<code dir="auto">MeterProviderBuilder</code>)</td><td><code dir="auto">ConfigureMeterProvider</code></td><td><code dir="auto">Exported_Meter_Joint_Is_Discovered_And_Applied</code></td></tr><tr><td><code dir="auto">IOpenTelemetryResourceConvention</code>, <code dir="auto">OpenTelemetryResourceConvention</code></td><td><code dir="auto">IResourceBuilderJoint</code>, <code dir="auto">ResourceBuilderJointDelegate</code> (<code dir="auto">ResourceBuilder</code>)</td><td><code dir="auto">ConfigureResourceBuilder</code></td><td><code dir="auto">Exported_Resource_Joint_Is_Discovered_And_Applied_To_Every_Provider</code></td></tr><tr><td><code dir="auto">IOpenTelemetryTracingConvention</code>, <code dir="auto">OpenTelemetryTracingConvention</code></td><td><code dir="auto">ITracerProviderJoint</code>, <code dir="auto">TracerProviderJointDelegate</code> (<code dir="auto">TracerProviderBuilder</code>)</td><td><code dir="auto">ConfigureTracerProvider</code></td><td><code dir="auto">DovetailExport_Annotated_TracerJoint_Is_Auto_Discovered_Without_Manual_Configure</code></td></tr><tr><td><code dir="auto">TelemetryConvention</code> (applies the conventions, adds the logger)</td><td><code dir="auto">DovetailOpenTelemetryJoint</code> and its siblings, emitted by <code dir="auto">Joinery.Dovetail.Hosting</code></td><td>nothing: emitted into the application</td><td><code dir="auto">Starting_The_Host_Starts_Traces_And_Metrics_With_The_Resource</code>, <code dir="auto">Starting_The_Web_Application_Starts_Every_Signal_With_The_Resource</code></td></tr><tr><td><code dir="auto">DefaultTelemetryConvention</code> (resource defaults)</td><td>nothing: the SDK’s default resource</td><td>nothing</td><td><a href="#resource-defaults">Resource defaults</a></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>LaunchPad.Telemetry</th>
+<th>Dovetail</th>
+<th>Registered with</th>
+<th>Shown by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">IOpenTelemetryConvention</code>, <code dir="auto">OpenTelemetryConvention</code></td>
+<td><code dir="auto">IOpenTelemetryJoint</code>, <code dir="auto">OpenTelemetryJointDelegate</code> (<code dir="auto">IOpenTelemetryBuilder</code>)</td>
+<td><code dir="auto">ConfigureOpenTelemetry</code></td>
+<td><code dir="auto">Base_Joint_Configures_Services_And_Every_Signal</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IOpenTelemetryAsyncConvention</code>, <code dir="auto">OpenTelemetryAsyncConvention</code></td>
+<td><code dir="auto">IOpenTelemetryAsyncJoint</code>, <code dir="auto">OpenTelemetryAsyncJointDelegate</code> (generated)</td>
+<td><code dir="auto">ConfigureOpenTelemetry</code> with an async delegate</td>
+<td><code dir="auto">Async_Delegate_Is_Awaited_With_The_Cancellation_Token_Given_To_ConfigureDovetail</code>, <code dir="auto">Exported_Async_Joint_Is_Discovered_And_Awaited</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IOpenTelemetryLoggingConvention</code>, <code dir="auto">OpenTelemetryLoggingConvention</code></td>
+<td><code dir="auto">ILoggerProviderBuilderJoint</code>, <code dir="auto">LoggerProviderJointDelegate</code> (<code dir="auto">LoggerProviderBuilder</code>)</td>
+<td><code dir="auto">ConfigureLoggerProvider</code></td>
+<td><code dir="auto">Exported_Logger_Joint_Is_Discovered_And_Applied</code>, <code dir="auto">Logs_Are_Exported_Through_The_Logging_Provider</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IOpenTelemetryMetricsConvention</code>, <code dir="auto">OpenTelemetryMetricsConvention</code></td>
+<td><code dir="auto">IMeterProviderBuilderJoint</code>, <code dir="auto">MeterProviderJointDelegate</code> (<code dir="auto">MeterProviderBuilder</code>)</td>
+<td><code dir="auto">ConfigureMeterProvider</code></td>
+<td><code dir="auto">Exported_Meter_Joint_Is_Discovered_And_Applied</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IOpenTelemetryResourceConvention</code>, <code dir="auto">OpenTelemetryResourceConvention</code></td>
+<td><code dir="auto">IResourceBuilderJoint</code>, <code dir="auto">ResourceBuilderJointDelegate</code> (<code dir="auto">ResourceBuilder</code>)</td>
+<td><code dir="auto">ConfigureResourceBuilder</code></td>
+<td><code dir="auto">Exported_Resource_Joint_Is_Discovered_And_Applied_To_Every_Provider</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IOpenTelemetryTracingConvention</code>, <code dir="auto">OpenTelemetryTracingConvention</code></td>
+<td><code dir="auto">ITracerProviderJoint</code>, <code dir="auto">TracerProviderJointDelegate</code> (<code dir="auto">TracerProviderBuilder</code>)</td>
+<td><code dir="auto">ConfigureTracerProvider</code></td>
+<td><code dir="auto">DovetailExport_Annotated_TracerJoint_Is_Auto_Discovered_Without_Manual_Configure</code></td>
+</tr>
+<tr>
+<td><code dir="auto">TelemetryConvention</code> (applies the conventions, adds the logger)</td>
+<td><code dir="auto">DovetailOpenTelemetryJoint</code> and its siblings, emitted by <code dir="auto">Joinery.Dovetail.Hosting</code></td>
+<td>nothing: emitted into the application</td>
+<td><code dir="auto">Starting_The_Host_Starts_Traces_And_Metrics_With_The_Resource</code>, <code dir="auto">Starting_The_Web_Application_Starts_Every_Signal_With_The_Resource</code></td>
+</tr>
+<tr>
+<td><code dir="auto">DefaultTelemetryConvention</code> (resource defaults)</td>
+<td>nothing: the SDK’s default resource</td>
+<td>nothing</td>
+<td><a href="#resource-defaults">Resource defaults</a></td>
+</tr>
+</tbody>
+</table>
 <p>How the shape differs, none of it a capability:</p>
 <ul>
 <li>A joint receives the <code dir="auto">IDovetailContext</code> where a convention received the context and an <code dir="auto">IConfiguration</code>. The configuration is
@@ -173,26 +173,26 @@ resource joint produces exactly the same attributes on every provider.</li>
 <p>To name the service, set <code dir="auto">OTEL_SERVICE_NAME</code> or call <code dir="auto">AddService(...)</code> from a resource joint; LaunchPad’s convention only had that
 call commented out.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="hosts">Hosts</h2><a class="sl-anchor-link" href="#hosts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hosts”</span></a></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Host</th><th>Shown by</th></tr></thead><tbody><tr><td>Generic host</td><td><code dir="auto">OpenTelemetryParityTests</code> and <code dir="auto">OpenTelemetryBridgeTests</code> in <code dir="auto">Joinery.Dovetail.OpenTelemetry.Tests</code>, on .NET 10 and 11</td></tr><tr><td>ASP.NET Core</td><td><code dir="auto">OpenTelemetryAspNetCoreTests</code> in <code dir="auto">Joinery.Dovetail.Hosting.AspNetCore.Tests</code>: every signal and the resource once the web host starts, the default resource, and on .NET 11 a request traced without tracer configuration</td></tr><tr><td>Blazor WebAssembly</td><td><code dir="auto">BrowserHostingTests</code> and <code dir="auto">BrowserOpenTelemetryTests</code> in <code dir="auto">Joinery.Dovetail.WebAssembly.Hosting.Tests</code>: traces, metrics and logs exported in a real browser, with the resource on each provider</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Shown by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic host</td>
+<td><code dir="auto">OpenTelemetryParityTests</code> and <code dir="auto">OpenTelemetryBridgeTests</code> in <code dir="auto">Joinery.Dovetail.OpenTelemetry.Tests</code>, on .NET 10 and 11</td>
+</tr>
+<tr>
+<td>ASP.NET Core</td>
+<td><code dir="auto">OpenTelemetryAspNetCoreTests</code> in <code dir="auto">Joinery.Dovetail.Hosting.AspNetCore.Tests</code>: every signal and the resource once the web host starts, the default resource, and on .NET 11 a request traced without tracer configuration</td>
+</tr>
+<tr>
+<td>Blazor WebAssembly</td>
+<td><code dir="auto">BrowserHostingTests</code> and <code dir="auto">BrowserOpenTelemetryTests</code> in <code dir="auto">Joinery.Dovetail.WebAssembly.Hosting.Tests</code>: traces, metrics and logs exported in a real browser, with the resource on each provider</td>
+</tr>
+</tbody>
+</table>
 <p>The browser tests run the sample’s <code dir="auto">net11.0-browser</code> build behind the Blazor Gateway, so they run on .NET 11 only.</p></div><footer class="sl-flex" data-astro-cid-3xw26dxv><div class="meta sl-flex" data-astro-cid-3xw26dxv></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-5rmeaiz3><a href="/Dovetail/concepts/opentelemetry/" rel="prev" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-5rmeaiz3>Previous<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>OpenTelemetry</span></span></a><a href="/Dovetail/concepts/serilog/" rel="next" data-astro-cid-5rmeaiz3><svg data-astro-cid-5rmeaiz3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-pmjwzxtb><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-5rmeaiz3>Next<br data-astro-cid-5rmeaiz3><span class="link-title" data-astro-cid-5rmeaiz3>Serilog</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

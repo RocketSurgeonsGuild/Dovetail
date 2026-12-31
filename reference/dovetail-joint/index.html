@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>DovetailJoint | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-joint/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="DovetailJoint"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-joint/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The DovetailJoint MSBuild item declares a joint kind, a typed extension point, and the build generates its interfaces, delegates, Apply method and DovetailContextBuilder method. Every metadata value, its default, and what it generates."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The DovetailJoint MSBuild item declares a joint kind, a typed extension point, and the build generates its interfaces, delegates, Apply method and DovetailContextBuilder method. Every metadata value, its default, and what it generates."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>DovetailJoint | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-joint/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="DovetailJoint"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-joint/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The DovetailJoint MSBuild item declares a joint kind, a typed extension point, and the build generates its interfaces, delegates, Apply method and DovetailContextBuilder method. Every metadata value, its default, and what it generates."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The DovetailJoint MSBuild item declares a joint kind, a typed extension point, and the build generates its interfaces, delegates, Apply method and DovetailContextBuilder method. Every metadata value, its default, and what it generates."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -97,77 +97,77 @@ to be a valid C# identifier, and it must be unique in the project.</p>
 <p>Metadata is optional unless stated. A name the item does not read is ignored without a warning, so a misspelling falls back to the
 default (<code dir="auto">NMAmespace</code> leaves <code dir="auto">Namespace</code> at its default). Boolean values are compared with <code dir="auto">true</code> ignoring case; any other
 non-empty value counts as false.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Metadata</th><th>Default</th><th>What it changes</th></tr></thead><tbody><tr><td><code dir="auto">Namespace</code></td><td><code dir="auto">$(RootNamespace).Joints</code></td><td>The namespace of every generated type, and so the namespace consumers import. Joints of one package usually share one, as <code dir="auto">Joinery.Dovetail.Joints</code> does.</td></tr><tr><td><code dir="auto">Accessibility</code></td><td><code dir="auto">public</code></td><td><code dir="auto">internal</code> makes every generated type internal. Use it when <code dir="auto">ParameterType</code> is itself internal, as the types a source generator writes into your project are (ConsoleAppFramework’s <code dir="auto">ConsoleApp.ConsoleAppBuilder</code>): a public joint over an internal type is error CS0051. Any other value is written into the generated code as given.</td></tr><tr><td><code dir="auto">ProvideConfiguration</code></td><td>empty (false)</td><td><code dir="auto">true</code> adds an <code dir="auto">IConfiguration configuration</code> parameter to <code dir="auto">Register</code>, after the context. The value passed is <code dir="auto">context.Configuration</code>; <code dir="auto">Apply{Name}</code> takes no configuration parameter.</td></tr><tr><td><code dir="auto">ProvideServices</code></td><td>empty (false)</td><td><code dir="auto">true</code> adds an <code dir="auto">IServiceCollection services</code> parameter to <code dir="auto">Register</code>, after the configuration if there is one. With no <code dir="auto">ParameterType</code> it is also the subject of <code dir="auto">Apply{Name}</code>.</td></tr><tr><td><code dir="auto">ParameterType</code></td><td>empty</td><td>The type of one more <code dir="auto">Register</code> parameter, the last one. It becomes the subject of <code dir="auto">Apply{Name}</code>. Written into the generated code exactly as given; see <a href="#common-mistakes">common mistakes</a>.</td></tr><tr><td><code dir="auto">ParameterName</code></td><td><code dir="auto">parameter</code> when <code dir="auto">ParameterType</code> is set</td><td>The name of that parameter, as it appears in <code dir="auto">Register</code> and in <code dir="auto">Apply{Name}</code>. Ignored without <code dir="auto">ParameterType</code>.</td></tr><tr><td><code dir="auto">BuilderMethodName</code></td><td><code dir="auto">Configure{Name}</code></td><td>The name of the extension method on <code dir="auto">DovetailContextBuilder</code> that registers a delegate. <code dir="auto">Service</code> is declared with <code dir="auto">BuilderMethodName="ConfigureServices"</code>.</td></tr><tr><td><code dir="auto">GenericParameter</code></td><td>empty</td><td>A type parameter name that makes the joint generic: <code dir="auto">I{Name}Joint&#x3C;in T></code>, <code dir="auto">Apply{Name}&#x3C;T></code>, <code dir="auto">Configure{Name}&#x3C;T></code>. <code dir="auto">ParameterType</code> may be this name, and then the parameter is typed <code dir="auto">T</code>.</td></tr><tr><td><code dir="auto">GenericConstraint</code></td><td>empty</td><td>The constraint of that type parameter: <code dir="auto">where T : {GenericConstraint}</code>. Written as given. Ignored without <code dir="auto">GenericParameter</code>.</td></tr><tr><td><code dir="auto">GenericVariance</code></td><td><code dir="auto">in</code> when <code dir="auto">GenericParameter</code> is set</td><td>The variance modifier on the type parameter of the generated interfaces and delegates. Ignored without <code dir="auto">GenericParameter</code>. When <code dir="auto">ParameterType</code> is the type parameter, only <code dir="auto">in</code> compiles; see <a href="#common-mistakes">common mistakes</a>.</td></tr><tr><td><code dir="auto">IsAsync</code></td><td><code dir="auto">true</code></td><td><code dir="auto">false</code> generates only the synchronous joint. No <code dir="auto">I{Name}AsyncJoint</code>, <code dir="auto">{Name}AsyncJointDelegate</code> or async <code dir="auto">Configure{Name}</code> overload, no <code dir="auto">DovetailJointAsync.{Name}.g.cs</code>, and <code dir="auto">Apply{Name}</code> returns <code dir="auto">void</code> instead of <code dir="auto">ValueTask</code>.</td></tr><tr><td><code dir="auto">ReturnFirstArgument</code></td><td>empty (false)</td><td><code dir="auto">true</code> makes <code dir="auto">Apply{Name}</code> return <code dir="auto">ValueTask&#x3C;IDovetailContext></code>, the context after the joints ran. It compiles only for a joint whose subject is the context itself: no <code dir="auto">ParameterType</code> and no <code dir="auto">ProvideServices</code>. With <code dir="auto">IsAsync</code> false the result is discarded.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Metadata</th>
+<th>Default</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Namespace</code></td>
+<td><code dir="auto">$(RootNamespace).Joints</code></td>
+<td>The namespace of every generated type, and so the namespace consumers import. Joints of one package usually share one, as <code dir="auto">Joinery.Dovetail.Joints</code> does.</td>
+</tr>
+<tr>
+<td><code dir="auto">Accessibility</code></td>
+<td><code dir="auto">public</code></td>
+<td><code dir="auto">internal</code> makes every generated type internal. Use it when <code dir="auto">ParameterType</code> is itself internal, as the types a source generator writes into your project are (ConsoleAppFramework’s <code dir="auto">ConsoleApp.ConsoleAppBuilder</code>): a public joint over an internal type is error CS0051. Any other value is written into the generated code as given.</td>
+</tr>
+<tr>
+<td><code dir="auto">ProvideConfiguration</code></td>
+<td>empty (false)</td>
+<td><code dir="auto">true</code> adds an <code dir="auto">IConfiguration configuration</code> parameter to <code dir="auto">Register</code>, after the context. The value passed is <code dir="auto">context.Configuration</code>; <code dir="auto">Apply{Name}</code> takes no configuration parameter.</td>
+</tr>
+<tr>
+<td><code dir="auto">ProvideServices</code></td>
+<td>empty (false)</td>
+<td><code dir="auto">true</code> adds an <code dir="auto">IServiceCollection services</code> parameter to <code dir="auto">Register</code>, after the configuration if there is one. With no <code dir="auto">ParameterType</code> it is also the subject of <code dir="auto">Apply{Name}</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">ParameterType</code></td>
+<td>empty</td>
+<td>The type of one more <code dir="auto">Register</code> parameter, the last one. It becomes the subject of <code dir="auto">Apply{Name}</code>. Written into the generated code exactly as given; see <a href="#common-mistakes">common mistakes</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">ParameterName</code></td>
+<td><code dir="auto">parameter</code> when <code dir="auto">ParameterType</code> is set</td>
+<td>The name of that parameter, as it appears in <code dir="auto">Register</code> and in <code dir="auto">Apply{Name}</code>. Ignored without <code dir="auto">ParameterType</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">BuilderMethodName</code></td>
+<td><code dir="auto">Configure{Name}</code></td>
+<td>The name of the extension method on <code dir="auto">DovetailContextBuilder</code> that registers a delegate. <code dir="auto">Service</code> is declared with <code dir="auto">BuilderMethodName="ConfigureServices"</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">GenericParameter</code></td>
+<td>empty</td>
+<td>A type parameter name that makes the joint generic: <code dir="auto">I{Name}Joint&#x3C;in T></code>, <code dir="auto">Apply{Name}&#x3C;T></code>, <code dir="auto">Configure{Name}&#x3C;T></code>. <code dir="auto">ParameterType</code> may be this name, and then the parameter is typed <code dir="auto">T</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">GenericConstraint</code></td>
+<td>empty</td>
+<td>The constraint of that type parameter: <code dir="auto">where T : {GenericConstraint}</code>. Written as given. Ignored without <code dir="auto">GenericParameter</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">GenericVariance</code></td>
+<td><code dir="auto">in</code> when <code dir="auto">GenericParameter</code> is set</td>
+<td>The variance modifier on the type parameter of the generated interfaces and delegates. Ignored without <code dir="auto">GenericParameter</code>. When <code dir="auto">ParameterType</code> is the type parameter, only <code dir="auto">in</code> compiles; see <a href="#common-mistakes">common mistakes</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">IsAsync</code></td>
+<td><code dir="auto">true</code></td>
+<td><code dir="auto">false</code> generates only the synchronous joint. No <code dir="auto">I{Name}AsyncJoint</code>, <code dir="auto">{Name}AsyncJointDelegate</code> or async <code dir="auto">Configure{Name}</code> overload, no <code dir="auto">DovetailJointAsync.{Name}.g.cs</code>, and <code dir="auto">Apply{Name}</code> returns <code dir="auto">void</code> instead of <code dir="auto">ValueTask</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">ReturnFirstArgument</code></td>
+<td>empty (false)</td>
+<td><code dir="auto">true</code> makes <code dir="auto">Apply{Name}</code> return <code dir="auto">ValueTask&#x3C;IDovetailContext></code>, the context after the joints ran. It compiles only for a joint whose subject is the context itself: no <code dir="auto">ParameterType</code> and no <code dir="auto">ProvideServices</code>. With <code dir="auto">IsAsync</code> false the result is discarded.</td>
+</tr>
+</tbody>
+</table>
 <div class="sl-heading-wrapper level-h3"><h3 id="the-parameter-lists">The parameter lists</h3><a class="sl-anchor-link" href="#the-parameter-lists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The parameter lists”</span></a></div>
 <p><code dir="auto">Register</code> takes, in this order, only the parameters that apply:</p>
 <ol>
@@ -183,59 +183,59 @@ collection (if <code dir="auto">ProvideServices</code> and <code dir="auto">Para
 <div class="sl-heading-wrapper level-h2"><h2 id="what-is-generated">What is generated</h2><a class="sl-anchor-link" href="#what-is-generated"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What is generated”</span></a></div>
 <p>Each joint is written to <code dir="auto">$(IntermediateOutputPath)</code>, which is <code dir="auto">obj/&#x3C;Configuration>/&#x3C;TargetFramework>/</code>, as ordinary <code dir="auto">Compile</code>
 items:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code dir="auto">DovetailJoint.{Name}.g.cs</code></td><td><code dir="auto">I{Name}Joint</code>, its delegate, <code dir="auto">Apply{Name}</code> and the <code dir="auto">Configure{Name}</code> method for the delegate.</td></tr><tr><td><code dir="auto">DovetailJointAsync.{Name}.g.cs</code></td><td><code dir="auto">I{Name}AsyncJoint</code>, its delegate and the <code dir="auto">Configure{Name}</code> method for it. Not written when <code dir="auto">IsAsync</code> is false.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">DovetailJoint.{Name}.g.cs</code></td>
+<td><code dir="auto">I{Name}Joint</code>, its delegate, <code dir="auto">Apply{Name}</code> and the <code dir="auto">Configure{Name}</code> method for the delegate.</td>
+</tr>
+<tr>
+<td><code dir="auto">DovetailJointAsync.{Name}.g.cs</code></td>
+<td><code dir="auto">I{Name}AsyncJoint</code>, its delegate and the <code dir="auto">Configure{Name}</code> method for it. Not written when <code dir="auto">IsAsync</code> is false.</td>
+</tr>
+</tbody>
+</table>
 <p>Everything is declared in <code dir="auto">Namespace</code>:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Type</th><th>What it is</th></tr></thead><tbody><tr><td><code dir="auto">I{Name}Joint</code></td><td>The interface a contributor implements: <code dir="auto">void Register(...)</code>. Mark the class <code dir="auto">[DovetailExport]</code> so it is discovered; see <a href="../../concepts/defining-joints/">Defining Dovetails</a>.</td></tr><tr><td><code dir="auto">{Name}JointDelegate</code></td><td>A delegate with the same parameters, for registering a lambda.</td></tr><tr><td><code dir="auto">I{Name}AsyncJoint</code></td><td>The async twin: <code dir="auto">ValueTask Register(..., CancellationToken cancellationToken = default)</code>.</td></tr><tr><td><code dir="auto">{Name}AsyncJointDelegate</code></td><td>The async delegate.</td></tr><tr><td><code dir="auto">{Name}JointExtensions</code></td><td>A static partial class holding <code dir="auto">Apply{Name}</code>, which runs every registered <code dir="auto">I{Name}Joint</code> and <code dir="auto">I{Name}AsyncJoint</code> through the executor.</td></tr><tr><td><code dir="auto">{Name}HostBuilderExtensions</code></td><td>A static partial class with an <code dir="auto">extension(DovetailContextBuilder)</code> block: <code dir="auto">Configure{Name}(delegate, priority = 0, category = null, hostType = Undefined)</code>, once for each delegate type. Generated for every joint, including the ones whose subject is the context.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">I{Name}Joint</code></td>
+<td>The interface a contributor implements: <code dir="auto">void Register(...)</code>. Mark the class <code dir="auto">[DovetailExport]</code> so it is discovered; see <a href="../../concepts/defining-joints/">Defining Dovetails</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">{Name}JointDelegate</code></td>
+<td>A delegate with the same parameters, for registering a lambda.</td>
+</tr>
+<tr>
+<td><code dir="auto">I{Name}AsyncJoint</code></td>
+<td>The async twin: <code dir="auto">ValueTask Register(..., CancellationToken cancellationToken = default)</code>.</td>
+</tr>
+<tr>
+<td><code dir="auto">{Name}AsyncJointDelegate</code></td>
+<td>The async delegate.</td>
+</tr>
+<tr>
+<td><code dir="auto">{Name}JointExtensions</code></td>
+<td>A static partial class holding <code dir="auto">Apply{Name}</code>, which runs every registered <code dir="auto">I{Name}Joint</code> and <code dir="auto">I{Name}AsyncJoint</code> through the executor.</td>
+</tr>
+<tr>
+<td><code dir="auto">{Name}HostBuilderExtensions</code></td>
+<td>A static partial class with an <code dir="auto">extension(DovetailContextBuilder)</code> block: <code dir="auto">Configure{Name}(delegate, priority = 0, category = null, hostType = Undefined)</code>, once for each delegate type. Generated for every joint, including the ones whose subject is the context.</td>
+</tr>
+</tbody>
+</table>
 <p>The interfaces derive from <code dir="auto">IDovetailJoint</code> and, like the delegates, carry <code dir="auto">[JointName("{Name}")]</code>.</p>
 <p>For the Serilog declaration <a href="#a-joint-with-a-parameter-services-and-its-own-namespace">below</a>, the build writes this (abridged from <code dir="auto">obj/Debug/net10.0/DovetailJoint.Serilog.g.cs</code>, which also holds the attributes, the XML comments and the method bodies):</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="c#"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">namespace</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">Joinery</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#B2CCD6;--1:#096E72">Dovetail</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#B2CCD6;--1:#096E72">Joints</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">

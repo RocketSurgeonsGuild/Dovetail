@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>DovetailTemplate | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-template/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.6"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="DovetailTemplate"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-template/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The DovetailTemplate MSBuild item ships C# source from a package and has Dovetail write it into only the projects that should get it. Every metadata value, its default, the gates, the tokens metadata replaces, and where the generated file lands."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The DovetailTemplate MSBuild item ships C# source from a package and has Dovetail write it into only the projects that should get it. Every metadata value, its default, the gates, the tokens metadata replaces, and where the generated file lands."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-cg26jltz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>DovetailTemplate | Dovetail</title><link rel="canonical" href="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-template/"/><link rel="sitemap" href="/Dovetail/sitemap-index.xml"/><link rel="shortcut icon" href="/Dovetail/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.7"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="DovetailTemplate"/><meta property="og:type" content="article"/><meta property="og:url" content="https://rocketsurgeonsguild.github.io/Dovetail/reference/dovetail-template/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The DovetailTemplate MSBuild item ships C# source from a package and has Dovetail write it into only the projects that should get it. Every metadata value, its default, the gates, the tokens metadata replaces, and where the generated file lands."/><meta property="og:site_name" content="Dovetail"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The DovetailTemplate MSBuild item ships C# source from a package and has Dovetail write it into only the projects that should get it. Every metadata value, its default, the gates, the tokens metadata replaces, and where the generated file lands."/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -89,57 +89,57 @@ that runs the generator.</p>
 <p>Metadata is optional unless stated. A name the item does not read is ignored without a warning, so a misspelling falls back to the
 default. Every gate you set has to pass; a gate you leave out does not restrict anything. Boolean values are compared with <code dir="auto">true</code>
 ignoring case; any other non-empty value counts as false.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Metadata</th><th>Default</th><th>What it changes</th></tr></thead><tbody><tr><td><code dir="auto">File</code></td><td>none; required</td><td>The full path of the template, usually <code dir="auto">$(MSBuildThisFileDirectory)Name.cs.template</code>. A template without one, or whose file does not exist, fails the build. Backslashes in it are written as they are.</td></tr><tr><td><code dir="auto">Package</code></td><td>empty</td><td>The id of the package that ships the template. The template is only written into a project that references it: the package’s assembly, which is named after the package, is among the project’s resolved references (or, with <code dir="auto">DirectReferenceOnly</code>, the project declares the reference itself).</td></tr><tr><td><code dir="auto">DirectReferenceOnly</code></td><td>empty (false)</td><td><code dir="auto">true</code> limits the template to projects with a direct reference to <code dir="auto">Package</code>: a <code dir="auto">PackageReference</code> to it (the ones the Dovetail SDK adds count), or a <code dir="auto">ProjectReference</code> to a project named after it. A project that only gets the package transitively gets nothing. Requires <code dir="auto">Package</code>; without it the build fails.</td></tr><tr><td><code dir="auto">References</code></td><td>empty</td><td>Semicolon-separated assembly names (file names without extension). Every one has to be among the project’s resolved references.</td></tr><tr><td><code dir="auto">Hosts</code></td><td>empty</td><td>Semicolon-separated <code dir="auto">DovetailHost</code> names, at least one of which the project has to declare: the host model, as <code dir="auto">Joinery.Dovetail.Sdk</code> detects it (<code dir="auto">HostApplication</code>, <code dir="auto">WebApplication</code>, <code dir="auto">WebAssembly</code>, <code dir="auto">Maui</code>, <code dir="auto">Uno</code>). These are the hosts declared when the templates resolve, before a package narrows them.</td></tr><tr><td><code dir="auto">HostName</code></td><td>empty</td><td>Replaces <code dir="auto">{HostName}</code> and <code dir="auto">__HostName__</code> in the template, but only when <code dir="auto">HostType</code> is set too.</td></tr><tr><td><code dir="auto">HostType</code></td><td>empty</td><td>Replaces <code dir="auto">{HostType}</code> and <code dir="auto">__HostType__</code> in the template, and switches the <code dir="auto">HostName</code> replacement on. Together they let one template be emitted once per host model under different names.</td></tr><tr><td><code dir="auto">OutputPrefix</code></td><td><code dir="auto">DovetailTemplate</code></td><td>The prefix of the generated file name, <code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code>.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Metadata</th>
+<th>Default</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">File</code></td>
+<td>none; required</td>
+<td>The full path of the template, usually <code dir="auto">$(MSBuildThisFileDirectory)Name.cs.template</code>. A template without one, or whose file does not exist, fails the build. Backslashes in it are written as they are.</td>
+</tr>
+<tr>
+<td><code dir="auto">Package</code></td>
+<td>empty</td>
+<td>The id of the package that ships the template. The template is only written into a project that references it: the package’s assembly, which is named after the package, is among the project’s resolved references (or, with <code dir="auto">DirectReferenceOnly</code>, the project declares the reference itself).</td>
+</tr>
+<tr>
+<td><code dir="auto">DirectReferenceOnly</code></td>
+<td>empty (false)</td>
+<td><code dir="auto">true</code> limits the template to projects with a direct reference to <code dir="auto">Package</code>: a <code dir="auto">PackageReference</code> to it (the ones the Dovetail SDK adds count), or a <code dir="auto">ProjectReference</code> to a project named after it. A project that only gets the package transitively gets nothing. Requires <code dir="auto">Package</code>; without it the build fails.</td>
+</tr>
+<tr>
+<td><code dir="auto">References</code></td>
+<td>empty</td>
+<td>Semicolon-separated assembly names (file names without extension). Every one has to be among the project’s resolved references.</td>
+</tr>
+<tr>
+<td><code dir="auto">Hosts</code></td>
+<td>empty</td>
+<td>Semicolon-separated <code dir="auto">DovetailHost</code> names, at least one of which the project has to declare: the host model, as <code dir="auto">Joinery.Dovetail.Sdk</code> detects it (<code dir="auto">HostApplication</code>, <code dir="auto">WebApplication</code>, <code dir="auto">WebAssembly</code>, <code dir="auto">Maui</code>, <code dir="auto">Uno</code>). These are the hosts declared when the templates resolve, before a package narrows them.</td>
+</tr>
+<tr>
+<td><code dir="auto">HostName</code></td>
+<td>empty</td>
+<td>Replaces <code dir="auto">{HostName}</code> and <code dir="auto">__HostName__</code> in the template, but only when <code dir="auto">HostType</code> is set too.</td>
+</tr>
+<tr>
+<td><code dir="auto">HostType</code></td>
+<td>empty</td>
+<td>Replaces <code dir="auto">{HostType}</code> and <code dir="auto">__HostType__</code> in the template, and switches the <code dir="auto">HostName</code> replacement on. Together they let one template be emitted once per host model under different names.</td>
+</tr>
+<tr>
+<td><code dir="auto">OutputPrefix</code></td>
+<td><code dir="auto">DovetailTemplate</code></td>
+<td>The prefix of the generated file name, <code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code>.</td>
+</tr>
+</tbody>
+</table>
 <p>The gates are applied together, and a template that fails any of them is not written. They are read once the project’s references
 have resolved, which is right after <code dir="auto">ResolveAssemblyReferences</code> and before the compiler runs.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="tokens">Tokens</h2><a class="sl-anchor-link" href="#tokens"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tokens”</span></a></div>
@@ -168,20 +168,20 @@ property is set:</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="what-is-generated">What is generated</h2><a class="sl-anchor-link" href="#what-is-generated"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What is generated”</span></a></div>
 <p>Each template that passes is written to <code dir="auto">$(IntermediateOutputPath)</code>, which is <code dir="auto">obj/&#x3C;Configuration>/&#x3C;TargetFramework>/</code>, as an
 ordinary <code dir="auto">Compile</code> item:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code></td><td>The template’s text, with its <a href="#tokens">tokens</a> replaced. The prefix is <code dir="auto">OutputPrefix</code>, <code dir="auto">DovetailTemplate</code> by default.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">&#x3C;prefix>.&#x3C;name>.g.cs</code></td>
+<td>The template’s text, with its <a href="#tokens">tokens</a> replaced. The prefix is <code dir="auto">OutputPrefix</code>, <code dir="auto">DovetailTemplate</code> by default.</td>
+</tr>
+</tbody>
+</table>
 <p>The item adds no namespace, type or method of its own: the template is the C#. For <code dir="auto">Joinery.Dovetail.Hosting</code>, which sets
 <code dir="auto">OutputPrefix="DovetailHosting"</code>, a generic-host application gets <code dir="auto">obj/Debug/net10.0/DovetailHosting.DovetailHostApplicationHelpers.g.cs</code>.</p>
 <p>The templates that passed are the <code dir="auto">DovetailEmittedTemplate</code> items, with the metadata above carried over. A target can add to them
