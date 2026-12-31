@@ -9,7 +9,7 @@
     <GlobalPackageReference Include="Spectre.Console.Analyzer" Version="1.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <PackageVersion Include="FoggyBalrog.MermaidDotNet" Version="0.21.0" />
+    <PackageVersion Include="FoggyBalrog.MermaidDotNet" Version="0.22.0" />
     <PackageVersion Include="MSBuild.ProjectCreation" Version="20.0.1" />
     <!-- The MSBuild packages Joinery.Dovetail.Sdk.Tests compiles against (MSBuild.ProjectCreation brings Microsoft.Build); keep all three on one version. -->
     <PackageVersion Include="Microsoft.Build" Version="18.13.1" />
