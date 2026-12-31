@@ -10,6 +10,8 @@
   <ItemGroup>
     <PackageReference Include="System.Interactive" />
     <PackageReference Include="FoggyBalrog.MermaidDotNet" />
+    <!-- Not used here: lifts the vulnerable version FoggyBalrog.MermaidDotNet brings (Directory.Packages.props says when it can go). -->
+    <PackageReference Include="YamlDotNet" />
     <ProjectReference Include="..\Joinery.Dovetail\Joinery.Dovetail.csproj" />
   </ItemGroup>
 </Project>

@@ -12,6 +12,8 @@
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="ModularPipelines" />
+        <!-- Not used here: lifts the vulnerable version ModularPipelines brings (Directory.Packages.props says when it can go). -->
+        <PackageReference Include="YamlDotNet" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Joinery.Dovetail\Joinery.Dovetail.csproj" />

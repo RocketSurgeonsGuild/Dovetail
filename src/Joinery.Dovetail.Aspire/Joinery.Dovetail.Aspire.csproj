@@ -9,6 +9,8 @@
     <ItemGroup>
         <InternalsVisibleTo Include="Aspire.Hosting.Tests" />
         <PackageReference Include="Aspire.Hosting" />
+        <!-- Not used here: lifts the vulnerable version Aspire.Hosting brings (Directory.Packages.props says when it can go). -->
+        <PackageReference Include="YamlDotNet" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Joinery.Dovetail\Joinery.Dovetail.csproj" />
