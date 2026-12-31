@@ -208,7 +208,6 @@ Joinery.Dovetail.Joints.SetupHostBuilderExtensions.extension(Joinery.Dovetail.Do
 Joinery.Dovetail.Joints.SetupHostBuilderExtensions.extension(Joinery.Dovetail.DovetailContextBuilder!).ConfigureSetup(Joinery.Dovetail.Joints.SetupJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
 Joinery.Dovetail.Joints.SetupJointDelegate
 Joinery.Dovetail.Joints.SetupJointExtensions
-Joinery.Dovetail.Rivets.Exports
 override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Equals(object? obj) -> bool
 override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.GetHashCode() -> int
 override Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.ToString() -> string!
@@ -304,7 +303,6 @@ static Joinery.Dovetail.Joints.ServiceJointExtensions.ApplyService(this Microsof
 static Joinery.Dovetail.Joints.SetupHostBuilderExtensions.ConfigureSetup(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SetupAsyncJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
 static Joinery.Dovetail.Joints.SetupHostBuilderExtensions.ConfigureSetup(this Joinery.Dovetail.DovetailContextBuilder! container, Joinery.Dovetail.Joints.SetupJointDelegate! delegate, int priority = 0, Joinery.Dovetail.DovetailCategory? category = null, Joinery.Dovetail.DovetailHostType hostType = Joinery.Dovetail.DovetailHostType.Undefined, string? expression = null) -> Joinery.Dovetail.DovetailContextBuilder!
 static Joinery.Dovetail.Joints.SetupJointExtensions.ApplySetup(this Joinery.Dovetail.IDovetailContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
-static Joinery.Dovetail.Rivets.Exports.Joints() -> System.Collections.Generic.IEnumerable<Joinery.Dovetail.Infrastructure.IDovetailJointMetadata!>!
 virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.<Clone>$() -> Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint!
 virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.EqualityContract.get -> System.Type!
 virtual Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint.Equals(Joinery.Dovetail.Diagnostics.DovetailDiagnosticMetadataJoint? other) -> bool
