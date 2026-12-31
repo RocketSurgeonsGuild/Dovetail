@@ -13,7 +13,7 @@ An attribute that ensures the convention runs before the given [IDovetailJoint](
 ## BeforeJointAttribute(Type)
 
 - Name: `Constructor(Type)`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.4ebf45326408070181ce78731fafd03b5ad1f70e/src/Joinery.Dovetail/Attributes/BeforeJointAttribute.cs#L15-L21)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.0154b87e7139749ff234f2197387b62965f558e0/src/Joinery.Dovetail/Attributes/BeforeJointAttribute.cs#L15-L21)
 
 An attribute that ensures the convention runs before the given [IDovetailJoint](/Dovetail/api/joinery.dovetail/idovetailjoint.md)
 
