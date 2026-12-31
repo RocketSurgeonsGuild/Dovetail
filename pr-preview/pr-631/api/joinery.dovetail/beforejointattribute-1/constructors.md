@@ -1,0 +1,25 @@
+# BeforeJointAttribute<T> Constructors
+
+- Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-631/api/joinery.dovetail.md)
+- Type: [BeforeJointAttribute<T>](/Dovetail/pr-preview/pr-631/api/joinery.dovetail/beforejointattribute-1.md)
+- Kind: `Constructors`
+- Members: `1`
+
+An attribute that ensures the convention runs before the given [IDovetailJoint](/Dovetail/pr-preview/pr-631/api/joinery.dovetail/idovetailjoint.md)
+
+<a id="constructor"></a>
+
+## BeforeJointAttribute
+
+- Name: `Constructor`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-631-merge.Sha.be6e592e261ae6f33a4320789fe0c1dcb69df288/src/Joinery.Dovetail/Attributes/BeforeJointAttribute.cs#L15-L21)
+
+```csharp
+public sealed class BeforeJointAttribute<T>
+{
+    public BeforeJointAttribute()
+    {
+        // ...
+    }
+}
+```
