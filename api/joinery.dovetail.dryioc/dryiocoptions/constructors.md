@@ -12,7 +12,7 @@ Options for building the DryIoc Container
 ## DryIocOptions
 
 - Name: `Constructor`
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.92549e32c1fa78574658e3f4276d9c2fa2f38c7b/src/Joinery.Dovetail.DryIoc/DryIocOptions.cs#L12)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.0f53afa8cfb0ba06b1824823a77fadaa1703f0b4/src/Joinery.Dovetail.DryIoc/DryIocOptions.cs#L12)
 
 ```csharp
 public class DryIocOptions
