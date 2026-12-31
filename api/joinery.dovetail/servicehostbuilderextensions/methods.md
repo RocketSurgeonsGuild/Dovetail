@@ -15,7 +15,7 @@ Builder-method extensions for applying Service parts to a [DovetailContextBuilde
 - Name: `ConfigureServices(DovetailContextBuilder, ServiceJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.4d0498c8feab102e49addc4fa95f92711fde65c9/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.92549e32c1fa78574658e3f4276d9c2fa2f38c7b/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
 
 ```csharp
 public static class ServiceHostBuilderExtensions
@@ -49,7 +49,7 @@ public static class ServiceHostBuilderExtensions
 - Name: `ConfigureServices(DovetailContextBuilder, ServiceAsyncJointDelegate, int, DovetailCategory?, DovetailHostType, string?)`
 - Modifiers: `extension`
 - Returns: [DovetailContextBuilder](/Dovetail/api/joinery.dovetail/dovetailcontextbuilder.md)
-- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.4d0498c8feab102e49addc4fa95f92711fde65c9/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.main.Sha.92549e32c1fa78574658e3f4276d9c2fa2f38c7b/src/Joinery.Dovetail/obj/Release/net10.0/DovetailJoint.Service.g.cs)
 
 ```csharp
 public static class ServiceHostBuilderExtensions
