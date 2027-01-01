@@ -1,0 +1,25 @@
+# DependencyDirection
+
+- Kind: `enum`
+- Package: [Joinery.Dovetail](/Dovetail/pr-preview/pr-637/api/joinery.dovetail.md)
+- Version: `0.10.1-pr.36`
+- Namespace: `Joinery.Dovetail.Infrastructure`
+- Target framework: `net10.0`
+- Source: [GitHub](https://github.com/RocketSurgeonsGuild/Dovetail/blob/Branch.pull-637-merge.Sha.077c7fafd500768259ecadf471d982859c46203e/src/Joinery.Dovetail/Infrastructure/DependencyDirection.cs)
+
+Defines the dependency direction of the given type
+
+## Definition
+
+```csharp
+namespace Joinery.Dovetail.Infrastructure;
+
+public enum DependencyDirection
+```
+
+## Enum Members
+
+| Name | Value | Description |
+| --- | --- | --- |
+| DependsOn | 0 | Order the convention to be run before this one. |
+| DependentOf | 1 | Order the convention to be run after this one. |
